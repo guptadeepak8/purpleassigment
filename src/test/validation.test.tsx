@@ -6,7 +6,9 @@ import { AuthEntryStep } from "@/components/auth/AuthEntryStep";
 import { CreatePasswordStep } from "@/components/auth/CreatePasswordStep";
 import { OtpVerificationStep } from "@/components/auth/OtpVerificationStep";
 import { ProfileCompletionStep } from "@/components/onboarding/ProfileCompletionStep";
+import { PhotoCropModal } from "@/components/onboarding/PhotoCropModal";
 import { CreatorFlowApp } from "@/components/CreatorFlowApp";
+import { validateAvatarFile } from "@/data/mockData";
 
 describe("Form validation", () => {
   it("validates required and malformed email on sign-in entry", async () => {
@@ -147,7 +149,7 @@ describe("Form validation", () => {
     expect(onVerified).toHaveBeenCalledTimes(1);
   });
 
-  it("requires first name, last name, and username on profile completion", async () => {
+  it("requires profile photo, first name, last name, and available username on profile completion", async () => {
     const user = userEvent.setup();
     const onContinue = vi.fn();
 
@@ -164,7 +166,9 @@ describe("Form validation", () => {
         <ProfileCompletionStep
           profile={profile}
           onChange={setProfile}
-          onOpenCropModal={vi.fn()}
+          onOpenCropModal={() =>
+            setProfile((prev) => ({ ...prev, avatarUrl: "/images/avatar.png" }))
+          }
           onContinue={onContinue}
         />
       );
@@ -173,18 +177,66 @@ describe("Form validation", () => {
     render(<Wrapper />);
 
     await user.click(screen.getByRole("button", { name: /continue/i }));
+    expect(screen.getByText("A profile photo is required")).toBeInTheDocument();
     expect(screen.getByText("First name is required.")).toBeInTheDocument();
     expect(screen.getByText("Last name is required.")).toBeInTheDocument();
     expect(screen.getByText("Username is required.")).toBeInTheDocument();
     expect(onContinue).not.toHaveBeenCalled();
 
+    // Add photo and test taken username + suggestion chips
+    await user.click(
+      screen.getByRole("button", { name: /upload profile photo/i })
+    );
     await user.type(screen.getByLabelText(/first name/i), "Aanya");
     await user.type(screen.getByLabelText(/last name/i), "Kapoor");
     await user.type(screen.getByLabelText(/username/i), "aanya");
-    expect(screen.getByText("creators.app/aanya")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /continue/i }));
+
+    expect(
+      screen.getByText("This username is already taken.")
+    ).toBeInTheDocument();
+    expect(onContinue).not.toHaveBeenCalled();
+
+    await user.click(screen.getByRole("button", { name: "aanya.kapoor" }));
+    expect(screen.getByText("creators.app/aanya.kapoor")).toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: /continue/i }));
     expect(onContinue).toHaveBeenCalledTimes(1);
+  });
+
+  it("validates avatar file size/type and renders crop upload-failed fallback", async () => {
+    const user = userEvent.setup();
+
+    expect(
+      validateAvatarFile({ type: "image/png", size: 6 * 1024 * 1024 })
+    ).toBe("This file is too large. Please use a PNG or JPG under 5MB.");
+    expect(
+      validateAvatarFile({ type: "application/pdf", size: 1024 })
+    ).toBe("This file is too large. Please use a PNG or JPG under 5MB.");
+    expect(
+      validateAvatarFile({ type: "image/jpeg", size: 1024 * 1024 })
+    ).toBeNull();
+
+    render(
+      <PhotoCropModal
+        initialImageUrl="/images/crop-preview.png"
+        initialUploadFailed
+        onCancel={vi.fn()}
+        onSave={vi.fn()}
+      />
+    );
+
+    expect(
+      screen.getByRole("heading", { name: /upload failed/i })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/check your connection and try again/i)
+    ).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: /try again/i }));
+    expect(
+      screen.getByRole("heading", { name: /crop your photo/i })
+    ).toBeInTheDocument();
   });
 
   it("routes existing demo email to login password and new email to create password", async () => {

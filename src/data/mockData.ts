@@ -61,6 +61,14 @@ export const EXISTING_DEMO_EMAILS = ["aanya@example.com"];
  */
 export const INVALID_DEMO_OTP = "000000";
 
+/**
+ * Demo usernames treated as already taken in Profile Completion (3f).
+ */
+export const TAKEN_DEMO_USERNAMES = ["aanya", "admin", "creators"];
+
+export const MAX_AVATAR_BYTES = 5 * 1024 * 1024;
+export const ALLOWED_AVATAR_TYPES = ["image/png", "image/jpeg", "image/jpg"];
+
 export const DEFAULT_EXISTING_PROFILE: CreatorProfile = {
   firstName: "Aanya",
   lastName: "Kapoor",
@@ -240,12 +248,50 @@ export interface ProfileValidationErrors {
   firstName?: string;
   lastName?: string;
   username?: string;
+  photo?: string;
+}
+
+export function isUsernameTaken(username: string): boolean {
+  return TAKEN_DEMO_USERNAMES.includes(username.trim().toLowerCase());
+}
+
+export function getUsernameSuggestions(
+  firstName: string,
+  lastName: string,
+  username: string
+): string[] {
+  const first = (firstName.trim() || username.trim() || "creator")
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, "");
+  const last = lastName
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, "");
+
+  if (last) {
+    return [`${first}.${last}`, `${first}_${last[0]}`, `its${first}`];
+  }
+  return [`${first}.studio`, `${first}_official`, `its${first}`];
+}
+
+export function validateAvatarFile(file: {
+  type: string;
+  size: number;
+}): string | null {
+  const validType = ALLOWED_AVATAR_TYPES.includes(file.type.toLowerCase());
+  const validSize = file.size <= MAX_AVATAR_BYTES;
+  if (!validType || !validSize) {
+    return "This file is too large. Please use a PNG or JPG under 5MB.";
+  }
+  return null;
 }
 
 export function validateProfile(fields: {
   firstName: string;
   lastName: string;
   username: string;
+  avatarUrl?: string | null;
+  requirePhoto?: boolean;
 }): ProfileValidationErrors {
   const errors: ProfileValidationErrors = {};
   if (!fields.firstName.trim()) {
@@ -260,6 +306,11 @@ export function validateProfile(fields: {
   } else if (!/^[a-zA-Z0-9._-]{3,30}$/.test(username)) {
     errors.username =
       "Use 3-30 letters, numbers, dots, underscores, or hyphens.";
+  } else if (isUsernameTaken(username)) {
+    errors.username = "This username is already taken.";
+  }
+  if (fields.requirePhoto && !fields.avatarUrl) {
+    errors.photo = "A profile photo is required";
   }
   return errors;
 }

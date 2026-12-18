@@ -46,5 +46,6 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 ## Assumptions & Mock Data
 
 - **No backend or real authentication:** All sign-in, sign-up, OTP, password reset, and social login actions are simulated in local client state.
-- **Demo account routing:** `aanya@example.com` is treated as an existing account (`3b`); any other valid email triggers the new account creation flow (`3c`). Any 6-digit OTP code verifies in demo mode.
+- **Demo account routing:** `aanya@example.com` is treated as an existing account (`3b`); any other valid email triggers the new account creation flow (`3c`).
+- **Demo error/fallback triggers:** Enter `000000` on OTP verification to preview the incorrect-code error, enter `aanya` as a username during profile completion to preview the taken-username suggestions, submit without a photo or upload a non-PNG/JPG or >5MB file to preview upload errors, or click **Simulate error** in the crop modal to preview the upload-failed fallback.
 - **Mock preview data:** Creator posts, highlights, upcoming event reminder toggle, and subscription tiers (`₹199/mo` and `₹599/mo`) use local sample data matching the Figma frames.

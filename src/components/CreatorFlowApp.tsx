@@ -42,6 +42,7 @@ export function CreatorFlowApp() {
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [profile, setProfile] = useState<CreatorProfile>(EMPTY_PROFILE);
+  const [photoError, setPhotoError] = useState<string | null>(null);
 
   const handleContinueEmail = (submittedEmail: string) => {
     setEmail(submittedEmail);
@@ -75,6 +76,7 @@ export function CreatorFlowApp() {
     setPhone("");
     setAuthMethod("email");
     setProfile(EMPTY_PROFILE);
+    setPhotoError(null);
     setStep("auth-entry");
   };
 
@@ -182,6 +184,8 @@ export function CreatorFlowApp() {
             {step === "profile-completion" && (
               <ProfileCompletionStep
                 profile={profile}
+                photoError={photoError}
+                onClearPhotoError={() => setPhotoError(null)}
                 onChange={setProfile}
                 onOpenCropModal={() => setStep("photo-crop")}
                 onContinue={() => setStep("website-preview")}
@@ -197,7 +201,12 @@ export function CreatorFlowApp() {
                 }
                 initialZoom={profile.avatarZoom}
                 onCancel={() => setStep("profile-completion")}
+                onInvalidFile={(message) => {
+                  setPhotoError(message);
+                  setStep("profile-completion");
+                }}
                 onSave={(croppedUrl, zoom) => {
+                  setPhotoError(null);
                   setProfile((prev) => ({
                     ...prev,
                     avatarUrl: croppedUrl,
