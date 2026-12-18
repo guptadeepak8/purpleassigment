@@ -32,7 +32,10 @@ src/
 │   └── booking.ts              # Calls, requests, availability, and rules types
 ├── lib/
 │   ├── validation.ts           # Pure form & avatar file validation helpers
-│   └── bookingFormatters.ts    # Pure time-slot, calendar, and schedule helpers
+│   ├── bookingFormatters.ts    # Pure time-slot, calendar, and schedule helpers
+│   └── mockSession.ts          # Client-only demo JWT localStorage persistence
+├── context/
+│   └── AppContext.tsx          # Top-level React Context for session, profile & bookings
 ├── data/
 │   ├── mockData.ts             # Creator onboarding & website preview mock data
 │   └── bookingData.ts          # Calls, weekly hours, and booking rules mock data
@@ -41,6 +44,7 @@ src/
 │   └── useDismissibleLayer.ts  # Outside-click & Escape dismiss for popovers/menus
 ├── components/
 │   ├── ui/                     # Button, InputField, ModalCard, DialogOverlay
+│   │   └── svg/                # Custom brand/illustration SVGs (Google, Apple, Yoga art)
 │   ├── auth/                   # 3a–3e auth, password reset, and OTP steps
 │   ├── onboarding/             # 3f profile completion & photo crop modal
 │   ├── preview/                # 3g WebsitePreviewStep & modular preview/theme panels
@@ -82,7 +86,8 @@ Open [http://localhost:3000](http://localhost:3000) (or [http://localhost:3000/b
 
 ## Assumptions & Mock Data
 
-- **No backend or real authentication:** All sign-in, sign-up, OTP, password reset, social login, booking accept/decline, and availability save actions run in local client state.
-- **Demo account routing:** `aanya@example.com` is treated as an existing account (`3b`); any other valid email triggers the new account creation flow (`3c`).
+- **No backend or real authentication:** All sign-in, sign-up, OTP, password reset, social login, booking accept/decline, and availability save actions run in client-side React Context (`AppContext`).
+- **Mock JWT persistence:** Signing in stores an unsigned demo JWT (`creators_app_demo_jwt`) and session profile in `localStorage` so page reloads stay signed in without logging in again. Click the profile card at the bottom of the dashboard sidebar and choose **Sign out** to clear the mock session and replay the login flow.
+- **Pre-filled demo email:** Sign-in pre-fills `aanya@example.com` (existing account `3b`) and offers a one-click link to switch to `new.creator@example.com` (new account `3c`).
 - **Demo error/fallback triggers:** Enter `000000` on OTP verification to preview the incorrect-code error, enter `aanya` as a username during profile completion to preview taken-username suggestions, submit without a photo or upload a non-PNG/JPG or >5MB file to preview upload errors, or click **Simulate error** in the crop modal to preview the upload-failed fallback.
 - **Booking previews:** Use the call-window preview pills on `/bookings` (`2h 15m before`, `8 min (Join open)`, `Live now`, `10m toast`, `Live toast`) to inspect every call state and notification shown in Figma.

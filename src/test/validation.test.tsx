@@ -8,6 +8,11 @@ import { OtpVerificationStep } from "@/components/auth/OtpVerificationStep";
 import { ProfileCompletionStep } from "@/components/onboarding/ProfileCompletionStep";
 import { PhotoCropModal } from "@/components/onboarding/PhotoCropModal";
 import { CreatorFlowApp } from "@/components/CreatorFlowApp";
+import { AppProvider } from "@/context/AppContext";
+import {
+  clearDemoSession,
+  DEMO_JWT_STORAGE_KEY,
+} from "@/lib/mockSession";
 import { validateAvatarFile } from "@/data/mockData";
 
 describe("Form validation", () => {
@@ -251,9 +256,14 @@ describe("Form validation", () => {
     ).toBeInTheDocument();
   });
 
-  it("starts on the landing page and routes existing vs new email after opening sign in", async () => {
+  it("starts on the landing page, pre-fills demo email, supports new-account switch, and persists mock JWT", async () => {
+    clearDemoSession();
     const user = userEvent.setup();
-    render(<CreatorFlowApp />);
+    render(
+      <AppProvider>
+        <CreatorFlowApp />
+      </AppProvider>
+    );
 
     expect(
       screen.getByRole("heading", { name: /lo-fi dummy headline goes here/i })
@@ -261,7 +271,9 @@ describe("Form validation", () => {
 
     await user.click(screen.getByRole("button", { name: /^sign in$/i }));
 
-    await user.type(screen.getByLabelText(/email/i), "aanya@example.com");
+    // Pre-filled with existing demo email
+    expect(screen.getByLabelText(/email/i)).toHaveValue("aanya@example.com");
+
     await user.click(
       screen.getByRole("button", { name: /continue with email/i })
     );
@@ -269,14 +281,31 @@ describe("Form validation", () => {
       screen.getByRole("heading", { name: /enter your password/i })
     ).toBeInTheDocument();
 
+    // Switch to new-account email using the one-click demo helper
     await user.click(screen.getByRole("button", { name: /edit/i }));
-    await user.clear(screen.getByLabelText(/email/i));
-    await user.type(screen.getByLabelText(/email/i), "new.creator@example.com");
+    await user.click(
+      screen.getByRole("button", { name: /new\.creator@example\.com/i })
+    );
     await user.click(
       screen.getByRole("button", { name: /continue with email/i })
     );
     expect(
       screen.getByRole("heading", { name: /create a password/i })
     ).toBeInTheDocument();
+
+    // Go back and complete existing login to verify mock JWT is persisted
+    await user.click(screen.getByRole("button", { name: /edit/i }));
+    await user.clear(screen.getByLabelText(/email/i));
+    await user.type(screen.getByLabelText(/email/i), "aanya@example.com");
+    await user.click(
+      screen.getByRole("button", { name: /continue with email/i })
+    );
+    await user.type(screen.getByLabelText(/^password$/i), "demo1234");
+    await user.click(screen.getByRole("button", { name: /^log in$/i }));
+
+    expect(window.localStorage.getItem(DEMO_JWT_STORAGE_KEY)).toMatch(
+      /^[^.]+\.[^.]+\.demo-local-only$/
+    );
+    clearDemoSession();
   });
 });

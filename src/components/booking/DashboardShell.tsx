@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import {
   BarChart3,
   BookOpen,
@@ -10,6 +10,7 @@ import {
   Handshake,
   Home,
   Image as ImageIcon,
+  LogOut,
   Menu,
   MessageCircle,
   Wallet,
@@ -18,6 +19,7 @@ import {
 } from "lucide-react";
 
 import { DashboardNavId } from "@/types/booking";
+import { useDismissibleLayer } from "@/hooks/useDismissibleLayer";
 
 export type { DashboardNavId };
 
@@ -26,6 +28,8 @@ interface DashboardShellProps {
   onSelectNav: (nav: DashboardNavId) => void;
   username?: string;
   creatorName?: string;
+  creatorEmail?: string;
+  onSignOut?: () => void;
   children: React.ReactNode;
 }
 
@@ -34,9 +38,19 @@ export function DashboardShell({
   onSelectNav,
   username = "aanya",
   creatorName = "Karina Dang",
+  creatorEmail = "karinadang.design@gmail.com",
+  onSignOut,
   children,
 }: DashboardShellProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [accountMenuOpen, setAccountMenuOpen] = useState(false);
+  const accountMenuRef = useRef<HTMLDivElement | null>(null);
+
+  useDismissibleLayer({
+    open: accountMenuOpen,
+    containerRef: accountMenuRef,
+    onDismiss: () => setAccountMenuOpen(false),
+  });
 
   const siteInitials =
     username.slice(0, 2).toUpperCase() === "AA"
@@ -202,8 +216,40 @@ export function DashboardShell({
       </nav>
 
       {/* Bottom Profile Card */}
-      <div className="mt-4 pt-3">
-        <div className="flex items-center justify-between gap-2 rounded-[12px] border border-[#E6E6EB] bg-white px-2.5 py-2">
+      <div className="mt-4 pt-3 relative" ref={accountMenuRef}>
+        {accountMenuOpen && onSignOut && (
+          <div
+            role="menu"
+            className="absolute bottom-full left-0 right-0 mb-2 rounded-[12px] border border-[#E6E6EB] bg-white p-1.5 shadow-lg z-20"
+          >
+            <button
+              type="button"
+              role="menuitem"
+              onClick={() => {
+                setAccountMenuOpen(false);
+                onSignOut();
+              }}
+              className="w-full flex items-center gap-2 rounded-[8px] px-3 py-2 text-[12.5px] font-medium text-[#DC2626] hover:bg-[#FEF2F2] cursor-pointer"
+            >
+              <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Sign out</span>
+            </button>
+          </div>
+        )}
+
+        <button
+          type="button"
+          aria-haspopup={onSignOut ? "menu" : undefined}
+          aria-expanded={onSignOut ? accountMenuOpen : undefined}
+          onClick={() => {
+            if (onSignOut) setAccountMenuOpen((prev) => !prev);
+          }}
+          className={`w-full flex items-center justify-between gap-2 rounded-[12px] border border-[#E6E6EB] bg-white px-2.5 py-2 text-left transition-colors ${
+            onSignOut
+              ? "hover:bg-[#FAFAFB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5B26F8] cursor-pointer"
+              : ""
+          }`}
+        >
           <div className="flex items-center gap-2.5 min-w-0">
             <span className="w-8 h-8 rounded-full bg-[#1E1E22] text-white text-[11px] font-semibold flex items-center justify-center shrink-0">
               {userInitials}
@@ -213,12 +259,15 @@ export function DashboardShell({
                 {creatorName}
               </p>
               <p className="text-[11px] text-[#71717A] truncate">
-                karinadang.design@gmail.com
+                {creatorEmail}
               </p>
             </div>
           </div>
-          <ChevronsUpDown className="w-3.5 h-3.5 text-[#71717A] shrink-0" />
-        </div>
+          <ChevronsUpDown
+            className="w-3.5 h-3.5 text-[#71717A] shrink-0"
+            aria-hidden="true"
+          />
+        </button>
       </div>
     </div>
   );
