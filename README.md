@@ -24,6 +24,10 @@ Frontend implementation of the creator sign-in, account recovery, phone OTP veri
    - First name, last name, username with live `creators.app/{username}` preview, avatar upload/sample photo crop modal with zoom slider, `Replace Photo`, and purple active CTA state once photo is saved.
 6. **Your Website Preview & Customizer (`3g`)**:
    - Live responsive preview of `creators.app/{username}` with interactive accent color picker (`Purple`, `Charcoal`, `Orange`, `Red`), Google Font switcher (`Geist`, `Figtree`, `DM Sans`, `Urbanist`), feed filters, `Set Reminder` event card, and subscription tier previews.
+7. **Bookings Dashboard & Availability (`C0`–`C51b`, also directly at `/bookings`)**:
+   - **First-time Intro (`C0`)**: Dark hero banner with `Set up bookings` and 2-step checklist.
+   - **Calls Landing (`C1`, `C23`, `C32`, `C36`, `C48`–`C51b`)**: KPI cards, Needs your response cards, Fan request slide-over details panel, Decline modal with reason pills + refund Undo toast, Upcoming calls with join-window (`2h 15m` / `8 min` / `Live now`) previews, cancel menu, and floating call notifications.
+   - **Availability & Pricing (`C5`, `C25`–`C27`, `C40`–`C42`)**: Weekly hours with inline `+ Add hours` (`In use` disabled times), `Copy` hours popover with `Same hours` detection, October 2026 `Add unavailable days` calendar modal with booked-call conflict warnings, Booking rules, Pricing tab, `Saving...` feedback, and unsaved-changes confirmation modals.
 
 ## Getting Started
 

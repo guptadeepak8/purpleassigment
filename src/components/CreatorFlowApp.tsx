@@ -11,6 +11,10 @@ import { ProfileCompletionStep } from "@/components/onboarding/ProfileCompletion
 import { PhotoCropModal } from "@/components/onboarding/PhotoCropModal";
 import { WebsitePreviewStep } from "@/components/preview/WebsitePreviewStep";
 import {
+  BookingsSubView,
+  BookingsWorkspace,
+} from "@/components/booking/BookingsWorkspace";
+import {
   CreatorProfile,
   DEFAULT_EXISTING_PROFILE,
   isExistingAccount,
@@ -26,7 +30,8 @@ export type FlowStep =
   | "otp-verify"
   | "profile-completion"
   | "photo-crop"
-  | "website-preview";
+  | "website-preview"
+  | "bookings";
 
 const EMPTY_PROFILE: CreatorProfile = {
   firstName: "",
@@ -43,6 +48,8 @@ export function CreatorFlowApp() {
   const [phone, setPhone] = useState("");
   const [profile, setProfile] = useState<CreatorProfile>(EMPTY_PROFILE);
   const [photoError, setPhotoError] = useState<string | null>(null);
+  const [bookingsInitialView, setBookingsInitialView] =
+    useState<BookingsSubView>("calls");
 
   const handleContinueEmail = (submittedEmail: string) => {
     setEmail(submittedEmail);
@@ -82,7 +89,28 @@ export function CreatorFlowApp() {
 
   if (step === "website-preview") {
     return (
-      <WebsitePreviewStep profile={profile} onStartOver={handleStartOver} />
+      <WebsitePreviewStep
+        profile={profile}
+        onStartOver={handleStartOver}
+        onContinueToBookings={(initialView) => {
+          setBookingsInitialView(initialView);
+          setStep("bookings");
+        }}
+      />
+    );
+  }
+
+  if (step === "bookings") {
+    const fullName =
+      [profile.firstName.trim(), profile.lastName.trim()]
+        .filter(Boolean)
+        .join(" ") || "Karina Dang";
+    return (
+      <BookingsWorkspace
+        initialView={bookingsInitialView}
+        username={profile.username.trim() || "aanya"}
+        creatorName={fullName}
+      />
     );
   }
 

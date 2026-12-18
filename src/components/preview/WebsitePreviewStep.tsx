@@ -28,6 +28,7 @@ import {
 interface WebsitePreviewStepProps {
   profile: CreatorProfile;
   onStartOver: () => void;
+  onContinueToBookings?: (initialView: "intro" | "calls") => void;
 }
 
 function SunsetCoverArt() {
@@ -77,6 +78,7 @@ function SunsetCoverArt() {
 export function WebsitePreviewStep({
   profile,
   onStartOver,
+  onContinueToBookings,
 }: WebsitePreviewStepProps) {
   const [selectedColorId, setSelectedColorId] =
     useState<AccentColorId>("purple");
@@ -499,7 +501,13 @@ export function WebsitePreviewStep({
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
               <button
                 type="button"
-                onClick={() => setCompletionStatus("completed")}
+                onClick={() => {
+                  if (onContinueToBookings) {
+                    onContinueToBookings("intro");
+                  } else {
+                    setCompletionStatus("completed");
+                  }
+                }}
                 className="h-[46px] px-6 rounded-[10px] text-[14px] font-medium text-white shadow-sm transition-opacity hover:opacity-92 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5B26F8] focus-visible:ring-offset-2 cursor-pointer"
                 style={{ backgroundColor: accent.hex }}
               >
@@ -507,7 +515,13 @@ export function WebsitePreviewStep({
               </button>
               <button
                 type="button"
-                onClick={() => setCompletionStatus("skipped")}
+                onClick={() => {
+                  if (onContinueToBookings) {
+                    onContinueToBookings("calls");
+                  } else {
+                    setCompletionStatus("skipped");
+                  }
+                }}
                 className="h-[46px] px-6 rounded-[10px] bg-white border border-[#E4E4E7] text-[14px] font-medium text-[#16151A] hover:bg-[#F8F8FA] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5B26F8] focus-visible:ring-offset-2 cursor-pointer"
               >
                 Skip to Dashboard
