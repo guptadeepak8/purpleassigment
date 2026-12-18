@@ -1,0 +1,202 @@
+import React from "react";
+import { describe, expect, it, vi } from "vitest";
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { AuthEntryStep } from "@/components/auth/AuthEntryStep";
+import { CreatePasswordStep } from "@/components/auth/CreatePasswordStep";
+import { OtpVerificationStep } from "@/components/auth/OtpVerificationStep";
+import { ProfileCompletionStep } from "@/components/onboarding/ProfileCompletionStep";
+import { CreatorFlowApp } from "@/components/CreatorFlowApp";
+
+describe("Form validation", () => {
+  it("validates required and malformed email on sign-in entry", async () => {
+    const user = userEvent.setup();
+    const onContinueEmail = vi.fn();
+
+    function Wrapper() {
+      const [email, setEmail] = React.useState("");
+      return (
+        <AuthEntryStep
+          method="email"
+          email={email}
+          phone=""
+          onMethodChange={vi.fn()}
+          onEmailChange={setEmail}
+          onPhoneChange={vi.fn()}
+          onContinueEmail={onContinueEmail}
+          onSendCode={vi.fn()}
+          onSocialAuth={vi.fn()}
+        />
+      );
+    }
+
+    render(<Wrapper />);
+
+    await user.click(
+      screen.getByRole("button", { name: /continue with email/i })
+    );
+    expect(screen.getByRole("alert")).toHaveTextContent("Email is required.");
+    expect(onContinueEmail).not.toHaveBeenCalled();
+
+    await user.type(screen.getByLabelText(/email/i), "not-an-email");
+    await user.click(
+      screen.getByRole("button", { name: /continue with email/i })
+    );
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      "Enter a valid email address."
+    );
+    expect(onContinueEmail).not.toHaveBeenCalled();
+  });
+
+  it("validates required mobile number when phone mode is active", async () => {
+    const user = userEvent.setup();
+    const onSendCode = vi.fn();
+
+    function Wrapper() {
+      const [phone, setPhone] = React.useState("");
+      return (
+        <AuthEntryStep
+          method="phone"
+          email=""
+          phone={phone}
+          onMethodChange={vi.fn()}
+          onEmailChange={vi.fn()}
+          onPhoneChange={setPhone}
+          onContinueEmail={vi.fn()}
+          onSendCode={onSendCode}
+          onSocialAuth={vi.fn()}
+        />
+      );
+    }
+
+    render(<Wrapper />);
+
+    await user.click(screen.getByRole("button", { name: /send code/i }));
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      "Mobile number is required."
+    );
+
+    await user.type(screen.getByLabelText(/mobile number/i), "+91 98765 43210");
+    await user.click(screen.getByRole("button", { name: /send code/i }));
+    expect(onSendCode).toHaveBeenCalledWith("+91 98765 43210");
+  });
+
+  it("enforces new password requirements on account creation", async () => {
+    const user = userEvent.setup();
+    const onCreateAccount = vi.fn();
+
+    render(
+      <CreatePasswordStep
+        email="new.creator@example.com"
+        onBack={vi.fn()}
+        onEditEmail={vi.fn()}
+        onCreateAccount={onCreateAccount}
+      />
+    );
+
+    await user.type(screen.getByLabelText(/create a password/i), "weakpass");
+    await user.click(screen.getByRole("button", { name: /create account/i }));
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      /8\+ characters with a mix of letters, numbers & symbols/i
+    );
+    expect(onCreateAccount).not.toHaveBeenCalled();
+
+    await user.clear(screen.getByLabelText(/create a password/i));
+    await user.type(screen.getByLabelText(/create a password/i), "Strong#123");
+    await user.click(screen.getByRole("button", { name: /create account/i }));
+    expect(onCreateAccount).toHaveBeenCalledTimes(1);
+  });
+
+  it("requires a full 6-digit code on OTP verification", async () => {
+    const user = userEvent.setup();
+    const onVerified = vi.fn();
+
+    render(
+      <OtpVerificationStep
+        phone="+91 98765 43210"
+        onBack={vi.fn()}
+        onVerified={onVerified}
+      />
+    );
+
+    await user.click(screen.getByRole("button", { name: /^verify$/i }));
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      "Enter the 6-digit verification code."
+    );
+    expect(onVerified).not.toHaveBeenCalled();
+
+    const digits = ["4", "8", "2", "9", "1", "6"];
+    for (let i = 0; i < digits.length; i++) {
+      await user.type(
+        screen.getByLabelText(`Digit ${i + 1} of 6`),
+        digits[i]
+      );
+    }
+
+    await user.click(screen.getByRole("button", { name: /^verify$/i }));
+    expect(onVerified).toHaveBeenCalledTimes(1);
+  });
+
+  it("requires first name, last name, and username on profile completion", async () => {
+    const user = userEvent.setup();
+    const onContinue = vi.fn();
+
+    function Wrapper() {
+      const [profile, setProfile] = React.useState({
+        firstName: "",
+        lastName: "",
+        username: "",
+        avatarUrl: null as string | null,
+        avatarZoom: 1,
+      });
+
+      return (
+        <ProfileCompletionStep
+          profile={profile}
+          onChange={setProfile}
+          onOpenCropModal={vi.fn()}
+          onContinue={onContinue}
+        />
+      );
+    }
+
+    render(<Wrapper />);
+
+    await user.click(screen.getByRole("button", { name: /continue/i }));
+    expect(screen.getByText("First name is required.")).toBeInTheDocument();
+    expect(screen.getByText("Last name is required.")).toBeInTheDocument();
+    expect(screen.getByText("Username is required.")).toBeInTheDocument();
+    expect(onContinue).not.toHaveBeenCalled();
+
+    await user.type(screen.getByLabelText(/first name/i), "Aanya");
+    await user.type(screen.getByLabelText(/last name/i), "Kapoor");
+    await user.type(screen.getByLabelText(/username/i), "aanya");
+    expect(screen.getByText("creators.app/aanya")).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: /continue/i }));
+    expect(onContinue).toHaveBeenCalledTimes(1);
+  });
+
+  it("routes existing demo email to login password and new email to create password", async () => {
+    const user = userEvent.setup();
+    render(<CreatorFlowApp />);
+
+    await user.type(screen.getByLabelText(/email/i), "aanya@example.com");
+    await user.click(
+      screen.getByRole("button", { name: /continue with email/i })
+    );
+    expect(
+      screen.getByRole("heading", { name: /enter your password/i })
+    ).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: /edit/i }));
+    await user.clear(screen.getByLabelText(/email/i));
+    await user.type(screen.getByLabelText(/email/i), "new.creator@example.com");
+    await user.click(
+      screen.getByRole("button", { name: /continue with email/i })
+    );
+    expect(
+      screen.getByRole("heading", { name: /create a password/i })
+    ).toBeInTheDocument();
+  });
+});

@@ -1,0 +1,50 @@
+# Creators.app — Creator Sign In & Onboarding Frontend
+
+Frontend implementation of the creator sign-in, account recovery, phone OTP verification, profile completion (with photo cropper), and website preview/customization flow based on the provided Figma frames.
+
+## Tech Stack
+
+- **Next.js 15** (App Router)
+- **React 19** & **TypeScript**
+- **Tailwind CSS v4**
+- **Lucide React** (icons)
+- **Vitest** & **React Testing Library** (form validation tests)
+
+## Implemented Flows
+
+1. **Lo-Fi Landing Backdrop & Auth Entry (`3a`)**:
+   - Switch between **Email** (`Continue with Email` + Google/Apple buttons) and **Mobile Number** (`Send Code`).
+2. **Existing Account Sign In & Recovery (`3b`, `3b-recovery-1`, `3b-recovery-2`)**:
+   - Entering `aanya@example.com` routes to the existing-account password step, with password visibility toggle and the `Forgot password?` → `Send Reset Link` → `Check your inbox` recovery flow.
+3. **New Account Sign Up (`3c`)**:
+   - Entering any other valid email (e.g. `new.creator@example.com`) routes to `Create a password` with strength validation (`8+ characters with a mix of letters, numbers & symbols`).
+4. **Phone OTP Verification (`3e`)**:
+   - 6-digit code inputs with auto-advance, paste support, and a live 30-second resend timer.
+5. **Profile Completion & Photo Crop (`3f`)**:
+   - First name, last name, username with live `creators.app/{username}` preview, avatar upload/sample photo crop modal with zoom slider, `Replace Photo`, and purple active CTA state once photo is saved.
+6. **Your Website Preview & Customizer (`3g`)**:
+   - Live responsive preview of `creators.app/{username}` with interactive accent color picker (`Purple`, `Charcoal`, `Orange`, `Red`), Google Font switcher (`Geist`, `Figtree`, `DM Sans`, `Urbanist`), feed filters, `Set Reminder` event card, and subscription tier previews.
+
+## Getting Started
+
+```bash
+# Install dependencies
+npm install
+
+# Run the development server
+npm run dev
+
+# Run validation tests
+npm test
+
+# Build for production
+npm run build
+```
+
+Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+## Assumptions & Mock Data
+
+- **No backend or real authentication:** All sign-in, sign-up, OTP, password reset, and social login actions are simulated in local client state.
+- **Demo account routing:** `aanya@example.com` is treated as an existing account (`3b`); any other valid email triggers the new account creation flow (`3c`). Any 6-digit OTP code verifies in demo mode.
+- **Mock preview data:** Creator posts, highlights, upcoming event reminder toggle, and subscription tiers (`₹199/mo` and `₹599/mo`) use local sample data matching the Figma frames.
