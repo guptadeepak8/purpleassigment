@@ -41,8 +41,14 @@ const EMPTY_PROFILE: CreatorProfile = {
   avatarZoom: 1,
 };
 
-export function CreatorFlowApp() {
-  const [step, setStep] = useState<FlowStep>("auth-entry");
+interface CreatorFlowAppProps {
+  initialStep?: FlowStep;
+}
+
+export function CreatorFlowApp({
+  initialStep = "landing",
+}: CreatorFlowAppProps = {}) {
+  const [step, setStep] = useState<FlowStep>(initialStep);
   const [authMethod, setAuthMethod] = useState<AuthMethod>("email");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
@@ -128,6 +134,11 @@ export function CreatorFlowApp() {
           role="dialog"
           aria-modal="true"
           aria-label="Creator sign in and onboarding"
+          onClick={(e) => {
+            if (e.target === e.currentTarget && step === "auth-entry") {
+              setStep("landing");
+            }
+          }}
           className="fixed inset-0 z-20 flex items-center justify-center p-4 sm:p-6 overflow-y-auto bg-white/35"
         >
           <div className="w-full flex justify-center my-auto">

@@ -239,9 +239,15 @@ describe("Form validation", () => {
     ).toBeInTheDocument();
   });
 
-  it("routes existing demo email to login password and new email to create password", async () => {
+  it("starts on the landing page and routes existing vs new email after opening sign in", async () => {
     const user = userEvent.setup();
     render(<CreatorFlowApp />);
+
+    expect(
+      screen.getByRole("heading", { name: /lo-fi dummy headline goes here/i })
+    ).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: /^sign in$/i }));
 
     await user.type(screen.getByLabelText(/email/i), "aanya@example.com");
     await user.click(
