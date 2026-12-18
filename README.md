@@ -29,16 +29,16 @@ Frontend implementation of the creator sign-in, account recovery, phone OTP veri
 
 ```bash
 # Install dependencies
-npm install
+pnpm install
 
 # Run the development server
-npm run dev
+pnpm dev
 
 # Run validation tests
-npm test
+pnpm test
 
 # Build for production
-npm run build
+pnpm build
 ```
 
 Open [http://localhost:3000](http://localhost:3000) in your browser.
