@@ -35,7 +35,9 @@ describe("Form validation", () => {
     await user.click(
       screen.getByRole("button", { name: /continue with email/i })
     );
-    expect(screen.getByRole("alert")).toHaveTextContent("Email is required.");
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      "Please enter a valid email address."
+    );
     expect(onContinueEmail).not.toHaveBeenCalled();
 
     await user.type(screen.getByLabelText(/email/i), "not-an-email");
@@ -43,7 +45,7 @@ describe("Form validation", () => {
       screen.getByRole("button", { name: /continue with email/i })
     );
     expect(screen.getByRole("alert")).toHaveTextContent(
-      "Enter a valid email address."
+      "Please enter a valid email address."
     );
     expect(onContinueEmail).not.toHaveBeenCalled();
   });
@@ -94,10 +96,10 @@ describe("Form validation", () => {
       />
     );
 
-    await user.type(screen.getByLabelText(/create a password/i), "weakpass");
+    await user.type(screen.getByLabelText(/create a password/i), "weak123");
     await user.click(screen.getByRole("button", { name: /create account/i }));
     expect(screen.getByRole("alert")).toHaveTextContent(
-      /8\+ characters with a mix of letters, numbers & symbols/i
+      "Password must be 8+ characters and include a letter, a number, and a symbol."
     );
     expect(onCreateAccount).not.toHaveBeenCalled();
 
@@ -125,12 +127,20 @@ describe("Form validation", () => {
     );
     expect(onVerified).not.toHaveBeenCalled();
 
+    for (let i = 0; i < 6; i++) {
+      await user.type(screen.getByLabelText(`Digit ${i + 1} of 6`), "0");
+    }
+    await user.click(screen.getByRole("button", { name: /^verify$/i }));
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      "That code didn't match. Try again."
+    );
+    expect(onVerified).not.toHaveBeenCalled();
+
     const digits = ["4", "8", "2", "9", "1", "6"];
     for (let i = 0; i < digits.length; i++) {
-      await user.type(
-        screen.getByLabelText(`Digit ${i + 1} of 6`),
-        digits[i]
-      );
+      const input = screen.getByLabelText(`Digit ${i + 1} of 6`);
+      await user.clear(input);
+      await user.type(input, digits[i]);
     }
 
     await user.click(screen.getByRole("button", { name: /^verify$/i }));

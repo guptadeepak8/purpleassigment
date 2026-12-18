@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import { AlertTriangle } from "lucide-react";
 import { ModalCard } from "@/components/ui/ModalCard";
 import { Button } from "@/components/ui/Button";
 import { validateOtp } from "@/data/mockData";
@@ -126,18 +127,26 @@ export function OtpVerificationStep({
               onChange={(e) => handleDigitChange(index, e.target.value)}
               onKeyDown={(e) => handleKeyDown(index, e)}
               onPaste={handlePaste}
-              className={`h-[52px] w-full rounded-[10px] border text-center text-[18px] font-medium text-[#16151A] bg-white transition-colors focus:outline-none focus:ring-2 focus:ring-[#16151A]/15 ${
+              className={`h-[52px] w-full rounded-[10px] border text-center text-[18px] font-medium bg-white transition-colors focus:outline-none focus:ring-2 focus:ring-[#16151A]/15 ${
                 error
-                  ? "border-[#DC2626]"
-                  : "border-[#D4D4D8] focus:border-[#16151A]"
+                  ? "border-[#DC2626] text-[#DC2626] focus:border-[#DC2626]"
+                  : "border-[#D4D4D8] text-[#16151A] focus:border-[#16151A]"
               }`}
             />
           ))}
         </div>
 
         {error && (
-          <p role="alert" className="mt-2.5 text-center text-[12px] text-[#DC2626]">
-            {error}
+          <p
+            role="alert"
+            className="mt-3 flex items-center gap-1.5 text-[12px] text-[#DC2626]"
+          >
+            <AlertTriangle
+              className="w-3.5 h-3.5 shrink-0 text-[#52525B]"
+              strokeWidth={1.8}
+              aria-hidden="true"
+            />
+            <span>{error}</span>
           </p>
         )}
 

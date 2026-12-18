@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useId, useState } from "react";
-import { Eye, EyeOff } from "lucide-react";
+import { AlertTriangle, Eye, EyeOff } from "lucide-react";
 
 export interface InputFieldProps
   extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "size"> {
@@ -94,8 +94,17 @@ export function InputField({
       )}
 
       {error && (
-        <p id={errorId} role="alert" className="mt-1.5 text-[12px] text-[#DC2626]">
-          {error}
+        <p
+          id={errorId}
+          role="alert"
+          className="mt-2 flex items-center gap-1.5 text-[12px] text-[#DC2626]"
+        >
+          <AlertTriangle
+            className="w-3.5 h-3.5 shrink-0 text-[#52525B]"
+            strokeWidth={1.8}
+            aria-hidden="true"
+          />
+          <span>{error}</span>
         </p>
       )}
     </div>

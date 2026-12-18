@@ -55,6 +55,12 @@ export interface CreatorProfile {
  */
 export const EXISTING_DEMO_EMAILS = ["aanya@example.com"];
 
+/**
+ * Entering this 6-digit code in the OTP step triggers the Figma
+ * "Incorrect Code" error state for demonstration.
+ */
+export const INVALID_DEMO_OTP = "000000";
+
 export const DEFAULT_EXISTING_PROFILE: CreatorProfile = {
   firstName: "Aanya",
   lastName: "Kapoor",
@@ -176,11 +182,11 @@ export const SAMPLE_SUBSCRIPTIONS: SubscriptionTier[] = [
 export function validateEmail(email: string): string | null {
   const trimmed = email.trim();
   if (!trimmed) {
-    return "Email is required.";
+    return "Please enter a valid email address.";
   }
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   if (!emailRegex.test(trimmed)) {
-    return "Enter a valid email address.";
+    return "Please enter a valid email address.";
   }
   return null;
 }
@@ -206,7 +212,7 @@ export function validateExistingPassword(password: string): string | null {
 
 export function validateNewPassword(password: string): string | null {
   if (!password) {
-    return "Password is required.";
+    return "Password must be 8+ characters and include a letter, a number, and a symbol.";
   }
   const hasMinLength = password.length >= 8;
   const hasLetter = /[A-Za-z]/.test(password);
@@ -214,7 +220,7 @@ export function validateNewPassword(password: string): string | null {
   const hasSymbol = /[^A-Za-z0-9]/.test(password);
 
   if (!hasMinLength || !hasLetter || !hasNumber || !hasSymbol) {
-    return "Use 8+ characters with a mix of letters, numbers & symbols.";
+    return "Password must be 8+ characters and include a letter, a number, and a symbol.";
   }
   return null;
 }
@@ -223,6 +229,9 @@ export function validateOtp(code: string): string | null {
   const cleaned = code.replace(/\D/g, "");
   if (cleaned.length !== 6) {
     return "Enter the 6-digit verification code.";
+  }
+  if (cleaned === INVALID_DEMO_OTP) {
+    return "That code didn't match. Try again.";
   }
   return null;
 }
