@@ -1,6 +1,6 @@
-# Creators.app — Creator Sign In & Onboarding Frontend
+# Creators.app — Creator Sign In, Onboarding & Bookings Frontend
 
-Frontend implementation of the creator sign-in, account recovery, phone OTP verification, profile completion (with photo cropper), and website preview/customization flow based on the provided Figma frames.
+Frontend implementation of the **Creators.app** login, account recovery, phone OTP verification, profile completion (with photo cropper), website preview/customizer, and 1:1 call bookings & availability workspace based on the provided Figma frames.
 
 ## Tech Stack
 
@@ -8,48 +8,81 @@ Frontend implementation of the creator sign-in, account recovery, phone OTP veri
 - **React 19** & **TypeScript**
 - **Tailwind CSS v4**
 - **Lucide React** (icons)
-- **Vitest** & **React Testing Library** (form validation tests)
+- **Vitest** & **React Testing Library** (form validation, flow, and accessibility tests)
 
-## Implemented Flows
+## Routes
 
-1. **Lo-Fi Landing Backdrop & Auth Entry (`3a`)**:
-   - Switch between **Email** (`Continue with Email` + Google/Apple buttons) and **Mobile Number** (`Send Code`).
-2. **Existing Account Sign In & Recovery (`3b`, `3b-recovery-1`, `3b-recovery-2`)**:
-   - Entering `aanya@example.com` routes to the existing-account password step, with password visibility toggle and the `Forgot password?` → `Send Reset Link` → `Check your inbox` recovery flow.
-3. **New Account Sign Up (`3c`)**:
-   - Entering any other valid email (e.g. `new.creator@example.com`) routes to `Create a password` with strength validation (`8+ characters with a mix of letters, numbers & symbols`).
-4. **Phone OTP Verification (`3e`)**:
-   - 6-digit code inputs with auto-advance, paste support, and a live 30-second resend timer.
-5. **Profile Completion & Photo Crop (`3f`)**:
-   - First name, last name, username with live `creators.app/{username}` preview, avatar upload/sample photo crop modal with zoom slider, `Replace Photo`, and purple active CTA state once photo is saved.
-6. **Your Website Preview & Customizer (`3g`)**:
-   - Live responsive preview of `creators.app/{username}` with interactive accent color picker (`Purple`, `Charcoal`, `Orange`, `Red`), Google Font switcher (`Geist`, `Figtree`, `DM Sans`, `Urbanist`), feed filters, `Set Reminder` event card, and subscription tier previews.
-7. **Bookings Dashboard & Availability (`C0`–`C51b`, also directly at `/bookings`)**:
-   - **First-time Intro (`C0`)**: Dark hero banner with `Set up bookings` and 2-step checklist.
-   - **Calls Landing (`C1`, `C23`, `C32`, `C36`, `C48`–`C51b`)**: KPI cards, Needs your response cards, Fan request slide-over details panel, Decline modal with reason pills + refund Undo toast, Upcoming calls with join-window (`2h 15m` / `8 min` / `Live now`) previews, cancel menu, and floating call notifications.
-   - **Availability & Pricing (`C5`, `C25`–`C27`, `C40`–`C42`)**: Weekly hours with inline `+ Add hours` (`In use` disabled times), `Copy` hours popover with `Same hours` detection, October 2026 `Add unavailable days` calendar modal with booked-call conflict warnings, Booking rules, Pricing tab, `Saving...` feedback, and unsaved-changes confirmation modals.
+| Route | Description |
+| --- | --- |
+| `/` | Lo-Fi landing page → Sign In / Sign Up (`3a`–`3e`), Profile Completion & Photo Crop (`3f`), Website Preview & Customizer (`3g`), and transition into Bookings |
+| `/bookings` | Direct entry into the Creator Bookings Dashboard (`C0` intro, `C1`–`C51b` calls management, request details drawer, decline flow, and `C5`–`C42` availability & pricing editor) |
+| `/robots.txt`, `/sitemap.xml` | Generated Next.js App Router SEO metadata routes |
 
-## Getting Started
+## Project Structure
+
+```text
+src/
+├── app/
+│   ├── layout.tsx              # Root fonts, viewport, SEO metadata, skip link
+│   ├── page.tsx                # "/" route (CreatorFlowApp)
+│   ├── bookings/page.tsx       # "/bookings" route (BookingsWorkspace)
+│   ├── robots.ts & sitemap.ts  # SEO crawler metadata
+├── types/
+│   ├── creator.ts              # Auth, profile, and website preview domain types
+│   └── booking.ts              # Calls, requests, availability, and rules types
+├── lib/
+│   ├── validation.ts           # Pure form & avatar file validation helpers
+│   └── bookingFormatters.ts    # Pure time-slot, calendar, and schedule helpers
+├── data/
+│   ├── mockData.ts             # Creator onboarding & website preview mock data
+│   └── bookingData.ts          # Calls, weekly hours, and booking rules mock data
+├── hooks/
+│   ├── useDialogA11y.ts        # Escape-to-close, focus trap/restore, scroll lock
+│   └── useDismissibleLayer.ts  # Outside-click & Escape dismiss for popovers/menus
+├── components/
+│   ├── ui/                     # Button, InputField, ModalCard, DialogOverlay
+│   ├── auth/                   # 3a–3e auth, password reset, and OTP steps
+│   ├── onboarding/             # 3f profile completion & photo crop modal
+│   ├── preview/                # 3g WebsitePreviewStep & modular preview/theme panels
+│   └── booking/                # DashboardShell, CallsLandingView, AvailabilityView & modals
+└── test/
+    ├── validation.test.tsx     # Auth, OTP keyboard/a11y, and profile validation tests
+    └── booking.test.tsx        # Request details, decline/undo, unsaved guard, Escape tests
+```
+
+## Getting Started & Validation
 
 ```bash
 # Install dependencies
 pnpm install
 
-# Run the development server
+# Start development server
 pnpm dev
 
-# Run validation tests
+# Run TypeScript type check
+pnpm typecheck
+
+# Run Vitest suite
 pnpm test
+
+# Run typecheck + tests together
+pnpm check
 
 # Build for production
 pnpm build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+Open [http://localhost:3000](http://localhost:3000) (or [http://localhost:3000/bookings](http://localhost:3000/bookings) for the bookings dashboard directly).
+
+## Accessibility & SEO Highlights
+
+- **Keyboard & Focus Management:** Shared `DialogOverlay` + `useDialogA11y` hook handles `Escape` dismissal, `Tab`/`Shift+Tab` focus trapping, focus restoration, and body scroll locking across modals and drawers; `useDismissibleLayer` handles popovers and menus; OTP inputs support `ArrowLeft`, `ArrowRight`, `Home`, `End`, `Backspace`, and clipboard paste.
+- **Screen Readers & Landmarks:** Skip-to-main-content link (`#main-content`), `aria-current="page"` on active navigation, `aria-invalid` + `aria-describedby` on validated inputs, `aria-live="polite"` status/toast announcements, and semantic `role="dialog"`, `role="tablist"`, and `role="radiogroup"` wiring.
+- **SEO:** Structured Next.js `Metadata` & `Viewport` in `layout.tsx`, per-route `title`/`description`/`canonical` in `/` and `/bookings`, OpenGraph & Twitter cards, `display: "swap"` font loading, and `robots.ts` / `sitemap.ts`.
 
 ## Assumptions & Mock Data
 
-- **No backend or real authentication:** All sign-in, sign-up, OTP, password reset, and social login actions are simulated in local client state.
+- **No backend or real authentication:** All sign-in, sign-up, OTP, password reset, social login, booking accept/decline, and availability save actions run in local client state.
 - **Demo account routing:** `aanya@example.com` is treated as an existing account (`3b`); any other valid email triggers the new account creation flow (`3c`).
-- **Demo error/fallback triggers:** Enter `000000` on OTP verification to preview the incorrect-code error, enter `aanya` as a username during profile completion to preview the taken-username suggestions, submit without a photo or upload a non-PNG/JPG or >5MB file to preview upload errors, or click **Simulate error** in the crop modal to preview the upload-failed fallback.
-- **Mock preview data:** Creator posts, highlights, upcoming event reminder toggle, and subscription tiers (`₹199/mo` and `₹599/mo`) use local sample data matching the Figma frames.
+- **Demo error/fallback triggers:** Enter `000000` on OTP verification to preview the incorrect-code error, enter `aanya` as a username during profile completion to preview taken-username suggestions, submit without a photo or upload a non-PNG/JPG or >5MB file to preview upload errors, or click **Simulate error** in the crop modal to preview the upload-failed fallback.
+- **Booking previews:** Use the call-window preview pills on `/bookings` (`2h 15m before`, `8 min (Join open)`, `Live now`, `10m toast`, `Live toast`) to inspect every call state and notification shown in Figma.

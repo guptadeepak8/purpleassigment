@@ -2,7 +2,8 @@
 
 import React from "react";
 import { CalendarDays, Clock, CreditCard, Phone, Video, X } from "lucide-react";
-import { CallRequest } from "@/data/bookingData";
+import { CallRequest } from "@/types/booking";
+import { DialogOverlay } from "@/components/ui/DialogOverlay";
 
 interface RequestDetailsPanelProps {
   request: CallRequest | null;
@@ -22,24 +23,20 @@ export function RequestDetailsPanel({
   const firstName = request.name.split(" ")[0];
 
   return (
-    <div
-      className="fixed inset-0 z-40 flex justify-end bg-black/25"
-      role="dialog"
-      aria-modal="true"
-      aria-label={`${request.name} booking request details`}
+    <DialogOverlay
+      open={Boolean(request)}
+      variant="drawer"
+      ariaLabel={`${request.name} booking request details`}
+      onClose={onClose}
     >
-      <button
-        type="button"
-        aria-label="Close details panel"
-        onClick={onClose}
-        className="flex-1 cursor-default"
-      />
-
       <aside className="relative w-full max-w-[420px] bg-white h-full shadow-[0_20px_60px_rgba(0,0,0,0.18)] flex flex-col">
         {/* Header */}
         <div className="px-6 pt-6 pb-5 border-b border-[#EFEFF2] flex items-start justify-between gap-3">
           <div className="flex items-start gap-3.5">
-            <span className="w-11 h-11 rounded-full bg-[#F2F2F4] text-[#16151A] text-[15px] font-semibold flex items-center justify-center shrink-0">
+            <span
+              aria-hidden="true"
+              className="w-11 h-11 rounded-full bg-[#F2F2F4] text-[#16151A] text-[15px] font-semibold flex items-center justify-center shrink-0"
+            >
               {request.initials}
             </span>
             <div>
@@ -54,7 +51,7 @@ export function RequestDetailsPanel({
                   {request.badge}
                 </span>
                 <span className="inline-flex items-center gap-1 rounded-full bg-[#FEF4E6] px-2.5 py-0.5 text-[11px] font-medium text-[#B45309]">
-                  <Clock className="w-3 h-3" />
+                  <Clock className="w-3 h-3" aria-hidden="true" />
                   {request.respondIn}
                 </span>
               </div>
@@ -64,10 +61,10 @@ export function RequestDetailsPanel({
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close"
-            className="p-1.5 text-[#71717A] hover:text-[#16151A] hover:bg-[#F4F4F5] rounded-md transition-colors cursor-pointer"
+            aria-label="Close details panel"
+            className="p-1.5 text-[#71717A] hover:text-[#16151A] hover:bg-[#F4F4F5] rounded-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5B26F8] cursor-pointer"
           >
-            <X className="w-4 h-4" />
+            <X className="w-4 h-4" aria-hidden="true" />
           </button>
         </div>
 
@@ -75,9 +72,15 @@ export function RequestDetailsPanel({
         <div className="flex-1 overflow-y-auto px-6 py-5 space-y-5">
           <div className="flex items-start gap-3">
             {request.callType === "Video" ? (
-              <Video className="w-4 h-4 text-[#71717A] mt-0.5 shrink-0" />
+              <Video
+                className="w-4 h-4 text-[#71717A] mt-0.5 shrink-0"
+                aria-hidden="true"
+              />
             ) : (
-              <Phone className="w-4 h-4 text-[#71717A] mt-0.5 shrink-0" />
+              <Phone
+                className="w-4 h-4 text-[#71717A] mt-0.5 shrink-0"
+                aria-hidden="true"
+              />
             )}
             <div>
               <p className="text-[11.5px] text-[#71717A]">Call</p>
@@ -88,7 +91,10 @@ export function RequestDetailsPanel({
           </div>
 
           <div className="flex items-start gap-3">
-            <CalendarDays className="w-4 h-4 text-[#71717A] mt-0.5 shrink-0" />
+            <CalendarDays
+              className="w-4 h-4 text-[#71717A] mt-0.5 shrink-0"
+              aria-hidden="true"
+            />
             <div>
               <p className="text-[11.5px] text-[#71717A]">When</p>
               <p className="text-[13.5px] font-semibold text-[#16151A] mt-0.5">
@@ -103,7 +109,10 @@ export function RequestDetailsPanel({
           </div>
 
           <div className="flex items-start gap-3">
-            <CreditCard className="w-4 h-4 text-[#71717A] mt-0.5 shrink-0" />
+            <CreditCard
+              className="w-4 h-4 text-[#71717A] mt-0.5 shrink-0"
+              aria-hidden="true"
+            />
             <div>
               <p className="text-[11.5px] text-[#71717A]">Payment</p>
               <p className="text-[13.5px] font-semibold text-[#16151A] mt-0.5">
@@ -144,6 +153,6 @@ export function RequestDetailsPanel({
           </button>
         </div>
       </aside>
-    </div>
+    </DialogOverlay>
   );
 }

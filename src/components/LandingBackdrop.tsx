@@ -58,7 +58,10 @@ export function LandingBackdrop({ blurred, onOpenAuth }: LandingBackdropProps) {
         </header>
 
         {/* Lo-Fi Hero Section */}
-        <main className="flex-1 flex flex-col items-center px-4 sm:px-6 pt-14 sm:pt-20 pb-20">
+        <main
+          id="main-content"
+          className="flex-1 flex flex-col items-center px-4 sm:px-6 pt-14 sm:pt-20 pb-20"
+        >
           <p className="text-[10.5px] font-medium tracking-[0.14em] uppercase text-[#8C8C8C] mb-4">
             PLACEHOLDER EYEBROW TEXT
           </p>

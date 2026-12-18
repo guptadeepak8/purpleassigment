@@ -1,12 +1,13 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useMemo, useRef, useState } from "react";
+import { DayAvailability, WeekdayKey } from "@/types/booking";
 import {
-  DayAvailability,
-  formatSlotLabel,
+  formatDayHoursSummary,
+  formatShortDayList,
   slotsMatch,
-  WeekdayKey,
-} from "@/data/bookingData";
+} from "@/lib/bookingFormatters";
+import { useDismissibleLayer } from "@/hooks/useDismissibleLayer";
 
 interface CopyHoursPopoverProps {
   sourceDay: DayAvailability;
@@ -15,22 +16,20 @@ interface CopyHoursPopoverProps {
   onApplyCopy: (targetDays: WeekdayKey[]) => void;
 }
 
-const SHORT_DAY: Record<WeekdayKey, string> = {
-  Monday: "Mon",
-  Tuesday: "Tue",
-  Wednesday: "Wed",
-  Thursday: "Thu",
-  Friday: "Fri",
-  Saturday: "Sat",
-  Sunday: "Sun",
-};
-
 export function CopyHoursPopover({
   sourceDay,
   allDays,
   onClose,
   onApplyCopy,
 }: CopyHoursPopoverProps) {
+  const popoverRef = useRef<HTMLDivElement | null>(null);
+
+  useDismissibleLayer({
+    open: true,
+    containerRef: popoverRef,
+    onDismiss: onClose,
+  });
+
   const otherDays = useMemo(
     () => allDays.filter((d) => d.day !== sourceDay.day),
     [allDays, sourceDay.day]
@@ -51,12 +50,11 @@ export function CopyHoursPopover({
     [matchingDays]
   );
 
-  const [selectedDays, setSelectedDays] = useState<WeekdayKey[]>(() => {
-    const eligible = otherDays.filter(
-      (d) => !matchingDaySet.has(d.day) && d.enabled
-    );
-    return eligible.map((d) => d.day);
-  });
+  const [selectedDays, setSelectedDays] = useState<WeekdayKey[]>(() =>
+    otherDays
+      .filter((d) => !matchingDaySet.has(d.day) && d.enabled)
+      .map((d) => d.day)
+  );
 
   const toggleDay = (day: WeekdayKey) => {
     if (matchingDaySet.has(day)) return;
@@ -65,20 +63,12 @@ export function CopyHoursPopover({
     );
   };
 
-  const hoursSummary =
-    sourceDay.enabled && sourceDay.slots.length > 0
-      ? sourceDay.slots.map(formatSlotLabel).join(", ")
-      : "Unavailable";
+  const hoursSummary = formatDayHoursSummary(sourceDay);
 
-  const matchingNotice = useMemo(() => {
-    if (matchingDays.length === 0) return null;
-    const names = matchingDays.map((d) => SHORT_DAY[d.day]);
-    const joined =
-      names.length === 1
-        ? names[0]
-        : `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
-    return `${joined} already have these hours — nothing to copy there.`;
-  }, [matchingDays]);
+  const matchingNotice =
+    matchingDays.length > 0
+      ? `${formatShortDayList(matchingDays.map((d) => d.day))} already have these hours — nothing to copy there.`
+      : null;
 
   const ctaLabel =
     selectedDays.length === 1
@@ -87,6 +77,7 @@ export function CopyHoursPopover({
 
   return (
     <div
+      ref={popoverRef}
       role="dialog"
       aria-label={`Copy ${sourceDay.day}'s hours`}
       className="absolute right-0 top-9 z-30 w-[290px] rounded-[16px] border border-[#E6E6EB] bg-white p-4 shadow-[0_16px_44px_rgba(0,0,0,0.14)]"
@@ -143,7 +134,7 @@ export function CopyHoursPopover({
         <button
           type="button"
           onClick={onClose}
-          className="h-[34px] px-3.5 rounded-[8px] border border-[#E4E4E7] bg-white text-[12.5px] font-medium text-[#16151A] hover:bg-[#F8F8FA] cursor-pointer"
+          className="h-[34px] px-3.5 rounded-[8px] border border-[#E4E4E7] bg-white text-[12.5px] font-medium text-[#16151A] hover:bg-[#F8F8FA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5B26F8] cursor-pointer"
         >
           Cancel
         </button>
@@ -151,7 +142,7 @@ export function CopyHoursPopover({
           type="button"
           disabled={selectedDays.length === 0}
           onClick={() => onApplyCopy(selectedDays)}
-          className="h-[34px] px-3.5 rounded-[8px] bg-[#16151A] text-[12.5px] font-medium text-white hover:bg-[#27262E] disabled:bg-[#E4E4E8] disabled:text-[#9A9AA3] cursor-pointer disabled:cursor-not-allowed"
+          className="h-[34px] px-3.5 rounded-[8px] bg-[#16151A] text-[12.5px] font-medium text-white hover:bg-[#27262E] disabled:bg-[#E4E4E8] disabled:text-[#9A9AA3] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5B26F8] cursor-pointer disabled:cursor-not-allowed"
         >
           {ctaLabel}
         </button>

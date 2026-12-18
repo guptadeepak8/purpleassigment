@@ -17,7 +17,9 @@ import {
   Zap,
 } from "lucide-react";
 
-export type DashboardNavId = "home" | "bookings";
+import { DashboardNavId } from "@/types/booking";
+
+export type { DashboardNavId };
 
 interface DashboardShellProps {
   activeNav: DashboardNavId;
@@ -99,6 +101,7 @@ export function DashboardShell({
             <li>
               <button
                 type="button"
+                aria-current={activeNav === "home" ? "page" : undefined}
                 onClick={() => {
                   onSelectNav("home");
                   setMobileMenuOpen(false);
@@ -116,6 +119,7 @@ export function DashboardShell({
             <li>
               <button
                 type="button"
+                aria-current={activeNav === "bookings" ? "page" : undefined}
                 onClick={() => {
                   onSelectNav("bookings");
                   setMobileMenuOpen(false);
@@ -257,7 +261,10 @@ export function DashboardShell({
           <span className="w-9" />
         </div>
 
-        <main className="flex-1 px-4 sm:px-8 py-6 sm:py-8 max-w-[1160px] w-full">
+        <main
+          id="main-content"
+          className="flex-1 px-4 sm:px-8 py-6 sm:py-8 max-w-[1160px] w-full"
+        >
           {children}
         </main>
       </div>

@@ -1,10 +1,10 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useId, useRef, useState } from "react";
 import { AlertTriangle } from "lucide-react";
 import { ModalCard } from "@/components/ui/ModalCard";
 import { Button } from "@/components/ui/Button";
-import { validateOtp } from "@/data/mockData";
+import { validateOtp } from "@/lib/validation";
 
 interface OtpVerificationStepProps {
   phone: string;
@@ -12,26 +12,38 @@ interface OtpVerificationStepProps {
   onVerified: () => void;
 }
 
+const OTP_LENGTH = 6;
+const EMPTY_DIGITS = ["", "", "", "", "", ""];
+
 export function OtpVerificationStep({
   phone,
   onBack,
   onVerified,
 }: OtpVerificationStepProps) {
-  const [digits, setDigits] = useState<string[]>(["", "", "", "", "", ""]);
+  const [digits, setDigits] = useState<string[]>(EMPTY_DIGITS);
   const [error, setError] = useState<string | null>(null);
   const [secondsLeft, setSecondsLeft] = useState(30);
+  const [resendAnnouncement, setResendAnnouncement] = useState<string | null>(
+    null
+  );
   const inputRefs = useRef<Array<HTMLInputElement | null>>([]);
+  const errorId = useId();
 
   useEffect(() => {
     if (secondsLeft <= 0) return;
-    const timer = window.setInterval(() => {
-      setSecondsLeft((prev) => (prev > 0 ? prev - 1 : 0));
+    const timer = window.setTimeout(() => {
+      setSecondsLeft((prev) => Math.max(0, prev - 1));
     }, 1000);
-    return () => window.clearInterval(timer);
+    return () => window.clearTimeout(timer);
   }, [secondsLeft]);
 
   const code = digits.join("");
-  const isComplete = code.length === 6;
+  const isComplete = code.length === OTP_LENGTH;
+
+  const focusBox = (index: number) => {
+    const clamped = Math.max(0, Math.min(OTP_LENGTH - 1, index));
+    inputRefs.current[clamped]?.focus();
+  };
 
   const handleDigitChange = (index: number, rawValue: string) => {
     const cleaned = rawValue.replace(/\D/g, "");
@@ -44,17 +56,16 @@ export function OtpVerificationStep({
 
     const next = [...digits];
     if (cleaned.length > 1) {
-      for (let i = 0; i < 6 && i < cleaned.length; i++) {
+      for (let i = 0; i < OTP_LENGTH && i < cleaned.length; i++) {
         next[i] = cleaned[i];
       }
       setDigits(next);
-      const focusIdx = Math.min(cleaned.length, 5);
-      inputRefs.current[focusIdx]?.focus();
+      focusBox(cleaned.length);
     } else {
       next[index] = cleaned;
       setDigits(next);
-      if (index < 5) {
-        inputRefs.current[index + 1]?.focus();
+      if (index < OTP_LENGTH - 1) {
+        focusBox(index + 1);
       }
     }
     if (error) setError(null);
@@ -65,21 +76,41 @@ export function OtpVerificationStep({
     e: React.KeyboardEvent<HTMLInputElement>
   ) => {
     if (e.key === "Backspace" && !digits[index] && index > 0) {
-      inputRefs.current[index - 1]?.focus();
+      focusBox(index - 1);
+    } else if (e.key === "ArrowLeft" && index > 0) {
+      e.preventDefault();
+      focusBox(index - 1);
+    } else if (e.key === "ArrowRight" && index < OTP_LENGTH - 1) {
+      e.preventDefault();
+      focusBox(index + 1);
+    } else if (e.key === "Home") {
+      e.preventDefault();
+      focusBox(0);
+    } else if (e.key === "End") {
+      e.preventDefault();
+      focusBox(OTP_LENGTH - 1);
     }
   };
 
   const handlePaste = (e: React.ClipboardEvent<HTMLInputElement>) => {
     e.preventDefault();
-    const pasted = e.clipboardData.getData("text").replace(/\D/g, "").slice(0, 6);
+    const pasted = e.clipboardData
+      .getData("text")
+      .replace(/\D/g, "")
+      .slice(0, OTP_LENGTH);
     if (!pasted) return;
-    const next = ["", "", "", "", "", ""];
+    const next = [...EMPTY_DIGITS];
     for (let i = 0; i < pasted.length; i++) {
       next[i] = pasted[i];
     }
     setDigits(next);
     setError(null);
-    inputRefs.current[Math.min(pasted.length, 5)]?.focus();
+    focusBox(pasted.length);
+  };
+
+  const handleResend = () => {
+    setSecondsLeft(30);
+    setResendAnnouncement(`New verification code sent to ${phone}.`);
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -121,8 +152,10 @@ export function OtpVerificationStep({
               type="text"
               inputMode="numeric"
               autoComplete={index === 0 ? "one-time-code" : "off"}
-              maxLength={6}
-              aria-label={`Digit ${index + 1} of 6`}
+              maxLength={OTP_LENGTH}
+              aria-label={`Digit ${index + 1} of ${OTP_LENGTH}`}
+              aria-invalid={error ? "true" : undefined}
+              aria-describedby={error ? errorId : undefined}
               value={digit}
               onChange={(e) => handleDigitChange(index, e.target.value)}
               onKeyDown={(e) => handleKeyDown(index, e)}
@@ -138,6 +171,7 @@ export function OtpVerificationStep({
 
         {error && (
           <p
+            id={errorId}
             role="alert"
             className="mt-3 flex items-center gap-1.5 text-[12px] text-[#DC2626]"
           >
@@ -159,12 +193,15 @@ export function OtpVerificationStep({
           ) : (
             <button
               type="button"
-              onClick={() => setSecondsLeft(30)}
+              onClick={handleResend}
               className="text-[#16151A] font-semibold hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5B26F8] rounded cursor-pointer"
             >
               Resend code
             </button>
           )}
+          <span className="sr-only" aria-live="polite">
+            {resendAnnouncement}
+          </span>
         </div>
 
         <Button

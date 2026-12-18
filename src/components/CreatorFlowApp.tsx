@@ -2,7 +2,8 @@
 
 import React, { useState } from "react";
 import { LandingBackdrop } from "@/components/LandingBackdrop";
-import { AuthEntryStep, AuthMethod } from "@/components/auth/AuthEntryStep";
+import { DialogOverlay } from "@/components/ui/DialogOverlay";
+import { AuthEntryStep } from "@/components/auth/AuthEntryStep";
 import { ExistingPasswordStep } from "@/components/auth/ExistingPasswordStep";
 import { ResetPasswordStep } from "@/components/auth/ResetPasswordStep";
 import { CreatePasswordStep } from "@/components/auth/CreatePasswordStep";
@@ -10,36 +11,16 @@ import { OtpVerificationStep } from "@/components/auth/OtpVerificationStep";
 import { ProfileCompletionStep } from "@/components/onboarding/ProfileCompletionStep";
 import { PhotoCropModal } from "@/components/onboarding/PhotoCropModal";
 import { WebsitePreviewStep } from "@/components/preview/WebsitePreviewStep";
+import { BookingsWorkspace } from "@/components/booking/BookingsWorkspace";
 import {
-  BookingsSubView,
-  BookingsWorkspace,
-} from "@/components/booking/BookingsWorkspace";
-import {
-  CreatorProfile,
   DEFAULT_EXISTING_PROFILE,
-  isExistingAccount,
+  EMPTY_CREATOR_PROFILE,
 } from "@/data/mockData";
+import { isExistingAccount } from "@/lib/validation";
+import { AuthMethod, CreatorProfile, FlowStep } from "@/types/creator";
+import { BookingsSubView } from "@/types/booking";
 
-export type FlowStep =
-  | "landing"
-  | "auth-entry"
-  | "existing-password"
-  | "reset-request"
-  | "reset-sent"
-  | "create-password"
-  | "otp-verify"
-  | "profile-completion"
-  | "photo-crop"
-  | "website-preview"
-  | "bookings";
-
-const EMPTY_PROFILE: CreatorProfile = {
-  firstName: "",
-  lastName: "",
-  username: "",
-  avatarUrl: null,
-  avatarZoom: 1,
-};
+export type { FlowStep };
 
 interface CreatorFlowAppProps {
   initialStep?: FlowStep;
@@ -52,18 +33,21 @@ export function CreatorFlowApp({
   const [authMethod, setAuthMethod] = useState<AuthMethod>("email");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
-  const [profile, setProfile] = useState<CreatorProfile>(EMPTY_PROFILE);
+  const [profile, setProfile] = useState<CreatorProfile>(EMPTY_CREATOR_PROFILE);
   const [photoError, setPhotoError] = useState<string | null>(null);
   const [bookingsInitialView, setBookingsInitialView] =
     useState<BookingsSubView>("calls");
 
+  const goToAuthEntry = (method?: AuthMethod) => {
+    if (method) setAuthMethod(method);
+    setStep("auth-entry");
+  };
+
   const handleContinueEmail = (submittedEmail: string) => {
     setEmail(submittedEmail);
-    if (isExistingAccount(submittedEmail)) {
-      setStep("existing-password");
-    } else {
-      setStep("create-password");
-    }
+    setStep(
+      isExistingAccount(submittedEmail) ? "existing-password" : "create-password"
+    );
   };
 
   const handleSendCode = (submittedPhone: string) => {
@@ -73,9 +57,11 @@ export function CreatorFlowApp({
 
   const handleSocialAuth = (provider: "Google" | "Apple") => {
     setEmail(
-      provider === "Google" ? "creator.google@example.com" : "creator.apple@example.com"
+      provider === "Google"
+        ? "creator.google@example.com"
+        : "creator.apple@example.com"
     );
-    setProfile(EMPTY_PROFILE);
+    setProfile(EMPTY_CREATOR_PROFILE);
     setStep("profile-completion");
   };
 
@@ -88,7 +74,7 @@ export function CreatorFlowApp({
     setEmail("");
     setPhone("");
     setAuthMethod("email");
-    setProfile(EMPTY_PROFILE);
+    setProfile(EMPTY_CREATOR_PROFILE);
     setPhotoError(null);
     setStep("auth-entry");
   };
@@ -122,142 +108,124 @@ export function CreatorFlowApp({
 
   const isModalOpen = step !== "landing";
 
+  const renderModalStep = () => {
+    switch (step) {
+      case "auth-entry":
+        return (
+          <AuthEntryStep
+            method={authMethod}
+            email={email}
+            phone={phone}
+            onMethodChange={setAuthMethod}
+            onEmailChange={setEmail}
+            onPhoneChange={setPhone}
+            onContinueEmail={handleContinueEmail}
+            onSendCode={handleSendCode}
+            onSocialAuth={handleSocialAuth}
+          />
+        );
+      case "existing-password":
+        return (
+          <ExistingPasswordStep
+            email={email}
+            onBack={() => goToAuthEntry()}
+            onEditEmail={() => goToAuthEntry("email")}
+            onForgotPassword={() => setStep("reset-request")}
+            onLoginSuccess={handleExistingLoginSuccess}
+          />
+        );
+      case "reset-request":
+      case "reset-sent":
+        return (
+          <ResetPasswordStep
+            mode={step === "reset-request" ? "request" : "sent"}
+            email={email}
+            onBack={() =>
+              setStep(
+                step === "reset-request" ? "existing-password" : "reset-request"
+              )
+            }
+            onEditEmail={() => goToAuthEntry("email")}
+            onSendResetLink={() => setStep("reset-sent")}
+            onBackToLogin={() => setStep("existing-password")}
+          />
+        );
+      case "create-password":
+        return (
+          <CreatePasswordStep
+            email={email}
+            onBack={() => goToAuthEntry()}
+            onEditEmail={() => goToAuthEntry("email")}
+            onCreateAccount={() => setStep("profile-completion")}
+          />
+        );
+      case "otp-verify":
+        return (
+          <OtpVerificationStep
+            phone={phone}
+            onBack={() => goToAuthEntry("phone")}
+            onVerified={() => setStep("profile-completion")}
+          />
+        );
+      case "profile-completion":
+        return (
+          <ProfileCompletionStep
+            profile={profile}
+            photoError={photoError}
+            onClearPhotoError={() => setPhotoError(null)}
+            onChange={setProfile}
+            onOpenCropModal={() => setStep("photo-crop")}
+            onContinue={() => setStep("website-preview")}
+          />
+        );
+      case "photo-crop":
+        return (
+          <PhotoCropModal
+            initialImageUrl={
+              profile.avatarUrl && profile.avatarUrl !== "/images/avatar.png"
+                ? profile.avatarUrl
+                : "/images/crop-preview.png"
+            }
+            initialZoom={profile.avatarZoom}
+            onCancel={() => setStep("profile-completion")}
+            onInvalidFile={(message) => {
+              setPhotoError(message);
+              setStep("profile-completion");
+            }}
+            onSave={(croppedUrl, zoom) => {
+              setPhotoError(null);
+              setProfile((prev) => ({
+                ...prev,
+                avatarUrl: croppedUrl,
+                avatarZoom: zoom,
+              }));
+              setStep("profile-completion");
+            }}
+          />
+        );
+      default:
+        return null;
+    }
+  };
+
   return (
     <div className="relative min-h-screen w-full overflow-x-hidden">
       <LandingBackdrop
         blurred={isModalOpen}
-        onOpenAuth={() => setStep("auth-entry")}
+        onOpenAuth={() => goToAuthEntry()}
       />
 
-      {isModalOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label="Creator sign in and onboarding"
-          onClick={(e) => {
-            if (e.target === e.currentTarget && step === "auth-entry") {
-              setStep("landing");
-            }
-          }}
-          className="fixed inset-0 z-20 flex items-center justify-center p-4 sm:p-6 overflow-y-auto bg-white/35"
-        >
-          <div className="w-full flex justify-center my-auto">
-            {step === "auth-entry" && (
-              <AuthEntryStep
-                method={authMethod}
-                email={email}
-                phone={phone}
-                onMethodChange={setAuthMethod}
-                onEmailChange={setEmail}
-                onPhoneChange={setPhone}
-                onContinueEmail={handleContinueEmail}
-                onSendCode={handleSendCode}
-                onSocialAuth={handleSocialAuth}
-              />
-            )}
-
-            {step === "existing-password" && (
-              <ExistingPasswordStep
-                email={email}
-                onBack={() => setStep("auth-entry")}
-                onEditEmail={() => {
-                  setAuthMethod("email");
-                  setStep("auth-entry");
-                }}
-                onForgotPassword={() => setStep("reset-request")}
-                onLoginSuccess={handleExistingLoginSuccess}
-              />
-            )}
-
-            {step === "reset-request" && (
-              <ResetPasswordStep
-                mode="request"
-                email={email}
-                onBack={() => setStep("existing-password")}
-                onEditEmail={() => {
-                  setAuthMethod("email");
-                  setStep("auth-entry");
-                }}
-                onSendResetLink={() => setStep("reset-sent")}
-                onBackToLogin={() => setStep("existing-password")}
-              />
-            )}
-
-            {step === "reset-sent" && (
-              <ResetPasswordStep
-                mode="sent"
-                email={email}
-                onBack={() => setStep("reset-request")}
-                onEditEmail={() => {
-                  setAuthMethod("email");
-                  setStep("auth-entry");
-                }}
-                onSendResetLink={() => setStep("reset-sent")}
-                onBackToLogin={() => setStep("existing-password")}
-              />
-            )}
-
-            {step === "create-password" && (
-              <CreatePasswordStep
-                email={email}
-                onBack={() => setStep("auth-entry")}
-                onEditEmail={() => {
-                  setAuthMethod("email");
-                  setStep("auth-entry");
-                }}
-                onCreateAccount={() => setStep("profile-completion")}
-              />
-            )}
-
-            {step === "otp-verify" && (
-              <OtpVerificationStep
-                phone={phone}
-                onBack={() => {
-                  setAuthMethod("phone");
-                  setStep("auth-entry");
-                }}
-                onVerified={() => setStep("profile-completion")}
-              />
-            )}
-
-            {step === "profile-completion" && (
-              <ProfileCompletionStep
-                profile={profile}
-                photoError={photoError}
-                onClearPhotoError={() => setPhotoError(null)}
-                onChange={setProfile}
-                onOpenCropModal={() => setStep("photo-crop")}
-                onContinue={() => setStep("website-preview")}
-              />
-            )}
-
-            {step === "photo-crop" && (
-              <PhotoCropModal
-                initialImageUrl={
-                  profile.avatarUrl && profile.avatarUrl !== "/images/avatar.png"
-                    ? profile.avatarUrl
-                    : "/images/crop-preview.png"
-                }
-                initialZoom={profile.avatarZoom}
-                onCancel={() => setStep("profile-completion")}
-                onInvalidFile={(message) => {
-                  setPhotoError(message);
-                  setStep("profile-completion");
-                }}
-                onSave={(croppedUrl, zoom) => {
-                  setPhotoError(null);
-                  setProfile((prev) => ({
-                    ...prev,
-                    avatarUrl: croppedUrl,
-                    avatarZoom: zoom,
-                  }));
-                  setStep("profile-completion");
-                }}
-              />
-            )}
-          </div>
+      <DialogOverlay
+        open={isModalOpen}
+        variant="auth"
+        ariaLabel="Creator sign in and onboarding"
+        closeOnBackdropClick={step === "auth-entry"}
+        onClose={step === "auth-entry" ? () => setStep("landing") : undefined}
+      >
+        <div className="w-full flex justify-center my-auto">
+          {renderModalStep()}
         </div>
-      )}
+      </DialogOverlay>
     </div>
   );
 }

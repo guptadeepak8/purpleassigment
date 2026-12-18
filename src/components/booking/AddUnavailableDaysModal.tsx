@@ -1,11 +1,17 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
-import { AlertTriangle, CalendarDays, ChevronLeft, ChevronRight, X } from "lucide-react";
+import React, { useId, useMemo, useState } from "react";
 import {
-  OCTOBER_BOOKED_CONFLICTS,
-  UnavailableRange,
-} from "@/data/bookingData";
+  AlertTriangle,
+  CalendarDays,
+  ChevronLeft,
+  ChevronRight,
+  X,
+} from "lucide-react";
+import { OCTOBER_BOOKED_CONFLICTS } from "@/data/bookingData";
+import { formatOctDay } from "@/lib/bookingFormatters";
+import { UnavailableRange } from "@/types/booking";
+import { DialogOverlay } from "@/components/ui/DialogOverlay";
 
 interface AddUnavailableDaysModalProps {
   open: boolean;
@@ -19,12 +25,6 @@ const WEEKDAY_HEADERS = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"];
 const OCT_2026_LEADING_BLANKS = 3;
 const OCT_2026_DAYS = Array.from({ length: 31 }, (_, i) => i + 1);
 
-const WEEKDAY_NAMES = ["Thu", "Fri", "Sat", "Sun", "Mon", "Tue", "Wed"];
-function formatOctDay(day: number): string {
-  const dow = WEEKDAY_NAMES[(day - 1) % 7];
-  return `${dow}, Oct ${day}`;
-}
-
 export function AddUnavailableDaysModal({
   open,
   existingRanges,
@@ -34,6 +34,7 @@ export function AddUnavailableDaysModal({
   const [startDay, setStartDay] = useState<number>(20);
   const [endDay, setEndDay] = useState<number>(22);
   const [note, setNote] = useState("Goa shoot");
+  const titleId = useId();
 
   const existingDaySet = useMemo(() => {
     const set = new Set<number>();
@@ -88,16 +89,14 @@ export function AddUnavailableDaysModal({
   };
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/35 p-4 overflow-y-auto"
-      role="dialog"
-      aria-modal="true"
-      aria-label="Add unavailable days"
-    >
+    <DialogOverlay open={open} ariaLabelledBy={titleId} onClose={onCancel}>
       <div className="w-full max-w-[490px] rounded-[20px] bg-white p-6 shadow-[0_24px_64px_rgba(0,0,0,0.2)] my-auto">
         <div className="flex items-start justify-between gap-3 mb-4">
           <div>
-            <h2 className="text-[19px] font-bold tracking-[-0.015em] text-[#16151A]">
+            <h2
+              id={titleId}
+              className="text-[19px] font-bold tracking-[-0.015em] text-[#16151A]"
+            >
               Add unavailable days
             </h2>
             <p className="mt-1 text-[12.5px] text-[#71717A]">
@@ -109,14 +108,13 @@ export function AddUnavailableDaysModal({
             type="button"
             onClick={onCancel}
             aria-label="Close modal"
-            className="p-1 text-[#71717A] hover:text-[#16151A] rounded-md cursor-pointer"
+            className="p-1 text-[#71717A] hover:text-[#16151A] rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5B26F8] cursor-pointer"
           >
-            <X className="w-4 h-4" />
+            <X className="w-4 h-4" aria-hidden="true" />
           </button>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
-          {/* Calendar Card */}
           <div className="rounded-[14px] border border-[#E6E6EB] p-4">
             <div className="flex items-center justify-between mb-3">
               <button
@@ -124,7 +122,7 @@ export function AddUnavailableDaysModal({
                 aria-label="Previous month"
                 className="p-1 text-[#71717A] hover:text-[#16151A] rounded cursor-pointer"
               >
-                <ChevronLeft className="w-4 h-4" />
+                <ChevronLeft className="w-4 h-4" aria-hidden="true" />
               </button>
               <span className="text-[13.5px] font-semibold text-[#16151A]">
                 October 2026
@@ -134,11 +132,15 @@ export function AddUnavailableDaysModal({
                 aria-label="Next month"
                 className="p-1 text-[#71717A] hover:text-[#16151A] rounded cursor-pointer"
               >
-                <ChevronRight className="w-4 h-4" />
+                <ChevronRight className="w-4 h-4" aria-hidden="true" />
               </button>
             </div>
 
-            <div className="grid grid-cols-7 gap-y-1 text-center">
+            <div
+              className="grid grid-cols-7 gap-y-1 text-center"
+              role="grid"
+              aria-label="October 2026 calendar"
+            >
               {WEEKDAY_HEADERS.map((h) => (
                 <span
                   key={h}
@@ -163,8 +165,10 @@ export function AddUnavailableDaysModal({
                     key={day}
                     type="button"
                     disabled={isPast || isExisting}
+                    aria-label={`October ${day}, 2026`}
+                    aria-pressed={isStartOrEnd || isInBetween}
                     onClick={() => handleDayClick(day)}
-                    className={`h-[34px] rounded-[8px] text-[12.5px] font-medium transition-colors ${
+                    className={`h-[34px] rounded-[8px] text-[12.5px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5B26F8] ${
                       isStartOrEnd
                         ? "bg-[#16151A] text-white"
                         : isInBetween
@@ -188,13 +192,17 @@ export function AddUnavailableDaysModal({
             )}
           </div>
 
-          {/* Selected Range Summary */}
-          <div className="flex items-center gap-2 rounded-[10px] bg-[#F5F4F1] px-3.5 py-2.5 text-[12.5px] font-medium text-[#16151A]">
-            <CalendarDays className="w-3.5 h-3.5 text-[#52525B]" />
+          <div
+            aria-live="polite"
+            className="flex items-center gap-2 rounded-[10px] bg-[#F5F4F1] px-3.5 py-2.5 text-[12.5px] font-medium text-[#16151A]"
+          >
+            <CalendarDays
+              className="w-3.5 h-3.5 text-[#52525B]"
+              aria-hidden="true"
+            />
             <span>{rangeSummary}</span>
           </div>
 
-          {/* Optional Note */}
           <div>
             <label
               htmlFor="unavailable-note"
@@ -213,11 +221,16 @@ export function AddUnavailableDaysModal({
             />
           </div>
 
-          {/* Conflict Warning Banner */}
           {conflicts.length > 0 && (
-            <div className="rounded-[12px] border border-[#F6DFBE] bg-[#FDF5E9] p-3.5 text-[12px]">
+            <div
+              role="status"
+              className="rounded-[12px] border border-[#F6DFBE] bg-[#FDF5E9] p-3.5 text-[12px]"
+            >
               <p className="flex items-center gap-1.5 font-semibold text-[#B45309]">
-                <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
+                <AlertTriangle
+                  className="w-3.5 h-3.5 shrink-0"
+                  aria-hidden="true"
+                />
                 <span>
                   {conflicts.length} booked{" "}
                   {conflicts.length === 1 ? "call falls" : "calls fall"} on
@@ -240,24 +253,23 @@ export function AddUnavailableDaysModal({
             </div>
           )}
 
-          {/* Actions */}
           <div className="flex items-center justify-end gap-2.5 pt-1">
             <button
               type="button"
               onClick={onCancel}
-              className="h-[40px] px-4 rounded-[10px] border border-[#E4E4E7] bg-white text-[13px] font-medium text-[#16151A] hover:bg-[#F8F8FA] cursor-pointer"
+              className="h-[40px] px-4 rounded-[10px] border border-[#E4E4E7] bg-white text-[13px] font-medium text-[#16151A] hover:bg-[#F8F8FA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5B26F8] cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="h-[40px] px-5 rounded-[10px] bg-[#16151A] text-[13px] font-medium text-white hover:bg-[#27262E] cursor-pointer"
+              className="h-[40px] px-5 rounded-[10px] bg-[#16151A] text-[13px] font-medium text-white hover:bg-[#27262E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5B26F8] cursor-pointer"
             >
               Add unavailable days
             </button>
           </div>
         </form>
       </div>
-    </div>
+    </DialogOverlay>
   );
 }

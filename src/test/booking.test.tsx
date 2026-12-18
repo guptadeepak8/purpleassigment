@@ -66,4 +66,38 @@ describe("Bookings flow", () => {
       screen.getByRole("heading", { name: /^bookings$/i })
     ).toBeInTheDocument();
   });
+
+  it("closes request details drawer and copy hours popover with Escape key", async () => {
+    const user = userEvent.setup();
+    render(<BookingsWorkspace initialView="calls" />);
+
+    const viewDetailsButtons = screen.getAllByRole("button", {
+      name: /view details/i,
+    });
+    await user.click(viewDetailsButtons[0]);
+    expect(
+      screen.getByRole("dialog", { name: /priya sharma booking request details/i })
+    ).toBeInTheDocument();
+
+    await user.keyboard("{Escape}");
+    expect(
+      screen.queryByRole("dialog", {
+        name: /priya sharma booking request details/i,
+      })
+    ).not.toBeInTheDocument();
+
+    await user.click(
+      screen.getByRole("button", { name: /manage availability & pricing/i })
+    );
+    const copyButtons = screen.getAllByRole("button", { name: /^copy$/i });
+    await user.click(copyButtons[0]);
+    expect(
+      screen.getByRole("dialog", { name: /copy monday's hours/i })
+    ).toBeInTheDocument();
+
+    await user.keyboard("{Escape}");
+    expect(
+      screen.queryByRole("dialog", { name: /copy monday's hours/i })
+    ).not.toBeInTheDocument();
+  });
 });

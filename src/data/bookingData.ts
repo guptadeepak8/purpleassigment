@@ -1,77 +1,17 @@
-export type CallType = "Video" | "Voice";
+import {
+  BookedConflict,
+  BookingRules,
+  BookingStat,
+  CallRequest,
+  DayAvailability,
+  UnavailableRange,
+  UpcomingCall,
+} from "@/types/booking";
 
-export type CallWindowState = "upcoming" | "join-open" | "live";
+export * from "@/types/booking";
+export * from "@/lib/bookingFormatters";
 
-export interface CallRequest {
-  id: string;
-  name: string;
-  initials: string;
-  handle: string;
-  meta: string;
-  fanSince: string;
-  badge: string;
-  callType: CallType;
-  duration: string;
-  dateLabel: string;
-  fullDateLabel: string;
-  price: string;
-  respondIn: string;
-  slotConflictNote?: string;
-  message: string;
-}
-
-export interface UpcomingCall {
-  id: string;
-  dayTop: string;
-  dayNum: string;
-  isToday?: boolean;
-  name: string;
-  initials: string;
-  timeRange: string;
-  callType: CallType;
-  duration: string;
-  price: string;
-  startsInLabel?: string;
-  isoDay?: number; // Day of Oct 2026 for unavailable-day conflict demo
-}
-
-export interface TimeSlot {
-  id: string;
-  start: string;
-  end: string;
-}
-
-export type WeekdayKey =
-  | "Monday"
-  | "Tuesday"
-  | "Wednesday"
-  | "Thursday"
-  | "Friday"
-  | "Saturday"
-  | "Sunday";
-
-export interface DayAvailability {
-  day: WeekdayKey;
-  enabled: boolean;
-  slots: TimeSlot[];
-}
-
-export interface UnavailableRange {
-  id: string;
-  monthLabel: string;
-  dayRangeLabel: string;
-  startDay: number;
-  endDay: number;
-  note: string;
-}
-
-export interface BookingRules {
-  breakBetweenCalls: string;
-  noticeBeforeBooking: string;
-  bookUpTo: string;
-}
-
-export const BOOKING_STATS = [
+export const BOOKING_STATS: BookingStat[] = [
   { id: "live", label: "Total live streams", value: "1,000", delta: "+12" },
   { id: "video", label: "Total video calls", value: "1,000", delta: "+12" },
   { id: "audio", label: "Total audio calls", value: "1,000", delta: "+12" },
@@ -260,7 +200,7 @@ export const RECOMMENDED_BOOKING_RULES: BookingRules = {
  * Sample booked calls on Oct 20–22 used in the C27 "Add unavailable days"
  * conflict warning banner.
  */
-export const OCTOBER_BOOKED_CONFLICTS = [
+export const OCTOBER_BOOKED_CONFLICTS: BookedConflict[] = [
   {
     day: 21,
     name: "Ananya Rao",
@@ -272,18 +212,3 @@ export const OCTOBER_BOOKED_CONFLICTS = [
     detail: "Thu, Oct 22 · 2:00 PM · Video",
   },
 ];
-
-export function formatSlotLabel(slot: TimeSlot): string {
-  const startClean =
-    slot.start.endsWith("PM") && slot.end.endsWith("PM")
-      ? slot.start.replace(" PM", "")
-      : slot.start;
-  return `${startClean} – ${slot.end}`;
-}
-
-export function slotsMatch(a: TimeSlot[], b: TimeSlot[]): boolean {
-  if (a.length !== b.length) return false;
-  return a.every(
-    (slot, idx) => slot.start === b[idx].start && slot.end === b[idx].end
-  );
-}

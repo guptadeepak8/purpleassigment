@@ -136,7 +136,19 @@ describe("Form validation", () => {
     expect(screen.getByRole("alert")).toHaveTextContent(
       "That code didn't match. Try again."
     );
+    expect(screen.getByLabelText("Digit 1 of 6")).toHaveAttribute(
+      "aria-invalid",
+      "true"
+    );
     expect(onVerified).not.toHaveBeenCalled();
+
+    // Supports keyboard ArrowLeft / ArrowRight navigation across OTP inputs
+    const secondDigit = screen.getByLabelText("Digit 2 of 6");
+    secondDigit.focus();
+    await user.keyboard("{ArrowRight}");
+    expect(screen.getByLabelText("Digit 3 of 6")).toHaveFocus();
+    await user.keyboard("{ArrowLeft}");
+    expect(secondDigit).toHaveFocus();
 
     const digits = ["4", "8", "2", "9", "1", "6"];
     for (let i = 0; i < digits.length; i++) {

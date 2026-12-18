@@ -1,10 +1,10 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { AlertTriangle, Image as ImageIcon } from "lucide-react";
 import { ModalCard } from "@/components/ui/ModalCard";
 import { Button } from "@/components/ui/Button";
-import { validateAvatarFile } from "@/data/mockData";
+import { validateAvatarFile } from "@/lib/validation";
 
 interface PhotoCropModalProps {
   initialImageUrl: string;
@@ -27,6 +27,16 @@ export function PhotoCropModal({
   const [zoom, setZoom] = useState(initialZoom);
   const [uploadFailed, setUploadFailed] = useState(initialUploadFailed);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const createdBlobUrlRef = useRef<string | null>(null);
+  const savedBlobRef = useRef(false);
+
+  useEffect(() => {
+    return () => {
+      if (createdBlobUrlRef.current && !savedBlobRef.current) {
+        URL.revokeObjectURL(createdBlobUrlRef.current);
+      }
+    };
+  }, []);
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -43,7 +53,11 @@ export function PhotoCropModal({
       return;
     }
 
+    if (createdBlobUrlRef.current) {
+      URL.revokeObjectURL(createdBlobUrlRef.current);
+    }
     const objectUrl = URL.createObjectURL(file);
+    createdBlobUrlRef.current = objectUrl;
     setUploadFailed(false);
     setImageUrl(objectUrl);
     setZoom(1);
@@ -52,6 +66,9 @@ export function PhotoCropModal({
   const handleSave = () => {
     const savedUrl =
       imageUrl === "/images/crop-preview.png" ? "/images/avatar.png" : imageUrl;
+    if (savedUrl === createdBlobUrlRef.current) {
+      savedBlobRef.current = true;
+    }
     onSave(savedUrl, zoom);
   };
 
