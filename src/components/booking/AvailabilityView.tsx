@@ -22,6 +22,11 @@ import {
   UnavailableRange,
   WeekdayKey,
 } from "@/data/bookingData";
+import {
+  copyAvailabilityToDays,
+  removeAvailabilitySlot,
+  toggleDayAvailability,
+} from "@/data/bookingLogic";
 import { CopyHoursPopover } from "@/components/booking/CopyHoursPopover";
 import { AddUnavailableDaysModal } from "@/components/booking/AddUnavailableDaysModal";
 import { UnsavedChangesModal } from "@/components/booking/UnsavedChangesModal";
@@ -93,34 +98,13 @@ export function AvailabilityView({
 
   const handleToggleDay = (dayKey: WeekdayKey) => {
     setWeekly((prev) =>
-      prev.map((d) => {
-        if (d.day !== dayKey) return d;
-        const nextEnabled = !d.enabled;
-        return {
-          ...d,
-          enabled: nextEnabled,
-          slots:
-            nextEnabled && d.slots.length === 0
-              ? [{ id: `${dayKey}-${Date.now()}`, start: "10:00 AM", end: "4:00 PM" }]
-              : d.slots,
-        };
-      })
+      toggleDayAvailability(prev, dayKey, () => `${dayKey}-${Date.now()}`)
     );
     setIsDirty(true);
   };
 
   const handleRemoveSlot = (dayKey: WeekdayKey, slotId: string) => {
-    setWeekly((prev) =>
-      prev.map((d) => {
-        if (d.day !== dayKey) return d;
-        const remaining = d.slots.filter((s) => s.id !== slotId);
-        return {
-          ...d,
-          slots: remaining,
-          enabled: remaining.length > 0 ? d.enabled : false,
-        };
-      })
-    );
+    setWeekly((prev) => removeAvailabilitySlot(prev, dayKey, slotId));
     setIsDirty(true);
   };
 
@@ -153,19 +137,10 @@ export function AvailabilityView({
   };
 
   const handleCopyApply = (source: DayAvailability, targets: WeekdayKey[]) => {
-    const targetSet = new Set(targets);
     setWeekly((prev) =>
-      prev.map((d) => {
-        if (!targetSet.has(d.day)) return d;
-        return {
-          ...d,
-          enabled: source.enabled,
-          slots: source.slots.map((s, idx) => ({
-            ...s,
-            id: `${d.day}-${Date.now()}-${idx}`,
-          })),
-        };
-      })
+      copyAvailabilityToDays(prev, source, targets, (day, index) =>
+        `${day}-${Date.now()}-${index}`
+      )
     );
     setCopyPopoverDay(null);
     setIsDirty(true);
