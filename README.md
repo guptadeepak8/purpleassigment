@@ -47,6 +47,23 @@ pnpm build
 
 Open [http://localhost:3000](http://localhost:3000) in your browser.
 
+## Project Structure
+
+- `src/app/` contains the App Router pages and global styles. The main creator flow is at `/`; the bookings dashboard is also available directly at `/bookings`.
+- `src/components/auth/`, `onboarding/`, `preview/`, and `booking/` contain the flow-specific screens.
+- `src/components/ui/` contains reusable form and modal primitives.
+- `src/data/` contains typed sample data and the validation helpers used by the demo.
+- `src/test/` contains Vitest and React Testing Library coverage for core form and booking interactions.
+
+## Validation Commands
+
+```bash
+pnpm lint
+pnpm typecheck
+pnpm test
+pnpm build
+```
+
 ## Assumptions & Mock Data
 
 - **No backend or real authentication:** All sign-in, sign-up, OTP, password reset, and social login actions are simulated in local client state.
