@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@layer utilities {
+  .checkerboard-placeholder {
+    background-color: #f4f4f5;
+    background-image:
+      linear-gradient(45deg, #e4e4e7 25%, transparent 25%),
+      linear-gradient(-45deg, #e4e4e7 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #e4e4e7 75%),
+      linear-gradient(-45deg, transparent 75%, #e4e4e7 75%);
+    background-size: 10px 10px;
+    background-position:
+      0 0,
+      0 5px,
+      5px -5px,
+      -5px 0;
+  }
+
+  .font-preview-geist {
+    font-family: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  }
+
+  .font-preview-figtree {
+    font-family: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  }
+
+  .font-preview-dm-sans {
+    font-family: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  }
+
+  .font-preview-urbanist {
+    font-family: var(--font-urbanist), ui-sans-serif, system-ui, sans-serif;
+  }
+}
+
+/* Custom range slider for the photo cropper */
+input[type="range"].crop-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 9999px;
+  background: #e4e4e7;
+  outline: none;
+}
+
+input[type="range"].crop-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #d4d4d8;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
+  cursor: pointer;
+}
+
+input[type="range"].crop-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #d4d4d8;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
+  cursor: pointer;
+}
