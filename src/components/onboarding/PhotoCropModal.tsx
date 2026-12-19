@@ -74,19 +74,19 @@ export function PhotoCropModal({
 
   if (uploadFailed) {
     return (
-      <ModalCard className="max-w-[440px]">
+      <ModalCard className="max-w-[440px] rounded-[16px] sm:px-[40px] sm:py-[40px] shadow-[0px_4px_16px_0px_rgba(0,0,0,0.06)]">
         <div className="text-center mb-5">
-          <h1 className="text-[20px] font-bold tracking-[-0.015em] text-[#16151A]">
+          <h1 className="text-[20px] font-bold text-[#353241]">
             Upload failed
           </h1>
-          <p className="mt-1.5 text-[13px] text-[#6B7280]">
+          <p className="mt-1.5 text-[13px] text-[#5f5f69]">
             Check your connection and try again.
           </p>
         </div>
 
         <div
           role="alert"
-          className="mx-auto w-full aspect-square max-w-[348px] rounded-[14px] bg-[#F2F1ED] flex flex-col items-center justify-center gap-3 px-6"
+          className="mx-auto w-full aspect-square max-w-[348px] rounded-[14px] bg-[#f1f0ec] flex flex-col items-center justify-center gap-3 px-6"
         >
           <div className="w-12 h-12 rounded-full bg-white flex items-center justify-center shadow-[0_1px_3px_rgba(0,0,0,0.06)]">
             <AlertTriangle
@@ -117,12 +117,12 @@ export function PhotoCropModal({
   }
 
   return (
-    <ModalCard className="max-w-[440px]">
+    <ModalCard className="max-w-[440px] rounded-[16px] sm:px-[40px] sm:py-[40px] shadow-[0px_4px_16px_0px_rgba(0,0,0,0.06)]">
       <div className="text-center mb-5">
-        <h1 className="text-[20px] font-bold tracking-[-0.015em] text-[#16151A]">
+        <h1 className="text-[20px] font-bold text-[#353241]">
           Crop your photo
         </h1>
-        <p className="mt-1.5 text-[13px] text-[#6B7280] leading-relaxed">
+        <p className="mt-1.5 text-[13px] text-[#5f5f69] leading-relaxed">
           For best results, use a PNG or JPG image at least 300 &times; 300px.
         </p>
       </div>

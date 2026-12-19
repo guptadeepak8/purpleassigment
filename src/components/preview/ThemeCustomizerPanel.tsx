@@ -19,23 +19,25 @@ export function ThemeCustomizerPanel({
   onSelectFont,
 }: ThemeCustomizerPanelProps) {
   return (
-    <div className="space-y-4">
+    <div className="space-y-[20px]">
       <section
         aria-label="Customize website appearance"
-        className="rounded-[16px] border border-[#E5E5EA] bg-white p-6 shadow-[0_8px_28px_rgba(0,0,0,0.04)]"
+        className="rounded-[16px] border border-[#e2e0e6] bg-white p-[28px] shadow-[0px_4px_16px_0px_rgba(0,0,0,0.06)] flex flex-col gap-[24px]"
       >
-        <h2 className="text-[19px] font-bold tracking-[-0.015em] text-[#16151A]">
-          Make it yours
-        </h2>
-        <p className="mt-1.5 text-[13px] text-[#6B7280]">
-          Pick a look for your site. You can change this anytime.
-        </p>
+        <div className="space-y-[8px]">
+          <h2 className="text-[20px] leading-tight font-bold text-[#353241]">
+            Make it yours
+          </h2>
+          <p className="text-[13px] text-[#5f5f69]">
+            Pick a look for your site. You can change this anytime.
+          </p>
+        </div>
 
         {/* Color Swatches */}
-        <div className="mt-5">
-          <p className="text-[13px] text-[#52525B] mb-3">Color</p>
+        <div className="space-y-[12px]">
+          <p className="text-[13px] font-medium text-[#5f5f69]">Color</p>
           <div
-            className="grid grid-cols-4 gap-3"
+            className="flex flex-wrap gap-[16px]"
             role="radiogroup"
             aria-label="Accent color"
           >
@@ -48,21 +50,21 @@ export function ThemeCustomizerPanel({
                   role="radio"
                   aria-checked={isSelected}
                   onClick={() => onSelectColor(colorOption.id)}
-                  className="flex flex-col items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5B26F8] rounded-lg py-1 cursor-pointer"
+                  className="flex flex-col items-center gap-[6px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#592eff] rounded-lg cursor-pointer"
                 >
                   <span
-                    className={`w-[38px] h-[38px] rounded-full transition-transform ${
+                    className={`w-[48px] h-[48px] rounded-full transition-transform ${
                       isSelected
-                        ? "ring-2 ring-[#16151A] ring-offset-2 scale-[1.03]"
+                        ? "ring-2 ring-[#17171c] ring-offset-2"
                         : "hover:scale-105"
                     }`}
                     style={{ backgroundColor: colorOption.hex }}
                   />
                   <span
-                    className={`text-[11.5px] ${
+                    className={`text-[11px] ${
                       isSelected
-                        ? "font-medium text-[#16151A]"
-                        : "text-[#6B7280]"
+                        ? "font-medium text-[#353241]"
+                        : "text-[#6c6c77]"
                     }`}
                   >
                     {colorOption.label}
@@ -74,10 +76,10 @@ export function ThemeCustomizerPanel({
         </div>
 
         {/* Font Selector */}
-        <div className="mt-6">
-          <p className="text-[13px] text-[#52525B] mb-3">Font</p>
+        <div className="space-y-[12px]">
+          <p className="text-[13px] font-medium text-[#5f5f69]">Font</p>
           <div
-            className="space-y-2.5"
+            className="space-y-[10px]"
             role="radiogroup"
             aria-label="Website font"
           >
@@ -90,16 +92,16 @@ export function ThemeCustomizerPanel({
                   role="radio"
                   aria-checked={isSelected}
                   onClick={() => onSelectFont(fontOption.id)}
-                  className={`w-full flex items-center gap-3.5 rounded-[10px] bg-[#EFECE7] px-4 py-3 text-left transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5B26F8] cursor-pointer ${
+                  className={`w-full flex items-center gap-[12px] rounded-[10px] bg-[#f1f0ec] px-[14px] py-[10px] text-left transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#592eff] cursor-pointer ${
                     fontOption.className
                   } ${
                     isSelected
-                      ? "border-[1.5px] border-[#16151A] text-[#16151A]"
-                      : "border-[1.5px] border-transparent text-[#27272A] hover:bg-[#E7E4DE]"
+                      ? "border-[1.5px] border-[#17171c] text-[#353241]"
+                      : "border border-[#e2e0e6] text-[#353241] hover:bg-[#e7e5df]"
                   }`}
                 >
-                  <span className="text-[16px] font-medium w-6">Aa</span>
-                  <span className="text-[13.5px] font-medium">
+                  <span className="text-[18px] font-normal w-6">Aa</span>
+                  <span className="text-[13px] font-normal">
                     {fontOption.label}
                   </span>
                 </button>
@@ -112,26 +114,26 @@ export function ThemeCustomizerPanel({
       {/* Feature Highlights Card */}
       <section
         aria-label="Creator website benefits"
-        className="rounded-[16px] border border-[#E5E5EA] bg-white p-6 shadow-[0_8px_28px_rgba(0,0,0,0.04)]"
+        className="rounded-[16px] border border-[#e2e0e6] bg-white p-[28px] drop-shadow-[0px_4px_8px_rgba(0,0,0,0.06)]"
       >
-        <ul className="space-y-4 text-[13.5px] text-[#52525B]">
-          <li className="flex items-center gap-3">
+        <ul className="space-y-[24px] text-[16px] leading-[22px] text-[#5f5f69]">
+          <li className="flex items-center gap-[12px]">
             <ImageIcon
-              className="w-[17px] h-[17px] text-[#52525B] shrink-0"
+              className="w-[19px] h-[19px] text-[#5f5f69] shrink-0"
               aria-hidden="true"
             />
             <span>Post exclusive content for your subscribers</span>
           </li>
-          <li className="flex items-center gap-3">
+          <li className="flex items-center gap-[12px]">
             <CreditCard
-              className="w-[17px] h-[17px] text-[#52525B] shrink-0"
+              className="w-[19px] h-[19px] text-[#5f5f69] shrink-0"
               aria-hidden="true"
             />
             <span>Sell memberships &amp; one-off unlocks</span>
           </li>
-          <li className="flex items-center gap-3">
+          <li className="flex items-center gap-[12px]">
             <Link2
-              className="w-[17px] h-[17px] text-[#52525B] shrink-0"
+              className="w-[19px] h-[19px] text-[#5f5f69] shrink-0"
               aria-hidden="true"
             />
             <span>Replace every other bio link with this one</span>

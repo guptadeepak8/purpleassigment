@@ -68,110 +68,112 @@ export function AuthEntryStep({
   };
 
   return (
-    <ModalCard>
-      <div className="flex flex-col items-center text-center mb-6">
-        <div
-          className="w-[56px] h-[56px] rounded-full checkerboard-placeholder mb-5"
-          aria-hidden="true"
-        />
-        <h1 className="text-[20px] font-semibold tracking-[-0.015em] text-[#16151A]">
-          Welcome to Creators.app
-        </h1>
-        <p className="mt-1.5 text-[13.5px] text-[#6B7280]">
-          Please sign in or sign up below.
-        </p>
+    <ModalCard noPadding>
+      <div className="px-6 pt-8 pb-6 sm:px-[48px] sm:pt-[48px] sm:pb-[32px]">
+        <div className="flex flex-col items-center text-center mb-[24px]">
+          <div
+            className="w-[72px] h-[72px] rounded-full checkerboard-placeholder mb-[24px]"
+            aria-hidden="true"
+          />
+          <h1 className="text-[20px] leading-[28px] font-semibold text-[#353241]">
+            Welcome to Creators.app
+          </h1>
+          <p className="mt-[4px] text-[16px] leading-[24px] text-[#5f5f69]">
+            Please sign in or sign up below.
+          </p>
+        </div>
+
+        <form onSubmit={handleSubmit} noValidate className="space-y-[24px]">
+          {method === "email" ? (
+            <>
+              <InputField
+                label="Email"
+                type="email"
+                autoComplete="email"
+                placeholder="aanya@example.com"
+                value={email}
+                onChange={(e) => {
+                  onEmailChange(e.target.value);
+                  if (error) setError(null);
+                }}
+                error={error}
+                labelAction={
+                  <button
+                    type="button"
+                    onClick={() => handleSwitchMethod("phone")}
+                    className="inline-flex items-center gap-1.5 text-[14px] leading-[20px] font-medium text-[#5f5f69] hover:text-[#18171d] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#592eff] rounded cursor-pointer"
+                  >
+                    <Smartphone className="w-4 h-4" aria-hidden="true" />
+                    Use Mobile Number
+                  </button>
+                }
+              />
+
+              <Button
+                type="submit"
+                variant="primary"
+                fullWidth
+                isInactive={!isEmailFilled}
+              >
+                Continue with Email
+              </Button>
+
+              {showDemoHints && (
+                <p className="text-center text-[12px] text-[#6c6c77] leading-relaxed">
+                  Demo: pre-filled for existing login. Need a new account? Use{" "}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onEmailChange("new.creator@example.com");
+                      if (error) setError(null);
+                    }}
+                    className="font-medium text-[#18171d] underline underline-offset-2 hover:text-[#592eff] cursor-pointer"
+                  >
+                    new.creator@example.com
+                  </button>
+                </p>
+              )}
+            </>
+          ) : (
+            <>
+              <InputField
+                label="Mobile number"
+                type="tel"
+                autoComplete="tel"
+                placeholder="+91 00000 00000"
+                value={phone}
+                onChange={(e) => {
+                  onPhoneChange(e.target.value);
+                  if (error) setError(null);
+                }}
+                error={error}
+                labelAction={
+                  <button
+                    type="button"
+                    onClick={() => handleSwitchMethod("email")}
+                    className="inline-flex items-center gap-1.5 text-[14px] leading-[20px] font-medium text-[#5f5f69] hover:text-[#18171d] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#592eff] rounded cursor-pointer"
+                  >
+                    <Mail className="w-4 h-4" aria-hidden="true" />
+                    Use Email
+                  </button>
+                }
+              />
+
+              <Button
+                type="submit"
+                variant="primary"
+                fullWidth
+                isInactive={!isPhoneFilled}
+              >
+                Send Code
+              </Button>
+            </>
+          )}
+        </form>
       </div>
 
-      <form onSubmit={handleSubmit} noValidate className="space-y-4">
-        {method === "email" ? (
-          <>
-            <InputField
-              label="Email"
-              type="email"
-              autoComplete="email"
-              placeholder="aanya@example.com"
-              value={email}
-              onChange={(e) => {
-                onEmailChange(e.target.value);
-                if (error) setError(null);
-              }}
-              error={error}
-              labelAction={
-                <button
-                  type="button"
-                  onClick={() => handleSwitchMethod("phone")}
-                  className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#52525B] hover:text-[#16151A] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5B26F8] rounded cursor-pointer"
-                >
-                  <Smartphone className="w-3.5 h-3.5" aria-hidden="true" />
-                  Use Mobile Number
-                </button>
-              }
-            />
-
-            <Button
-              type="submit"
-              variant="primary"
-              fullWidth
-              isInactive={!isEmailFilled}
-            >
-              Continue with Email
-            </Button>
-
-            {showDemoHints && (
-              <p className="text-center text-[11.5px] text-[#71717A] leading-relaxed">
-                Demo: pre-filled for existing login. Need a new account? Use{" "}
-                <button
-                  type="button"
-                  onClick={() => {
-                    onEmailChange("new.creator@example.com");
-                    if (error) setError(null);
-                  }}
-                  className="font-medium text-[#16151A] underline underline-offset-2 hover:text-[#5B26F8] cursor-pointer"
-                >
-                  new.creator@example.com
-                </button>
-              </p>
-            )}
-          </>
-        ) : (
-          <>
-            <InputField
-              label="Mobile number"
-              type="tel"
-              autoComplete="tel"
-              placeholder="+91 00000 00000"
-              value={phone}
-              onChange={(e) => {
-                onPhoneChange(e.target.value);
-                if (error) setError(null);
-              }}
-              error={error}
-              labelAction={
-                <button
-                  type="button"
-                  onClick={() => handleSwitchMethod("email")}
-                  className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#52525B] hover:text-[#16151A] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5B26F8] rounded cursor-pointer"
-                >
-                  <Mail className="w-3.5 h-3.5" aria-hidden="true" />
-                  Use Email
-                </button>
-              }
-            />
-
-            <Button
-              type="submit"
-              variant="primary"
-              fullWidth
-              isInactive={!isPhoneFilled}
-            >
-              Send Code
-            </Button>
-          </>
-        )}
-      </form>
-
       {method === "email" && (
-        <div className="mt-6 pt-6 border-t border-[#EFEFF2] space-y-3">
+        <div className="border-t border-[#f0eeeb] px-6 pt-6 pb-8 sm:px-[48px] sm:pt-[32px] sm:pb-[48px] space-y-[12px]">
           <Button
             type="button"
             variant="social"

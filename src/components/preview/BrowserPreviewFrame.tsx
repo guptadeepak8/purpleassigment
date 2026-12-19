@@ -27,16 +27,16 @@ export function BrowserPreviewFrame({
   return (
     <section
       aria-label="Live creator website preview"
-      className={`rounded-[16px] border border-[#E5E5EA] bg-white shadow-[0_12px_36px_rgba(0,0,0,0.06)] overflow-hidden ${font.className}`}
+      className={`rounded-[16px] border border-[#e2e0e6] bg-white shadow-[0px_4px_16px_0px_rgba(0,0,0,0.06)] overflow-hidden ${font.className}`}
     >
       {/* Browser Window Chrome */}
-      <div className="flex items-center gap-3 bg-[#ECEBE9] px-4 py-2.5 border-b border-[#E3E2DF]">
-        <div className="flex items-center gap-1.5" aria-hidden="true">
-          <span className="w-2.5 h-2.5 rounded-full bg-[#CECDCA]" />
-          <span className="w-2.5 h-2.5 rounded-full bg-[#CECDCA]" />
-          <span className="w-2.5 h-2.5 rounded-full bg-[#CECDCA]" />
+      <div className="flex items-center gap-[16px] bg-[#f1f0ec] h-[44px] px-[16px] border-b border-[#e2e0e6]">
+        <div className="flex items-center gap-[8px]" aria-hidden="true">
+          <span className="w-[8px] h-[8px] rounded-full bg-[#cecdca]" />
+          <span className="w-[8px] h-[8px] rounded-full bg-[#cecdca]" />
+          <span className="w-[8px] h-[8px] rounded-full bg-[#cecdca]" />
         </div>
-        <div className="rounded-full bg-white px-3.5 py-1 text-[11.5px] text-[#52525B] shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
+        <div className="rounded-full bg-white px-[12px] py-[4px] text-[12px] leading-[15px] text-[#5f5f69] shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
           creators.app/{displayUsername}
         </div>
       </div>

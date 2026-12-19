@@ -27,10 +27,10 @@ export const ACCENT_COLORS: AccentColorOption[] = [
   {
     id: "purple",
     label: "Purple",
-    hex: "#5B26F8",
-    hoverHex: "#4B1DE0",
+    hex: "#592eff",
+    hoverHex: "#4922e0",
     eventGradient:
-      "linear-gradient(145deg, #6328FA 0%, #3E15A8 52%, #19093D 100%)",
+      "linear-gradient(145deg, #592eff 0%, #3E15A8 52%, #19093D 100%)",
     badgeBg: "rgba(255, 255, 255, 0.16)",
   },
   {

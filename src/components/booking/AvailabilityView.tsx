@@ -198,10 +198,10 @@ export function AvailabilityView({
       {/* Header Row */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="text-[24px] sm:text-[26px] font-bold tracking-[-0.02em] text-[#16151A]">
+          <h1 className="text-[24px] leading-[30px] font-semibold text-[#18171d]">
             Availability &amp; pricing
           </h1>
-          <p className="mt-1 text-[13.5px] text-[#6B7280]">
+          <p className="mt-[4px] text-[14px] text-[#5f5f69]">
             Set when people can book you, and what your calls cost.
           </p>
         </div>
@@ -209,7 +209,7 @@ export function AvailabilityView({
         <div className="flex flex-wrap items-center gap-2.5">
           <label className="relative inline-flex items-center">
             <Globe
-              className="w-3.5 h-3.5 text-[#52525B] absolute left-3 pointer-events-none"
+              className="w-3.5 h-3.5 text-[#5f5f69] absolute left-[14px] pointer-events-none"
               aria-hidden="true"
             />
             <select
@@ -219,7 +219,7 @@ export function AvailabilityView({
                 setTimezone(e.target.value);
                 setIsDirty(true);
               }}
-              className="h-[40px] appearance-none rounded-[10px] border border-[#E4E4E7] bg-white pl-8 pr-8 text-[13px] font-medium text-[#16151A] focus:outline-none focus:border-[#16151A] cursor-pointer"
+              className="appearance-none rounded-[10px] border border-[#e2e0e6] bg-white py-[10px] pl-[36px] pr-[32px] text-[13px] font-medium text-[#353241] focus:outline-none focus:border-[#18171d] cursor-pointer"
             >
               <option value="Asia/Kolkata (IST)">Asia/Kolkata (IST)</option>
               <option value="America/New_York (EST)">
@@ -228,7 +228,7 @@ export function AvailabilityView({
               <option value="Europe/London (GMT)">Europe/London (GMT)</option>
             </select>
             <ChevronDown
-              className="w-3.5 h-3.5 text-[#71717A] absolute right-2.5 pointer-events-none"
+              className="w-3.5 h-3.5 text-[#6c6c77] absolute right-[12px] pointer-events-none"
               aria-hidden="true"
             />
           </label>
@@ -238,12 +238,12 @@ export function AvailabilityView({
             disabled={!isDirty || isSaving}
             onClick={() => commitSave()}
             aria-busy={isSaving}
-            className={`h-[40px] px-4 rounded-[10px] text-[13px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5B26F8] ${
+            className={`px-[18px] py-[11px] rounded-[10px] text-[14px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#592eff] ${
               isSaving
-                ? "bg-[#2C2B33] text-white cursor-wait"
+                ? "bg-[#2e2d34] text-white cursor-wait"
                 : isDirty
-                  ? "bg-[#16151A] text-white hover:bg-[#27262E] cursor-pointer"
-                  : "bg-[#EAEAEF] text-[#9A9AA3] cursor-not-allowed"
+                  ? "bg-[#18171d] text-white hover:bg-[#2a2932] cursor-pointer"
+                  : "bg-[#eceae7] text-[#a09fa8] cursor-not-allowed"
             }`}
           >
             {isSaving ? "Saving..." : "Save availability"}
@@ -290,7 +290,7 @@ export function AvailabilityView({
       {activeTab === "pricing" ? (
         <PricingTabPanel />
       ) : (
-        <div className="grid grid-cols-1 xl:grid-cols-[1.65fr_1fr] gap-5 items-start">
+        <div className="grid grid-cols-1 xl:grid-cols-[1fr_360px] gap-[24px] items-start">
           <WeeklyHoursEditor
             weekly={weekly}
             onToggleDay={handleToggleDay}
@@ -320,12 +320,12 @@ export function AvailabilityView({
       )}
 
       {/* Floating Bottom-Right Booking Page Pill Bar */}
-      <div className="fixed bottom-4 right-4 z-30 flex items-center gap-3 rounded-full border border-[#E6E6EB] bg-white pl-4 pr-2 py-2 shadow-[0_12px_36px_rgba(0,0,0,0.12)]">
+      <div className="fixed bottom-4 right-4 z-30 flex items-center gap-[10px] rounded-full border border-[#e2e0e6] bg-white pl-[16px] pr-[8px] py-[8px] drop-shadow-[0px_8px_12px_rgba(0,0,0,0.14)]">
         <div className="flex items-center gap-2">
-          <Globe className="w-4 h-4 text-[#52525B]" aria-hidden="true" />
+          <Globe className="w-4 h-4 text-[#5f5f69]" aria-hidden="true" />
           <div className="leading-tight">
-            <p className="text-[10px] text-[#71717A]">Your booking page</p>
-            <p className="text-[12.5px] font-semibold text-[#16151A]">
+            <p className="text-[10px] text-[#6c6c77]">Your booking page</p>
+            <p className="text-[13px] font-semibold text-[#18171d]">
               creator.link/{bookingSlug}
             </p>
           </div>
@@ -333,14 +333,14 @@ export function AvailabilityView({
         <button
           type="button"
           onClick={handleCopyBookingLink}
-          className="h-[32px] px-3 rounded-full border border-[#E4E4E7] bg-white text-[12px] font-medium text-[#16151A] hover:bg-[#F4F4F5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5B26F8] cursor-pointer"
+          className="px-[14px] py-[8px] rounded-full border border-[#e2e0e6] bg-white text-[13px] font-semibold text-[#18171d] hover:bg-[#f5f6f9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#592eff] cursor-pointer"
         >
           {copiedLink ? "Copied" : "Copy"}
         </button>
         <button
           type="button"
           onClick={handleBackClick}
-          className="inline-flex items-center gap-1 h-[32px] px-3.5 rounded-full bg-[#16151A] text-[12px] font-medium text-white hover:bg-[#27262E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5B26F8] cursor-pointer"
+          className="inline-flex items-center gap-1 px-[14px] py-[8px] rounded-full bg-[#18171d] text-[13px] font-semibold text-white hover:bg-[#2a2932] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#592eff] cursor-pointer"
         >
           <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
           <span>Open</span>

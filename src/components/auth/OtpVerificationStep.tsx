@@ -128,18 +128,18 @@ export function OtpVerificationStep({
 
   return (
     <ModalCard onBack={onBack} backLabel="Back to mobile number">
-      <div className="mb-6">
-        <h1 className="text-[18px] font-semibold tracking-[-0.01em] text-[#16151A]">
+      <div className="mb-[24px]">
+        <h1 className="text-[18px] leading-[28px] font-medium text-[#353241]">
           Enter verification code
         </h1>
-        <p className="mt-1.5 text-[13.5px] text-[#6B7280]">
+        <p className="mt-[4px] text-[16px] leading-[24px] text-[#5f5f69]">
           We sent a 6-digit code to {phone}.
         </p>
       </div>
 
       <form onSubmit={handleSubmit} noValidate>
         <div
-          className="grid grid-cols-6 gap-2.5 sm:gap-3"
+          className="grid grid-cols-6 gap-[10px] sm:gap-[16px] sm:justify-between"
           role="group"
           aria-label="6-digit verification code"
         >
@@ -160,10 +160,10 @@ export function OtpVerificationStep({
               onChange={(e) => handleDigitChange(index, e.target.value)}
               onKeyDown={(e) => handleKeyDown(index, e)}
               onPaste={handlePaste}
-              className={`h-[52px] w-full rounded-[10px] border text-center text-[18px] font-medium bg-white transition-colors focus:outline-none focus:ring-2 focus:ring-[#16151A]/15 ${
+              className={`h-[52px] sm:h-[56px] w-full rounded-[8px] border text-center text-[20px] font-medium bg-white transition-colors focus:outline-none focus:ring-2 focus:ring-[#18171d]/12 ${
                 error
-                  ? "border-[#DC2626] text-[#DC2626] focus:border-[#DC2626]"
-                  : "border-[#D4D4D8] text-[#16151A] focus:border-[#16151A]"
+                  ? "border-[#d94848] text-[#d94848] focus:border-[#d94848]"
+                  : "border-[#e2e0e6] text-[#17171c] focus:border-[#18171d]"
               }`}
             />
           ))}
@@ -173,10 +173,10 @@ export function OtpVerificationStep({
           <p
             id={errorId}
             role="alert"
-            className="mt-3 flex items-center gap-1.5 text-[12px] text-[#DC2626]"
+            className="mt-3 flex items-center gap-1.5 text-[12px] text-[#d94848]"
           >
             <AlertTriangle
-              className="w-3.5 h-3.5 shrink-0 text-[#52525B]"
+              className="w-3.5 h-3.5 shrink-0 text-[#5f5f69]"
               strokeWidth={1.8}
               aria-hidden="true"
             />
@@ -184,17 +184,17 @@ export function OtpVerificationStep({
           </p>
         )}
 
-        <div className="my-5 text-center text-[12.5px] text-[#71717A]">
+        <div className="my-[24px] text-center text-[14px] text-[#6c6c77]">
           Didn&apos;t get a code?{" "}
           {secondsLeft > 0 ? (
-            <span className="text-[#16151A] font-medium">
+            <span className="text-[#353241] font-medium">
               Resend in {formattedTimer}
             </span>
           ) : (
             <button
               type="button"
               onClick={handleResend}
-              className="text-[#16151A] font-semibold hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5B26F8] rounded cursor-pointer"
+              className="text-[#18171d] font-semibold hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#592eff] rounded cursor-pointer"
             >
               Resend code
             </button>

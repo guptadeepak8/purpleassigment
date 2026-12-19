@@ -54,7 +54,7 @@ export function UpcomingCallsList({
           </p>
         </div>
       ) : (
-        <div className="rounded-[16px] border border-[#E6E6EB] bg-white divide-y divide-[#EFEFF2]">
+        <div className="rounded-[14px] border border-[#e2e0e6] bg-white divide-y divide-[#f0eeeb]">
           {upcomingCalls.map((call, idx) => {
             const isFirst = idx === 0 && call.isToday;
             const menuOpen = openMenuCallId === call.id;
@@ -62,40 +62,40 @@ export function UpcomingCallsList({
             return (
               <div
                 key={call.id}
-                className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-4 py-3.5"
+                className="flex flex-col sm:flex-row sm:items-center justify-between gap-[16px] px-[20px] py-[16px]"
               >
-                <div className="flex items-center gap-3.5 min-w-0">
+                <div className="flex items-center gap-[16px] min-w-0">
                   <div
-                    className={`w-[46px] h-[48px] rounded-[10px] flex flex-col items-center justify-center shrink-0 ${
+                    className={`w-[54px] py-[8px] rounded-[10px] flex flex-col items-center justify-center shrink-0 ${
                       call.isToday
-                        ? "bg-[#16151A] text-white"
-                        : "bg-[#F4F4F6] text-[#16151A]"
+                        ? "bg-[#18171d] text-white"
+                        : "bg-[#f5f6f9] text-[#18171d]"
                     }`}
                   >
                     <span
-                      className={`text-[9px] font-semibold uppercase tracking-[0.04em] ${
-                        call.isToday ? "text-white/75" : "text-[#71717A]"
+                      className={`text-[10px] font-semibold uppercase tracking-[0.04em] ${
+                        call.isToday ? "text-[#c8c7d0]" : "text-[#8a8a96]"
                       }`}
                     >
                       {call.dayTop}
                     </span>
-                    <span className="text-[16px] font-bold leading-tight">
+                    <span className="text-[18px] font-semibold leading-tight">
                       {call.dayNum}
                     </span>
                   </div>
 
                   <span
                     aria-hidden="true"
-                    className="w-8 h-8 rounded-full bg-[#F2F2F4] text-[#16151A] text-[12px] font-semibold flex items-center justify-center shrink-0"
+                    className="w-8 h-8 rounded-full bg-[#f5f6f9] text-[#18171d] text-[12px] font-semibold flex items-center justify-center shrink-0"
                   >
                     {call.initials}
                   </span>
 
                   <div className="min-w-0">
-                    <p className="text-[14px] font-semibold text-[#16151A] truncate">
+                    <p className="text-[15px] font-semibold text-[#18171d] truncate">
                       {call.name}
                     </p>
-                    <p className="mt-0.5 flex items-center gap-1.5 text-[12px] text-[#71717A] truncate">
+                    <p className="mt-0.5 flex items-center gap-1.5 text-[12.5px] text-[#6c6c77] truncate">
                       {call.callType === "Video" ? (
                         <Video className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                       ) : (
@@ -169,7 +169,7 @@ export function UpcomingCallsList({
                           `Viewing details for ${call.name} (${call.timeRange}).`
                         )
                       }
-                      className="h-[34px] px-3.5 rounded-[9px] border border-[#E4E4E7] bg-white text-[12.5px] font-medium text-[#16151A] hover:bg-[#F8F8FA] cursor-pointer"
+                      className="px-[14px] py-[8px] rounded-[10px] border border-[#e2e0e6] bg-white text-[13px] font-semibold text-[#18171d] hover:bg-[#f5f6f9] cursor-pointer"
                     >
                       Details
                     </button>

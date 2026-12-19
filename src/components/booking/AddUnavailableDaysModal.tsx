@@ -157,8 +157,24 @@ export function AddUnavailableDaysModal({
               {OCT_2026_DAYS.map((day) => {
                 const isPast = day < 12;
                 const isExisting = existingDaySet.has(day);
-                const isStartOrEnd = day === startDay || day === endDay;
+                const isSingleDay = startDay === endDay && day === startDay;
+                const isRangeStart = startDay !== endDay && day === startDay;
+                const isRangeEnd = startDay !== endDay && day === endDay;
                 const isInBetween = day > startDay && day < endDay;
+
+                const dayClass = isSingleDay
+                  ? "bg-[#18171d] text-white rounded-[8px]"
+                  : isRangeStart
+                    ? "bg-[#18171d] text-white rounded-l-[8px]"
+                    : isRangeEnd
+                      ? "bg-[#18171d] text-white rounded-r-[8px]"
+                      : isInBetween
+                        ? "bg-[#e2e0e6] text-[#18171d]"
+                        : isPast
+                          ? "text-[#bebdc4] rounded-[8px] cursor-not-allowed"
+                          : isExisting
+                            ? "text-[#8a8a96] rounded-[8px] cursor-not-allowed"
+                            : "text-[#18171d] rounded-[8px] hover:bg-[#f5f6f9] cursor-pointer";
 
                 return (
                   <button
@@ -166,17 +182,9 @@ export function AddUnavailableDaysModal({
                     type="button"
                     disabled={isPast || isExisting}
                     aria-label={`October ${day}, 2026`}
-                    aria-pressed={isStartOrEnd || isInBetween}
+                    aria-pressed={isSingleDay || isRangeStart || isRangeEnd || isInBetween}
                     onClick={() => handleDayClick(day)}
-                    className={`h-[34px] rounded-[8px] text-[12.5px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5B26F8] ${
-                      isStartOrEnd
-                        ? "bg-[#16151A] text-white"
-                        : isInBetween
-                          ? "bg-[#ECEBF0] text-[#16151A]"
-                          : isPast || isExisting
-                            ? "text-[#B4B4BC] cursor-not-allowed"
-                            : "text-[#16151A] hover:bg-[#F3F3F5] cursor-pointer"
-                    }`}
+                    className={`h-[36px] text-[13px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#592eff] ${dayClass}`}
                   >
                     {day}
                   </button>
@@ -194,10 +202,10 @@ export function AddUnavailableDaysModal({
 
           <div
             aria-live="polite"
-            className="flex items-center gap-2 rounded-[10px] bg-[#F5F4F1] px-3.5 py-2.5 text-[12.5px] font-medium text-[#16151A]"
+            className="flex items-center gap-2 rounded-[10px] bg-[#f3f2f0] px-[12px] py-[10px] text-[13px] font-semibold text-[#18171d]"
           >
             <CalendarDays
-              className="w-3.5 h-3.5 text-[#52525B]"
+              className="w-3.5 h-3.5 text-[#5f5f69]"
               aria-hidden="true"
             />
             <span>{rangeSummary}</span>
@@ -224,9 +232,9 @@ export function AddUnavailableDaysModal({
           {conflicts.length > 0 && (
             <div
               role="status"
-              className="rounded-[12px] border border-[#F6DFBE] bg-[#FDF5E9] p-3.5 text-[12px]"
+              className="rounded-[12px] bg-[#fff4e5] px-[16px] py-[14px] text-[12px]"
             >
-              <p className="flex items-center gap-1.5 font-semibold text-[#B45309]">
+              <p className="flex items-center gap-1.5 font-semibold text-[#b06810]">
                 <AlertTriangle
                   className="w-3.5 h-3.5 shrink-0"
                   aria-hidden="true"
@@ -237,15 +245,15 @@ export function AddUnavailableDaysModal({
                   these days
                 </span>
               </p>
-              <ul className="mt-2 space-y-1 text-[#27272A]">
+              <ul className="mt-2 space-y-1 text-[#353241]">
                 {conflicts.map((c) => (
                   <li key={c.name}>
                     <span className="font-semibold">{c.name}</span>{" "}
-                    <span className="text-[#71717A]">{c.detail}</span>
+                    <span className="text-[#6c6c77]">{c.detail}</span>
                   </li>
                 ))}
               </ul>
-              <p className="mt-2 text-[#B45309] leading-relaxed">
+              <p className="mt-2 text-[#b06810] leading-relaxed">
                 These calls stay booked. If you can&apos;t make one, cancel it
                 from Upcoming &mdash; they&apos;ll get your booking link to pick
                 another time.

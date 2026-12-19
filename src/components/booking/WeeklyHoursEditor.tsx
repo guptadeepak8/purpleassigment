@@ -28,21 +28,21 @@ export function WeeklyHoursEditor({
   return (
     <section
       aria-labelledby="weekly-hours-heading"
-      className="rounded-[16px] border border-[#E6E6EB] bg-white p-5 sm:p-6"
+      className="rounded-[14px] border border-[#e2e0e6] bg-white p-[24px]"
     >
       <h2
         id="weekly-hours-heading"
-        className="text-[16px] font-bold text-[#16151A]"
+        className="text-[16px] font-semibold text-[#18171d]"
       >
         Weekly hours
       </h2>
-      <p className="mt-1 text-[12.5px] text-[#6B7280] leading-relaxed">
+      <p className="mt-1 text-[13px] text-[#5f5f69] leading-relaxed">
         Set when you&apos;re free. Fans and brands book from these hours
         &mdash; you approve every request. Brand calls follow your AI
         agent&apos;s hours while it&apos;s on.
       </p>
 
-      <div className="mt-5 divide-y divide-[#EFEFF2]">
+      <div className="mt-[18px] divide-y divide-[#f0eeeb]">
         {weekly.map((dayItem) => {
           const isAdding = addingForDay === dayItem.day;
           const isCopyOpen = copyPopoverDay === dayItem.day;
@@ -53,19 +53,19 @@ export function WeeklyHoursEditor({
           return (
             <div
               key={dayItem.day}
-              className="py-3.5 flex flex-col sm:flex-row sm:items-start justify-between gap-3"
+              className="py-[12px] flex flex-col sm:flex-row sm:items-start justify-between gap-[16px]"
             >
-              <div className="flex flex-col sm:flex-row sm:items-start gap-3 flex-1 min-w-0">
-                <label className="flex items-center gap-3 w-[124px] shrink-0 pt-1.5 cursor-pointer">
+              <div className="flex flex-col sm:flex-row sm:items-start gap-[16px] flex-1 min-w-0">
+                <label className="flex items-center gap-3 w-[132px] shrink-0 pt-1 cursor-pointer">
                   <input
                     type="checkbox"
                     checked={dayItem.enabled}
                     onChange={() => onToggleDay(dayItem.day)}
-                    className="h-4 w-4 rounded border-[#D4D4D8] accent-[#16151A] cursor-pointer"
+                    className="h-[20px] w-[20px] rounded-[5px] border-[#d8d5cf] accent-[#18171d] cursor-pointer"
                   />
                   <span
-                    className={`text-[13.5px] font-medium ${
-                      dayItem.enabled ? "text-[#16151A]" : "text-[#9A9AA3]"
+                    className={`w-[100px] text-[14px] font-semibold ${
+                      dayItem.enabled ? "text-[#18171d]" : "text-[#8a8a96]"
                     }`}
                   >
                     {dayItem.day}
@@ -74,7 +74,7 @@ export function WeeklyHoursEditor({
 
                 <div className="flex-1 space-y-2">
                   {!dayItem.enabled ? (
-                    <p className="text-[13px] text-[#9A9AA3] pt-1.5">
+                    <p className="text-[13px] text-[#8a8a96] pt-1">
                       Unavailable
                     </p>
                   ) : (
@@ -82,14 +82,14 @@ export function WeeklyHoursEditor({
                       {dayItem.slots.map((slot) => (
                         <span
                           key={slot.id}
-                          className="group inline-flex items-center gap-1.5 h-[36px] rounded-[9px] border border-[#E4E4E7] bg-white px-3 text-[12.5px] font-medium text-[#16151A]"
+                          className="group inline-flex items-center gap-1.5 rounded-[8px] border border-[#d8d5cf] bg-white px-[12px] py-[7px] text-[13px] font-medium text-[#18171d]"
                         >
                           <span>{formatSlotLabel(slot)}</span>
                           <button
                             type="button"
                             aria-label={`Remove ${formatSlotLabel(slot)} from ${dayItem.day}`}
                             onClick={() => onRemoveSlot(dayItem.day, slot.id)}
-                            className="text-[#A1A1AA] hover:text-[#DC2626] opacity-70 group-hover:opacity-100 cursor-pointer"
+                            className="text-[#8a8a96] hover:text-[#d94848] opacity-70 group-hover:opacity-100 cursor-pointer"
                           >
                             <X className="w-3 h-3" aria-hidden="true" />
                           </button>
@@ -104,7 +104,7 @@ export function WeeklyHoursEditor({
                             setAddingForDay(dayItem.day);
                             setCopyPopoverDay(null);
                           }}
-                          className="inline-flex h-[36px] w-[36px] items-center justify-center rounded-[9px] border border-[#E4E4E7] bg-white text-[#52525B] hover:bg-[#F4F4F5] hover:text-[#16151A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5B26F8] cursor-pointer"
+                          className="inline-flex h-[30px] w-[30px] items-center justify-center rounded-[8px] border border-[#e2e0e6] bg-white text-[#5f5f69] hover:bg-[#f5f6f9] hover:text-[#18171d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#592eff] cursor-pointer"
                         >
                           <Plus className="w-4 h-4" aria-hidden="true" />
                         </button>
@@ -134,10 +134,10 @@ export function WeeklyHoursEditor({
                     setCopyPopoverDay(isCopyOpen ? null : dayItem.day);
                     setAddingForDay(null);
                   }}
-                  className={`text-[12.5px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5B26F8] rounded cursor-pointer ${
+                  className={`text-[12px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#592eff] rounded cursor-pointer ${
                     isCopyOpen
-                      ? "text-[#16151A] font-semibold"
-                      : "text-[#71717A] hover:text-[#16151A]"
+                      ? "text-[#18171d] font-semibold"
+                      : "text-[#8a8a96] hover:text-[#18171d]"
                   }`}
                 >
                   Copy
@@ -160,9 +160,9 @@ export function WeeklyHoursEditor({
         })}
       </div>
 
-      <div className="mt-4 flex items-start gap-2.5 rounded-[12px] bg-[#F5F4F1] px-4 py-3 text-[12px] text-[#52525B] leading-relaxed">
+      <div className="mt-[18px] flex items-start gap-2.5 rounded-[10px] bg-[#f5f6f9] px-[14px] py-[12px] text-[12px] leading-[18px] text-[#353241]">
         <Shield
-          className="w-4 h-4 text-[#71717A] mt-0.5 shrink-0"
+          className="w-4 h-4 text-[#6c6c77] mt-0.5 shrink-0"
           aria-hidden="true"
         />
         <p>

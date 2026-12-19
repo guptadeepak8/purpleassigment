@@ -63,10 +63,10 @@ export function CallsLandingView({
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h1 className="text-[24px] sm:text-[26px] font-bold tracking-[-0.02em] text-[#16151A]">
+          <h1 className="text-[24px] leading-[30px] font-semibold text-[#18171d]">
             Bookings
           </h1>
-          <p className="mt-1 text-[13.5px] text-[#6B7280]">
+          <p className="mt-[4px] text-[14px] text-[#5f5f69]">
             Manage 1:1 call requests from fans and brands, and your upcoming
             calls.
           </p>
@@ -75,9 +75,9 @@ export function CallsLandingView({
         <button
           type="button"
           onClick={onOpenAvailability}
-          className="inline-flex items-center justify-center gap-2 self-start sm:self-auto h-[40px] px-4 rounded-[10px] border border-[#E4E4E7] bg-white text-[13px] font-semibold text-[#16151A] hover:bg-[#F8F8FA] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5B26F8] cursor-pointer"
+          className="inline-flex items-center justify-center gap-2 self-start sm:self-auto px-[18px] py-[11px] rounded-[10px] border border-[#e2e0e6] bg-white text-[14px] font-semibold text-[#18171d] hover:bg-[#f5f6f9] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#592eff] cursor-pointer"
         >
-          <CalendarDays className="w-4 h-4 text-[#52525B]" aria-hidden="true" />
+          <CalendarDays className="w-4 h-4 text-[#5f5f69]" aria-hidden="true" />
           <span>Manage availability &amp; Pricing</span>
         </button>
       </div>
@@ -145,7 +145,7 @@ export function CallsLandingView({
       )}
 
       {/* Main 2-Column Workspace */}
-      <div className="grid grid-cols-1 xl:grid-cols-[1fr_296px] gap-6 items-start">
+      <div className="grid grid-cols-1 xl:grid-cols-[1fr_340px] gap-[24px] items-start">
         <div className="space-y-6 min-w-0">
           {/* Needs Your Response */}
           <section aria-labelledby="needs-response-heading">

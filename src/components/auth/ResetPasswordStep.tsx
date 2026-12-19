@@ -30,11 +30,11 @@ export function ResetPasswordStep({
         backLabel="Back to password"
         emailSummary={{ email, onEdit: onEditEmail }}
       >
-        <div className="mb-6">
-          <h1 className="text-[18px] font-semibold tracking-[-0.01em] text-[#16151A]">
+        <div className="mb-[24px]">
+          <h1 className="text-[18px] leading-[28px] font-medium text-[#353241]">
             Reset your password
           </h1>
-          <p className="mt-1.5 text-[13.5px] text-[#6B7280]">
+          <p className="mt-[4px] text-[16px] leading-[24px] text-[#5f5f69]">
             We&apos;ll send a reset link to the email above.
           </p>
         </div>
@@ -57,11 +57,11 @@ export function ResetPasswordStep({
       backLabel="Back to reset password"
       emailSummary={{ email, onEdit: onEditEmail }}
     >
-      <div className="mb-6">
-        <h1 className="text-[18px] font-semibold tracking-[-0.01em] text-[#16151A]">
+      <div className="mb-[24px]">
+        <h1 className="text-[18px] leading-[28px] font-medium text-[#353241]">
           Check your inbox
         </h1>
-        <p className="mt-1.5 text-[13.5px] text-[#6B7280]">
+        <p className="mt-[4px] text-[16px] leading-[24px] text-[#5f5f69]">
           We&apos;ve sent a password reset link to {email}.
         </p>
       </div>
@@ -75,12 +75,12 @@ export function ResetPasswordStep({
         Back to Log In
       </Button>
 
-      <div className="mt-5 flex items-center gap-1 text-[12.5px] text-[#71717A]">
+      <div className="mt-[20px] flex items-center gap-1 text-[14px] text-[#6c6c77]">
         <span>Didn&apos;t get it?</span>
         <button
           type="button"
           onClick={() => setResentCount((c) => c + 1)}
-          className="text-[#52525B] hover:text-[#16151A] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5B26F8] rounded cursor-pointer"
+          className="font-semibold text-[#18171d] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#592eff] rounded cursor-pointer"
         >
           Resend link
         </button>

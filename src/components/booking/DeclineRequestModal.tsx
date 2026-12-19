@@ -90,10 +90,10 @@ export function DeclineRequestModal({
                     role="radio"
                     aria-checked={selected}
                     onClick={() => setReason(option)}
-                    className={`rounded-full px-3.5 py-1.5 text-[12.5px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5B26F8] cursor-pointer ${
+                    className={`rounded-full px-[12px] py-[7px] text-[13px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#592eff] cursor-pointer ${
                       selected
-                        ? "bg-[#16151A] text-white"
-                        : "bg-white border border-[#E4E4E7] text-[#3F3F46] hover:bg-[#F4F4F5]"
+                        ? "bg-[#18171d] text-white"
+                        : "bg-white border border-[#e2e0e6] text-[#353241] hover:bg-[#f5f6f9]"
                     }`}
                   >
                     {option}
@@ -122,7 +122,7 @@ export function DeclineRequestModal({
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
                 placeholder={`e.g. "So sorry ${firstName}, I'm travelling that day — would love to chat another time!"`}
-                className="w-full rounded-[10px] border border-[#16151A] px-3.5 py-2.5 text-[13px] text-[#16151A] placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#16151A]/15 resize-none"
+                className="w-full rounded-[10px] border-[1.5px] border-[#18171d] px-[14px] pt-[12px] pb-[10px] text-[13.5px] text-[#18171d] placeholder:text-[#8a8a96] focus:outline-none focus:ring-2 focus:ring-[#18171d]/12 resize-none"
               />
               <span
                 aria-live="polite"
@@ -150,9 +150,9 @@ export function DeclineRequestModal({
             </span>
           </label>
 
-          <div className="flex items-center gap-2 rounded-[10px] bg-[#F5F5F7] px-3.5 py-2.5 text-[12px] text-[#52525B]">
+          <div className="flex items-center gap-2 rounded-[10px] bg-[#f5f6f9] px-[12px] py-[10px] text-[12px] text-[#353241]">
             <CreditCard
-              className="w-3.5 h-3.5 shrink-0 text-[#71717A]"
+              className="w-3.5 h-3.5 shrink-0 text-[#6c6c77]"
               aria-hidden="true"
             />
             <span>
@@ -165,13 +165,13 @@ export function DeclineRequestModal({
             <button
               type="button"
               onClick={onCancel}
-              className="h-[40px] px-4 rounded-[10px] border border-[#E4E4E7] bg-white text-[13.5px] font-medium text-[#16151A] hover:bg-[#F8F8FA] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5B26F8] cursor-pointer"
+              className="px-[18px] py-[11px] rounded-[10px] border border-[#e2e0e6] bg-white text-[14px] font-semibold text-[#18171d] hover:bg-[#f5f6f9] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#592eff] cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="h-[40px] px-5 rounded-[10px] bg-[#DC4C4C] text-[13.5px] font-medium text-white hover:bg-[#C63B3B] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DC2626] cursor-pointer"
+              className="px-[18px] py-[11px] rounded-[10px] bg-[#d94848] text-[14px] font-semibold text-white hover:bg-[#c53b3b] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d94848] cursor-pointer"
             >
               Decline request
             </button>
