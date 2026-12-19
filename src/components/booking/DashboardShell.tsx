@@ -65,15 +65,15 @@ export function DashboardShell({
     .toUpperCase();
 
   const navContent = (
-    <div className="flex h-full flex-col bg-[#f5f6f9] border-r border-[#c0bebc] px-[20px] py-[24px] gap-[20px]">
+    <div className="flex h-full flex-col bg-[#f5f6f9] border-r border-[#c0bebc] px-5 py-6 gap-5">
       {/* Brand */}
       <div className="flex items-center justify-between px-1">
         <div className="flex items-center gap-2.5">
           <span
-            className="w-6 h-6 rounded-[6px] bg-[#18171d] inline-block shrink-0"
+            className="w-6 h-6 rounded-md bg-[#18171d] inline-block shrink-0"
             aria-hidden="true"
           />
-          <span className="text-[16px] font-semibold text-[#353241]">
+          <span className="text-base font-semibold text-[#353241]">
             Creators.app
           </span>
         </div>
@@ -89,12 +89,12 @@ export function DashboardShell({
 
       {/* Your Website Card */}
       <div>
-        <p className="px-1 mb-2 text-[12px] font-medium tracking-[0.06em] uppercase text-[#6c6c77]">
+        <p className="px-1 mb-2 text-xs font-medium tracking-[0.06em] uppercase text-[#6c6c77]">
           YOUR WEBSITE
         </p>
-        <div className="h-[56px] flex items-center justify-between gap-2 rounded-[12px] border border-[#e2e0e6] bg-white px-[12px] shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+        <div className="h-14 flex items-center justify-between gap-2 rounded-xl border border-[#e2e0e6] bg-white px-3 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
           <div className="flex items-center gap-2.5 min-w-0">
-            <span className="w-[32px] h-[32px] rounded-full bg-[#2b2b2b] text-white text-[12px] font-semibold flex items-center justify-center shrink-0">
+            <span className="w-8 h-8 rounded-full bg-[#2b2b2b] text-white text-xs font-semibold flex items-center justify-center shrink-0">
               {siteInitials}
             </span>
             <span className="text-[13px] font-medium text-[#353241] truncate">
@@ -106,9 +106,9 @@ export function DashboardShell({
       </div>
 
       {/* Navigation Sections */}
-      <nav aria-label="Creator dashboard" className="flex-1 space-y-[20px] overflow-y-auto">
+      <nav aria-label="Creator dashboard" className="flex-1 space-y-5 overflow-y-auto">
         <div>
-          <p className="px-[10px] mb-1.5 text-[12px] font-medium tracking-[0.06em] uppercase text-[#6c6c77]">
+          <p className="px-2.5 mb-1.5 text-xs font-medium tracking-[0.06em] uppercase text-[#6c6c77]">
             OVERVIEW
           </p>
           <ul className="space-y-1">
@@ -120,7 +120,7 @@ export function DashboardShell({
                   onSelectNav("home");
                   setMobileMenuOpen(false);
                 }}
-                className={`w-full flex items-center gap-[10px] rounded-[8px] px-[10px] py-[9px] text-[16px] leading-[24px] transition-colors cursor-pointer ${
+                className={`w-full flex items-center gap-2.5 rounded-lg px-2.5 py-2.25 text-base leading-6 transition-colors cursor-pointer ${
                   activeNav === "home"
                     ? "bg-white text-[#353241] font-medium border border-[#e2e0e6]"
                     : "text-[#353241] hover:bg-white/60"
@@ -138,7 +138,7 @@ export function DashboardShell({
                   onSelectNav("bookings");
                   setMobileMenuOpen(false);
                 }}
-                className={`w-full flex items-center gap-[10px] rounded-[8px] px-[10px] py-[9px] text-[16px] leading-[24px] transition-colors cursor-pointer ${
+                className={`w-full flex items-center gap-2.5 rounded-lg px-2.5 py-2.25 text-base leading-6 transition-colors cursor-pointer ${
                   activeNav === "bookings"
                     ? "bg-white text-[#353241] font-medium border border-[#e2e0e6]"
                     : "text-[#353241] hover:bg-white/60"
@@ -149,13 +149,13 @@ export function DashboardShell({
               </button>
             </li>
             <li>
-              <span className="flex items-center gap-[10px] rounded-[8px] px-[10px] py-[9px] text-[16px] leading-[24px] text-[#353241]">
+              <span className="flex items-center gap-2.5 rounded-lg px-2.5 py-2.25 text-base leading-6 text-[#353241]">
                 <MessageCircle className="w-4 h-4 text-[#6c6c77]" />
                 <span>Messages</span>
               </span>
             </li>
             <li>
-              <span className="flex items-center gap-[10px] rounded-[8px] px-[10px] py-[9px] text-[16px] leading-[24px] text-[#353241]">
+              <span className="flex items-center gap-2.5 rounded-lg px-2.5 py-2.25 text-base leading-6 text-[#353241]">
                 <BarChart3 className="w-4 h-4 text-[#6c6c77]" />
                 <span>Analytics</span>
               </span>
@@ -164,29 +164,29 @@ export function DashboardShell({
         </div>
 
         <div>
-          <p className="px-[10px] mb-1.5 text-[12px] font-medium tracking-[0.06em] uppercase text-[#6c6c77]">
+          <p className="px-2.5 mb-1.5 text-xs font-medium tracking-[0.06em] uppercase text-[#6c6c77]">
             MAIN
           </p>
           <ul className="space-y-1">
             <li>
-              <span className="flex items-center justify-between rounded-[8px] px-[10px] py-[9px] text-[16px] leading-[24px] text-[#353241]">
-                <span className="flex items-center gap-[10px]">
+              <span className="flex items-center justify-between rounded-lg px-2.5 py-2.25 text-base leading-6 text-[#353241]">
+                <span className="flex items-center gap-2.5">
                   <Handshake className="w-4 h-4 text-[#6c6c77]" />
                   <span>Brands &amp; Work</span>
                 </span>
-                <span className="w-[18px] h-[18px] rounded-[9px] bg-[#e5484d] text-white text-[12px] font-semibold flex items-center justify-center">
+                <span className="w-4.5 h-4.5 rounded-[9px] bg-[#e5484d] text-white text-xs font-semibold flex items-center justify-center">
                   3
                 </span>
               </span>
             </li>
             <li>
-              <span className="flex items-center gap-[10px] rounded-[8px] px-[10px] py-[9px] text-[16px] leading-[24px] text-[#353241]">
+              <span className="flex items-center gap-2.5 rounded-lg px-2.5 py-2.25 text-base leading-6 text-[#353241]">
                 <Zap className="w-4 h-4 text-[#6c6c77]" />
                 <span>DM Automation</span>
               </span>
             </li>
             <li>
-              <span className="flex items-center gap-[10px] rounded-[8px] px-[10px] py-[9px] text-[16px] leading-[24px] text-[#353241]">
+              <span className="flex items-center gap-2.5 rounded-lg px-2.5 py-2.25 text-base leading-6 text-[#353241]">
                 <ImageIcon className="w-4 h-4 text-[#6c6c77]" />
                 <span>Scheduling Posts</span>
               </span>
@@ -195,18 +195,18 @@ export function DashboardShell({
         </div>
 
         <div>
-          <p className="px-[10px] mb-1.5 text-[12px] font-medium tracking-[0.06em] uppercase text-[#6c6c77]">
+          <p className="px-2.5 mb-1.5 text-xs font-medium tracking-[0.06em] uppercase text-[#6c6c77]">
             MORE
           </p>
           <ul className="space-y-1">
             <li>
-              <span className="flex items-center gap-[10px] rounded-[8px] px-[10px] py-[9px] text-[16px] leading-[24px] text-[#353241]">
+              <span className="flex items-center gap-2.5 rounded-lg px-2.5 py-2.25 text-base leading-6 text-[#353241]">
                 <Wallet className="w-4 h-4 text-[#6c6c77]" />
                 <span>Wallet &amp; Earnings</span>
               </span>
             </li>
             <li>
-              <span className="flex items-center gap-[10px] rounded-[8px] px-[10px] py-[9px] text-[16px] leading-[24px] text-[#353241]">
+              <span className="flex items-center gap-2.5 rounded-lg px-2.5 py-2.25 text-base leading-6 text-[#353241]">
                 <BookOpen className="w-4 h-4 text-[#6c6c77]" />
                 <span>Learn &amp; Earn</span>
               </span>
@@ -220,7 +220,7 @@ export function DashboardShell({
         {accountMenuOpen && onSignOut && (
           <div
             role="menu"
-            className="absolute bottom-full left-0 right-0 mb-2 rounded-[12px] border border-[#E6E6EB] bg-white p-1.5 shadow-lg z-20"
+            className="absolute bottom-full left-0 right-0 mb-2 rounded-xl border border-[#E6E6EB] bg-white p-1.5 shadow-lg z-20"
           >
             <button
               type="button"
@@ -229,7 +229,7 @@ export function DashboardShell({
                 setAccountMenuOpen(false);
                 onSignOut();
               }}
-              className="w-full flex items-center gap-2 rounded-[8px] px-3 py-2 text-[12.5px] font-medium text-[#DC2626] hover:bg-[#FEF2F2] cursor-pointer"
+              className="w-full flex items-center gap-2 rounded-lg px-3 py-2 text-[12.5px] font-medium text-[#DC2626] hover:bg-[#FEF2F2] cursor-pointer"
             >
               <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Sign out</span>
@@ -244,7 +244,7 @@ export function DashboardShell({
           onClick={() => {
             if (onSignOut) setAccountMenuOpen((prev) => !prev);
           }}
-          className={`w-full flex items-center justify-between gap-2 rounded-[12px] border border-[#E6E6EB] bg-white px-2.5 py-2 text-left transition-colors ${
+          className={`w-full flex items-center justify-between gap-2 rounded-xl border border-[#E6E6EB] bg-white px-2.5 py-2 text-left transition-colors ${
             onSignOut
               ? "hover:bg-[#FAFAFB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5B26F8] cursor-pointer"
               : ""
@@ -275,14 +275,14 @@ export function DashboardShell({
   return (
     <div className="min-h-screen bg-white flex">
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:block w-[266px] shrink-0 sticky top-0 h-screen">
+      <aside className="hidden lg:block w-66.5 shrink-0 sticky top-0 h-screen">
         {navContent}
       </aside>
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
         <div className="fixed inset-0 z-40 lg:hidden flex">
-          <div className="w-[266px] h-full shadow-xl">{navContent}</div>
+          <div className="w-66.5 h-full shadow-xl">{navContent}</div>
           <button
             type="button"
             aria-label="Close sidebar overlay"
@@ -304,7 +304,7 @@ export function DashboardShell({
           >
             <Menu className="w-5 h-5" />
           </button>
-          <span className="text-[16px] font-semibold text-[#353241]">
+          <span className="text-base font-semibold text-[#353241]">
             Creators.app
           </span>
           <span className="w-9" />
@@ -312,7 +312,7 @@ export function DashboardShell({
 
         <main
           id="main-content"
-          className="flex-1 px-4 sm:px-[40px] pt-[24px] sm:pt-[32px] pb-[48px] max-w-[1220px] w-full"
+          className="flex-1 px-4 sm:px-10 pt-6 sm:pt-8 pb-12 max-w-305 w-full"
         >
           {children}
         </main>

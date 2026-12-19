@@ -63,10 +63,10 @@ export function CallsLandingView({
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h1 className="text-[24px] leading-[30px] font-semibold text-[#18171d]">
+          <h1 className="text-2xl leading-[30px] font-semibold text-[#18171d]">
             Bookings
           </h1>
-          <p className="mt-[4px] text-[14px] text-[#5f5f69]">
+          <p className="mt-1 text-sm text-[#5f5f69]">
             Manage 1:1 call requests from fans and brands, and your upcoming
             calls.
           </p>
@@ -75,7 +75,7 @@ export function CallsLandingView({
         <button
           type="button"
           onClick={onOpenAvailability}
-          className="inline-flex items-center justify-center gap-2 self-start sm:self-auto px-[18px] py-[11px] rounded-[10px] border border-[#e2e0e6] bg-white text-[14px] font-semibold text-[#18171d] hover:bg-[#f5f6f9] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#592eff] cursor-pointer"
+          className="inline-flex items-center justify-center gap-2 self-start sm:self-auto px-4.5 py-2.75 rounded-[10px] border border-[#e2e0e6] bg-white text-sm font-semibold text-[#18171d] hover:bg-[#f5f6f9] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#592eff] cursor-pointer"
         >
           <CalendarDays className="w-4 h-4 text-[#5f5f69]" aria-hidden="true" />
           <span>Manage availability &amp; Pricing</span>
@@ -85,7 +85,7 @@ export function CallsLandingView({
       <BookingStatsRow />
 
       {/* Demo Call Window & Toast Preview Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-[10px] bg-[#F7F7F8] border border-[#ECECF0] px-3.5 py-2 text-[12px]">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-[10px] bg-[#F7F7F8] border border-[#ECECF0] px-3.5 py-2 text-xs">
         <span className="text-[#71717A] font-medium">Call window preview:</span>
         <div
           className="flex flex-wrap items-center gap-1.5"
@@ -131,13 +131,13 @@ export function CallsLandingView({
         <div
           role="status"
           aria-live="polite"
-          className="flex items-center justify-between rounded-[12px] border border-[#BBF7D0] bg-[#F0FDF4] px-4 py-3 text-[13px] text-[#166534]"
+          className="flex items-center justify-between rounded-xl border border-[#BBF7D0] bg-[#F0FDF4] px-4 py-3 text-[13px] text-[#166534]"
         >
           <span>{statusMessage}</span>
           <button
             type="button"
             onClick={() => setStatusMessage(null)}
-            className="text-[12px] font-semibold underline cursor-pointer"
+            className="text-xs font-semibold underline cursor-pointer"
           >
             Dismiss
           </button>
@@ -145,7 +145,7 @@ export function CallsLandingView({
       )}
 
       {/* Main 2-Column Workspace */}
-      <div className="grid grid-cols-1 xl:grid-cols-[1fr_340px] gap-[24px] items-start">
+      <div className="grid grid-cols-1 xl:grid-cols-[1fr_340px] gap-6 items-start">
         <div className="space-y-6 min-w-0">
           {/* Needs Your Response */}
           <section aria-labelledby="needs-response-heading">
@@ -173,8 +173,8 @@ export function CallsLandingView({
             </div>
 
             {requests.length === 0 ? (
-              <div className="rounded-[16px] border border-dashed border-[#E4E4E7] bg-[#FAFAFB] px-6 py-8 text-center">
-                <p className="text-[14px] font-medium text-[#16151A]">
+              <div className="rounded-2xl border border-dashed border-[#E4E4E7] bg-[#FAFAFB] px-6 py-8 text-center">
+                <p className="text-sm font-medium text-[#16151A]">
                   All caught up
                 </p>
                 <p className="mt-1 text-[12.5px] text-[#71717A]">
@@ -217,7 +217,7 @@ export function CallsLandingView({
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 inline-flex items-center gap-3 rounded-[12px] bg-[#16A34A] px-4 py-3 text-[13px] font-medium text-white shadow-[0_12px_32px_rgba(22,163,74,0.35)]"
+          className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 inline-flex items-center gap-3 rounded-xl bg-[#16A34A] px-4 py-3 text-[13px] font-medium text-white shadow-[0_12px_32px_rgba(22,163,74,0.35)]"
         >
           <Check className="w-4 h-4 shrink-0" aria-hidden="true" />
           <span>

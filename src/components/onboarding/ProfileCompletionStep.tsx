@@ -88,25 +88,25 @@ export function ProfileCompletionStep({
   };
 
   return (
-    <ModalCard className="max-w-[440px] rounded-[16px] sm:px-[40px] sm:py-[48px] shadow-[0px_4px_16px_0px_rgba(0,0,0,0.06)]">
-      <div className="text-center mb-[24px]">
+    <ModalCard className="max-w-110 rounded-2xl sm:px-10 sm:py-12 shadow-[0px_4px_16px_0px_rgba(0,0,0,0.06)]">
+      <div className="text-center mb-6">
         <h1 className="text-[28px] leading-[34px] font-bold text-[#353241]">
           Complete your profile
         </h1>
-        <p className="mt-[6px] text-[14px] leading-[20px] text-[#5f5f69]">
+        <p className="mt-1.5 text-sm leading-5 text-[#5f5f69]">
           This is how fans will see you.
         </p>
       </div>
 
       {/* Avatar Upload Area */}
-      <div className="flex flex-col items-center mb-[24px]">
+      <div className="flex flex-col items-center mb-6">
         {hasPhoto && profile.avatarUrl ? (
           <>
             <button
               type="button"
               onClick={handleAvatarClick}
               aria-label="Edit profile photo"
-              className={`relative w-[85px] h-[85px] rounded-full overflow-hidden ring-2 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#592eff] focus-visible:ring-offset-2 cursor-pointer ${
+              className={`relative w-21.25 h-21.25 rounded-full overflow-hidden ring-2 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#592eff] focus-visible:ring-offset-2 cursor-pointer ${
                 activePhotoError
                   ? "ring-[#d94848]"
                   : "ring-[#e2e0e6] hover:ring-[#592eff]"
@@ -127,7 +127,7 @@ export function ProfileCompletionStep({
             <button
               type="button"
               onClick={handleAvatarClick}
-              className="mt-[10px] text-[13px] font-medium text-[#5f5f69] underline underline-offset-4 hover:text-[#18171d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#592eff] rounded cursor-pointer"
+              className="mt-2.5 text-[13px] font-medium text-[#5f5f69] underline underline-offset-4 hover:text-[#18171d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#592eff] rounded cursor-pointer"
             >
               Replace Photo
             </button>
@@ -137,12 +137,12 @@ export function ProfileCompletionStep({
             type="button"
             onClick={handleAvatarClick}
             aria-label="Upload profile photo"
-            className={`group relative w-[85px] h-[85px] rounded-full bg-[#d4d4d8] flex items-center justify-center hover:bg-[#c7c7cd] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#592eff] focus-visible:ring-offset-2 cursor-pointer ${
+            className={`group relative w-21.25 h-21.25 rounded-full bg-[#d4d4d8] flex items-center justify-center hover:bg-[#c7c7cd] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#592eff] focus-visible:ring-offset-2 cursor-pointer ${
               activePhotoError ? "ring-[2px] ring-[#d94848]" : ""
             }`}
           >
             <User className="w-8 h-8 text-[#5f5f69]" strokeWidth={1.75} />
-            <span className="absolute bottom-0 right-0 w-[24px] h-[24px] rounded-full bg-[#18171d] text-white flex items-center justify-center shadow-sm group-hover:bg-[#353241] transition-colors">
+            <span className="absolute bottom-0 right-0 w-6 h-6 rounded-full bg-[#18171d] text-white flex items-center justify-center shadow-sm group-hover:bg-[#353241] transition-colors">
               <Plus className="w-3.5 h-3.5" strokeWidth={2.5} />
             </span>
           </button>
@@ -151,7 +151,7 @@ export function ProfileCompletionStep({
         {activePhotoError && (
           <p
             role="alert"
-            className="mt-3 flex items-center justify-center gap-1.5 text-center text-[12px] text-[#d94848]"
+            className="mt-3 flex items-center justify-center gap-1.5 text-center text-xs text-[#d94848]"
           >
             <AlertTriangle
               className="w-3.5 h-3.5 shrink-0 text-[#d94848]"
@@ -163,8 +163,8 @@ export function ProfileCompletionStep({
         )}
       </div>
 
-      <form onSubmit={handleSubmit} noValidate className="space-y-[20px]">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-[12px]">
+      <form onSubmit={handleSubmit} noValidate className="space-y-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <InputField
             label="First Name"
             labelClassName="text-[13px] leading-[18px] font-medium text-[#5f5f69]"
@@ -197,7 +197,7 @@ export function ProfileCompletionStep({
           />
 
           {usernameSuggestions.length > 0 && (
-            <div className="mt-2.5 flex flex-wrap items-center gap-1.5 text-[12px] text-[#6c6c77]">
+            <div className="mt-2.5 flex flex-wrap items-center gap-1.5 text-xs text-[#6c6c77]">
               <span>Try:</span>
               {usernameSuggestions.map((suggestion) => (
                 <button
@@ -213,7 +213,7 @@ export function ProfileCompletionStep({
           )}
         </div>
 
-        <p className="text-center text-[12px] text-[#6c6c77]">
+        <p className="text-center text-xs text-[#6c6c77]">
           creators.app/{profile.username.trim() || "username"}
         </p>
 

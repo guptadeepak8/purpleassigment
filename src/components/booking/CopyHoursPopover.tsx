@@ -80,7 +80,7 @@ export function CopyHoursPopover({
       ref={popoverRef}
       role="dialog"
       aria-label={`Copy ${sourceDay.day}'s hours`}
-      className="absolute right-0 top-9 z-30 w-[290px] rounded-[16px] border border-[#E6E6EB] bg-white p-4 shadow-[0_16px_44px_rgba(0,0,0,0.14)]"
+      className="absolute right-0 top-9 z-30 w-72.5 rounded-2xl border border-[#E6E6EB] bg-white p-4 shadow-[0_16px_44px_rgba(0,0,0,0.14)]"
     >
       <p className="text-[13.5px] font-bold text-[#16151A]">
         Copy {sourceDay.day}&apos;s hours to
@@ -134,7 +134,7 @@ export function CopyHoursPopover({
         <button
           type="button"
           onClick={onClose}
-          className="h-[34px] px-3.5 rounded-[8px] border border-[#E4E4E7] bg-white text-[12.5px] font-medium text-[#16151A] hover:bg-[#F8F8FA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5B26F8] cursor-pointer"
+          className="h-8.5 px-3.5 rounded-lg border border-[#E4E4E7] bg-white text-[12.5px] font-medium text-[#16151A] hover:bg-[#F8F8FA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5B26F8] cursor-pointer"
         >
           Cancel
         </button>
@@ -142,7 +142,7 @@ export function CopyHoursPopover({
           type="button"
           disabled={selectedDays.length === 0}
           onClick={() => onApplyCopy(selectedDays)}
-          className="h-[34px] px-3.5 rounded-[8px] bg-[#16151A] text-[12.5px] font-medium text-white hover:bg-[#27262E] disabled:bg-[#E4E4E8] disabled:text-[#9A9AA3] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5B26F8] cursor-pointer disabled:cursor-not-allowed"
+          className="h-8.5 px-3.5 rounded-lg bg-[#16151A] text-[12.5px] font-medium text-white hover:bg-[#27262E] disabled:bg-[#E4E4E8] disabled:text-[#9A9AA3] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5B26F8] cursor-pointer disabled:cursor-not-allowed"
         >
           {ctaLabel}
         </button>

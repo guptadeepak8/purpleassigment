@@ -20,7 +20,7 @@ export function LandingBackdrop({ blurred, onOpenAuth }: LandingBackdropProps) {
       >
         {/* Top Navigation Bar */}
         <header className="w-full bg-[#f5f5f5] border-b border-[#e5e5e5]">
-          <div className="w-full px-[24px] py-[16px] min-h-[65px] flex items-center justify-between gap-4">
+          <div className="w-full px-6 py-4 min-h-16.5 flex items-aacenter justify-between gap-4">
             <div
               className="w-[110px] h-[24px] bg-[#bfbfbf] rounded-[2px] shrink-0"
               aria-label="Brand placeholder"
@@ -28,7 +28,7 @@ export function LandingBackdrop({ blurred, onOpenAuth }: LandingBackdropProps) {
 
             <nav
               aria-label="Primary navigation"
-              className="hidden md:flex items-center gap-[32px] text-[14px] leading-[17px] text-[#737373]"
+              className="hidden md:flex items-center gap-8 text-[14px] leading-[17px] text-[#737373]"
             >
               <span>Nav 1</span>
               <span>Nav 2</span>
@@ -36,7 +36,7 @@ export function LandingBackdrop({ blurred, onOpenAuth }: LandingBackdropProps) {
               <span>Nav 4</span>
             </nav>
 
-            <div className="flex items-center gap-[16px] sm:gap-[24px]">
+            <div className="flex items-center gap-4 sm:gap-6">
               <button
                 type="button"
                 onClick={onOpenAuth}
@@ -49,7 +49,7 @@ export function LandingBackdrop({ blurred, onOpenAuth }: LandingBackdropProps) {
                 type="button"
                 onClick={onOpenAuth}
                 tabIndex={blurred ? -1 : 0}
-                className="px-[16px] py-[8px] rounded-[4px] bg-[#1e1e1e] text-white text-[14px] leading-[17px] font-normal hover:bg-[#333333] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#592eff] cursor-pointer"
+                className="px-4 py-2 rounded-[4px] bg-[#1e1e1e] text-white text-[14px] leading-[17px] font-normal hover:bg-[#333333] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#592eff] cursor-pointer"
               >
                 Join as a Creator
               </button>
@@ -60,7 +60,7 @@ export function LandingBackdrop({ blurred, onOpenAuth }: LandingBackdropProps) {
         {/* Lo-Fi Hero Section */}
         <main
           id="main-content"
-          className="flex-1 flex flex-col items-center gap-[20px] px-[24px] py-[64px] sm:py-[96px]"
+          className="flex-1 flex flex-col items-center gap-5 px-6 py-16 sm:py-24"
         >
           <p className="text-[12px] leading-[15px] font-normal tracking-[0.1em] uppercase text-[#8c8c8c]">
             PLACEHOLDER EYEBROW TEXT
@@ -75,12 +75,12 @@ export function LandingBackdrop({ blurred, onOpenAuth }: LandingBackdropProps) {
             stands in for real messaging until content is finalized.
           </p>
 
-          <div className="flex items-center justify-center gap-[12px]">
+          <div className="flex items-center justify-center gap-3">
             <button
               type="button"
               onClick={onOpenAuth}
               tabIndex={blurred ? -1 : 0}
-              className="px-[24px] py-[12px] rounded-[4px] bg-[#4d4d4d] text-white text-[14px] leading-[17px] font-normal hover:bg-[#333333] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#592eff] cursor-pointer"
+              className="px-6 py-3 rounded-[4px] bg-[#4d4d4d] text-white text-[14px] leading-[17px] font-normal hover:bg-[#333333] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#592eff] cursor-pointer"
             >
               Get Started
             </button>
@@ -88,7 +88,7 @@ export function LandingBackdrop({ blurred, onOpenAuth }: LandingBackdropProps) {
               type="button"
               onClick={onOpenAuth}
               tabIndex={blurred ? -1 : 0}
-              className="px-[24px] py-[12px] rounded-[4px] bg-white border border-[#b3b3b3] text-[#4d4d4d] text-[14px] leading-[17px] font-normal hover:bg-[#f5f5f5] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#592eff] cursor-pointer"
+              className="px-6 py-3 rounded-[4px] bg-white border border-[#b3b3b3] text-[#4d4d4d] text-[14px] leading-[17px] font-normal hover:bg-[#f5f5f5] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#592eff] cursor-pointer"
             >
               Learn More
             </button>

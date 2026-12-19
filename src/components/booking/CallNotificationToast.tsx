@@ -30,7 +30,7 @@ export function CallNotificationToast({
     <div
       role="status"
       aria-live="polite"
-      className="fixed top-4 right-4 z-50 w-[calc(100vw-2rem)] max-w-[360px] rounded-[16px] border border-[#E6E6EB] bg-white p-4 shadow-[0_14px_40px_rgba(0,0,0,0.14)]"
+      className="fixed top-4 right-4 z-50 w-[calc(100vw-2rem)] max-w-90 rounded-2xl border border-[#E6E6EB] bg-white p-4 shadow-[0_14px_40px_rgba(0,0,0,0.14)]"
     >
       <div className="flex items-start justify-between gap-2.5">
         <div className="flex items-start gap-3">
@@ -53,7 +53,7 @@ export function CallNotificationToast({
                 ? `${firstName} is waiting — your call has started`
                 : `Your call with ${firstName} is coming up`}
             </p>
-            <p className="mt-0.5 text-[12px] text-[#71717A]">{callSummary}</p>
+            <p className="mt-0.5 text-xs text-[#71717A]">{callSummary}</p>
           </div>
         </div>
 
@@ -71,14 +71,14 @@ export function CallNotificationToast({
         <button
           type="button"
           onClick={onDismiss}
-          className="h-[36px] rounded-[9px] border border-[#E4E4E7] bg-white text-[12.5px] font-medium text-[#16151A] hover:bg-[#F8F8FA] transition-colors cursor-pointer"
+          className="h-9 rounded-[9px] border border-[#E4E4E7] bg-white text-[12.5px] font-medium text-[#16151A] hover:bg-[#F8F8FA] transition-colors cursor-pointer"
         >
           {isLive ? "Dismiss" : "Remind me in 5 min"}
         </button>
         <button
           type="button"
           onClick={onPrimaryAction}
-          className={`h-[36px] rounded-[9px] inline-flex items-center justify-center gap-1.5 text-[12.5px] font-medium text-white transition-colors cursor-pointer ${
+          className={`h-9 rounded-[9px] inline-flex items-center justify-center gap-1.5 text-[12.5px] font-medium text-white transition-colors cursor-pointer ${
             isLive
               ? "bg-[#DC4C4C] hover:bg-[#C63B3B]"
               : "bg-[#16151A] hover:bg-[#27262E]"

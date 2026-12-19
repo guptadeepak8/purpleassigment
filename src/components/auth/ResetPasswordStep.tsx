@@ -30,11 +30,11 @@ export function ResetPasswordStep({
         backLabel="Back to password"
         emailSummary={{ email, onEdit: onEditEmail }}
       >
-        <div className="mb-[24px]">
-          <h1 className="text-[18px] leading-[28px] font-medium text-[#353241]">
+        <div className="mb-6">
+          <h1 className="text-lg leading-7 font-medium text-[#353241]">
             Reset your password
           </h1>
-          <p className="mt-[4px] text-[16px] leading-[24px] text-[#5f5f69]">
+          <p className="mt-1 text-base leading-6 text-[#5f5f69]">
             We&apos;ll send a reset link to the email above.
           </p>
         </div>
@@ -57,11 +57,11 @@ export function ResetPasswordStep({
       backLabel="Back to reset password"
       emailSummary={{ email, onEdit: onEditEmail }}
     >
-      <div className="mb-[24px]">
-        <h1 className="text-[18px] leading-[28px] font-medium text-[#353241]">
+      <div className="mb-6">
+        <h1 className="text-lg leading-7 font-medium text-[#353241]">
           Check your inbox
         </h1>
-        <p className="mt-[4px] text-[16px] leading-[24px] text-[#5f5f69]">
+        <p className="mt-1 text-base leading-6 text-[#5f5f69]">
           We&apos;ve sent a password reset link to {email}.
         </p>
       </div>
@@ -75,7 +75,7 @@ export function ResetPasswordStep({
         Back to Log In
       </Button>
 
-      <div className="mt-[20px] flex items-center gap-1 text-[14px] text-[#6c6c77]">
+      <div className="mt-5 flex items-center gap-1 text-sm text-[#6c6c77]">
         <span>Didn&apos;t get it?</span>
         <button
           type="button"

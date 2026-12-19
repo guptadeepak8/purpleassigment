@@ -45,8 +45,8 @@ export function UpcomingCallsList({
       </div>
 
       {upcomingCalls.length === 0 ? (
-        <div className="rounded-[16px] border border-dashed border-[#E4E4E7] bg-[#FAFAFB] px-6 py-8 text-center">
-          <p className="text-[14px] font-medium text-[#16151A]">
+        <div className="rounded-2xl border border-dashed border-[#E4E4E7] bg-[#FAFAFB] px-6 py-8 text-center">
+          <p className="text-sm font-medium text-[#16151A]">
             No upcoming calls
           </p>
           <p className="mt-1 text-[12.5px] text-[#71717A]">
@@ -62,11 +62,11 @@ export function UpcomingCallsList({
             return (
               <div
                 key={call.id}
-                className="flex flex-col sm:flex-row sm:items-center justify-between gap-[16px] px-[20px] py-[16px]"
+                className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 px-5 py-4"
               >
-                <div className="flex items-center gap-[16px] min-w-0">
+                <div className="flex items-center gap-4 min-w-0">
                   <div
-                    className={`w-[54px] py-[8px] rounded-[10px] flex flex-col items-center justify-center shrink-0 ${
+                    className={`w-13.5 py-2 rounded-[10px] flex flex-col items-center justify-center shrink-0 ${
                       call.isToday
                         ? "bg-[#18171d] text-white"
                         : "bg-[#f5f6f9] text-[#18171d]"
@@ -79,14 +79,14 @@ export function UpcomingCallsList({
                     >
                       {call.dayTop}
                     </span>
-                    <span className="text-[18px] font-semibold leading-tight">
+                    <span className="text-lg font-semibold leading-tight">
                       {call.dayNum}
                     </span>
                   </div>
 
                   <span
                     aria-hidden="true"
-                    className="w-8 h-8 rounded-full bg-[#f5f6f9] text-[#18171d] text-[12px] font-semibold flex items-center justify-center shrink-0"
+                    className="w-8 h-8 rounded-full bg-[#f5f6f9] text-[#18171d] text-xs font-semibold flex items-center justify-center shrink-0"
                   >
                     {call.initials}
                   </span>
@@ -115,7 +115,7 @@ export function UpcomingCallsList({
                 >
                   {isFirst ? (
                     callWindowState === "upcoming" ? (
-                      <span className="inline-flex items-center gap-1 text-[12px] text-[#52525B]">
+                      <span className="inline-flex items-center gap-1 text-xs text-[#52525B]">
                         <Clock
                           className="w-3.5 h-3.5 text-[#71717A]"
                           aria-hidden="true"
@@ -135,7 +135,7 @@ export function UpcomingCallsList({
                               `Opened call lobby with ${call.name} (demo mode).`
                             )
                           }
-                          className="inline-flex items-center gap-1.5 h-[34px] px-3.5 rounded-[9px] bg-[#16151A] text-[12.5px] font-medium text-white hover:bg-[#27262E] cursor-pointer"
+                          className="inline-flex items-center gap-1.5 h-8.5 px-3.5 rounded-[9px] bg-[#16151A] text-[12.5px] font-medium text-white hover:bg-[#27262E] cursor-pointer"
                         >
                           <Video className="w-3.5 h-3.5" aria-hidden="true" />
                           Join
@@ -154,7 +154,7 @@ export function UpcomingCallsList({
                               `Joined live call with ${call.name} (demo mode).`
                             )
                           }
-                          className="inline-flex items-center gap-1.5 h-[34px] px-3.5 rounded-[9px] bg-[#DC4C4C] text-[12.5px] font-medium text-white hover:bg-[#C63B3B] cursor-pointer"
+                          className="inline-flex items-center gap-1.5 h-8.5 px-3.5 rounded-[9px] bg-[#DC4C4C] text-[12.5px] font-medium text-white hover:bg-[#C63B3B] cursor-pointer"
                         >
                           <Video className="w-3.5 h-3.5" aria-hidden="true" />
                           Join now
@@ -169,7 +169,7 @@ export function UpcomingCallsList({
                           `Viewing details for ${call.name} (${call.timeRange}).`
                         )
                       }
-                      className="px-[14px] py-[8px] rounded-[10px] border border-[#e2e0e6] bg-white text-[13px] font-semibold text-[#18171d] hover:bg-[#f5f6f9] cursor-pointer"
+                      className="px-3.5 py-2 rounded-[10px] border border-[#e2e0e6] bg-white text-[13px] font-semibold text-[#18171d] hover:bg-[#f5f6f9] cursor-pointer"
                     >
                       Details
                     </button>
@@ -192,7 +192,7 @@ export function UpcomingCallsList({
                   {menuOpen && (
                     <div
                       role="menu"
-                      className="absolute right-0 top-10 z-20 w-44 rounded-[12px] border border-[#E6E6EB] bg-white py-1.5 shadow-lg"
+                      className="absolute right-0 top-10 z-20 w-44 rounded-xl border border-[#E6E6EB] bg-white py-1.5 shadow-lg"
                     >
                       <button
                         type="button"
@@ -222,7 +222,7 @@ export function UpcomingCallsList({
               onCancelAllCalls();
               setShowCancelAllBar(false);
             }}
-            className="h-[40px] px-5 rounded-[10px] bg-[#DC4C4C] text-[13px] font-medium text-white shadow-sm hover:bg-[#C63B3B] transition-colors cursor-pointer"
+            className="h-10 px-5 rounded-[10px] bg-[#DC4C4C] text-[13px] font-medium text-white shadow-sm hover:bg-[#C63B3B] transition-colors cursor-pointer"
           >
             Cancel all upcoming calls
           </button>

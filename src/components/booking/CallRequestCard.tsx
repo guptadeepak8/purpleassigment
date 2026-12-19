@@ -16,12 +16,12 @@ export function CallRequestCard({
   onAccept,
 }: CallRequestCardProps) {
   return (
-    <article className="rounded-[14px] border border-[#e2e0e6] bg-white p-[20px] flex flex-col gap-[14px] transition-colors hover:border-[#c0bebc]">
+    <article className="rounded-[14px] border border-[#e2e0e6] bg-white p-5 flex flex-col gap-3.5 transition-colors hover:border-[#c0bebc]">
       <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
         <div className="flex items-start gap-3">
           <span
             aria-hidden="true"
-            className="w-[24px] h-[24px] mt-0.5 rounded-full bg-[#f5f6f9] text-[#18171d] text-[11px] font-semibold flex items-center justify-center shrink-0"
+            className="w-6 h-6 mt-0.5 rounded-full bg-[#f5f6f9] text-[#18171d] text-[11px] font-semibold flex items-center justify-center shrink-0"
           >
             {request.initials}
           </span>
@@ -30,7 +30,7 @@ export function CallRequestCard({
               <h3 className="text-[15px] font-semibold text-[#18171d]">
                 {request.name}
               </h3>
-              <span className="inline-flex items-center gap-1 text-[12px] text-[#6c6c77]">
+              <span className="inline-flex items-center gap-1 text-xs text-[#6c6c77]">
                 {request.callType === "Video" ? (
                   <Video className="w-3.5 h-3.5" aria-hidden="true" />
                 ) : (
@@ -49,7 +49,7 @@ export function CallRequestCard({
           <span className="text-[15px] font-semibold text-[#18171d]">
             {request.price}
           </span>
-          <span className="inline-flex items-center gap-1 rounded-full bg-[#fff4e5] px-[10px] py-[4px] text-[11px] font-medium text-[#b06810]">
+          <span className="inline-flex items-center gap-1 rounded-full bg-[#fff4e5] px-2.5 py-1 text-[11px] font-medium text-[#b06810]">
             <Clock className="w-3 h-3" aria-hidden="true" />
             {request.respondIn}
           </span>
@@ -66,7 +66,7 @@ export function CallRequestCard({
         </p>
 
         {request.slotConflictNote && (
-          <p className="inline-flex items-center gap-1.5 rounded-[6px] bg-[#f5f6f9] px-[8px] py-[4px] text-[11px] text-[#353241]">
+          <p className="inline-flex items-center gap-1.5 rounded-md bg-[#f5f6f9] px-2 py-1 text-[11px] text-[#353241]">
             <Clock className="w-3 h-3 text-[#6c6c77]" aria-hidden="true" />
             <span>{request.slotConflictNote}</span>
           </p>
@@ -87,14 +87,14 @@ export function CallRequestCard({
           <button
             type="button"
             onClick={() => onDecline(request)}
-            className="px-[14px] py-[8px] rounded-[10px] border border-[#e2e0e6] bg-white text-[13px] font-semibold text-[#18171d] hover:bg-[#f5f6f9] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#592eff] cursor-pointer"
+            className="px-3.5 py-2 rounded-[10px] border border-[#e2e0e6] bg-white text-[13px] font-semibold text-[#18171d] hover:bg-[#f5f6f9] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#592eff] cursor-pointer"
           >
             Decline
           </button>
           <button
             type="button"
             onClick={() => onAccept(request)}
-            className="px-[14px] py-[8px] rounded-[10px] bg-[#18171d] text-[13px] font-semibold text-white hover:bg-[#2a2932] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#592eff] cursor-pointer"
+            className="px-3.5 py-2 rounded-[10px] bg-[#18171d] text-[13px] font-semibold text-white hover:bg-[#2a2932] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#592eff] cursor-pointer"
           >
             Accept
           </button>

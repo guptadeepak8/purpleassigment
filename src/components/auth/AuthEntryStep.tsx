@@ -69,21 +69,21 @@ export function AuthEntryStep({
 
   return (
     <ModalCard noPadding>
-      <div className="px-6 pt-8 pb-6 sm:px-[48px] sm:pt-[48px] sm:pb-[32px]">
-        <div className="flex flex-col items-center text-center mb-[24px]">
+      <div className="px-6 pt-8 pb-6 sm:px-12 sm:pt-12 sm:pb-8">
+        <div className="flex flex-col items-center text-center mb-6">
           <div
-            className="w-[72px] h-[72px] rounded-full checkerboard-placeholder mb-[24px]"
+            className="w-18 h-18 rounded-full checkerboard-placeholder mb-6"
             aria-hidden="true"
           />
-          <h1 className="text-[20px] leading-[28px] font-semibold text-[#353241]">
+          <h1 className="text-xl leading-7 font-semibold text-[#353241]">
             Welcome to Creators.app
           </h1>
-          <p className="mt-[4px] text-[16px] leading-[24px] text-[#5f5f69]">
+          <p className="mt-1 text-base leading-6 text-[#5f5f69]">
             Please sign in or sign up below.
           </p>
         </div>
 
-        <form onSubmit={handleSubmit} noValidate className="space-y-[24px]">
+        <form onSubmit={handleSubmit} noValidate className="space-y-6">
           {method === "email" ? (
             <>
               <InputField
@@ -101,7 +101,7 @@ export function AuthEntryStep({
                   <button
                     type="button"
                     onClick={() => handleSwitchMethod("phone")}
-                    className="inline-flex items-center gap-1.5 text-[14px] leading-[20px] font-medium text-[#5f5f69] hover:text-[#18171d] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#592eff] rounded cursor-pointer"
+                    className="inline-flex items-center gap-1.5 text-sm leading-5 font-medium text-[#5f5f69] hover:text-[#18171d] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#592eff] rounded cursor-pointer"
                   >
                     <Smartphone className="w-4 h-4" aria-hidden="true" />
                     Use Mobile Number
@@ -119,7 +119,7 @@ export function AuthEntryStep({
               </Button>
 
               {showDemoHints && (
-                <p className="text-center text-[12px] text-[#6c6c77] leading-relaxed">
+                <p className="text-center text-xs text-[#6c6c77] leading-relaxed">
                   Demo: pre-filled for existing login. Need a new account? Use{" "}
                   <button
                     type="button"
@@ -151,7 +151,7 @@ export function AuthEntryStep({
                   <button
                     type="button"
                     onClick={() => handleSwitchMethod("email")}
-                    className="inline-flex items-center gap-1.5 text-[14px] leading-[20px] font-medium text-[#5f5f69] hover:text-[#18171d] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#592eff] rounded cursor-pointer"
+                    className="inline-flex items-center gap-1.5 text-sm leading-5 font-medium text-[#5f5f69] hover:text-[#18171d] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#592eff] rounded cursor-pointer"
                   >
                     <Mail className="w-4 h-4" aria-hidden="true" />
                     Use Email
@@ -173,7 +173,7 @@ export function AuthEntryStep({
       </div>
 
       {method === "email" && (
-        <div className="border-t border-[#f0eeeb] px-6 pt-6 pb-8 sm:px-[48px] sm:pt-[32px] sm:pb-[48px] space-y-[12px]">
+        <div className="border-t border-[#f0eeeb] px-6 pt-6 pb-8 sm:px-12 sm:pt-8 sm:pb-12 space-y-3">
           <Button
             type="button"
             variant="social"

@@ -74,9 +74,9 @@ export function PhotoCropModal({
 
   if (uploadFailed) {
     return (
-      <ModalCard className="max-w-[440px] rounded-[16px] sm:px-[40px] sm:py-[40px] shadow-[0px_4px_16px_0px_rgba(0,0,0,0.06)]">
+      <ModalCard className="max-w-110 rounded-2xl sm:px-10 sm:py-10 shadow-[0px_4px_16px_0px_rgba(0,0,0,0.06)]">
         <div className="text-center mb-5">
-          <h1 className="text-[20px] font-bold text-[#353241]">
+          <h1 className="text-xl font-bold text-[#353241]">
             Upload failed
           </h1>
           <p className="mt-1.5 text-[13px] text-[#5f5f69]">
@@ -86,7 +86,7 @@ export function PhotoCropModal({
 
         <div
           role="alert"
-          className="mx-auto w-full aspect-square max-w-[348px] rounded-[14px] bg-[#f1f0ec] flex flex-col items-center justify-center gap-3 px-6"
+          className="mx-auto w-full aspect-square max-w-87 rounded-[14px] bg-[#f1f0ec] flex flex-col items-center justify-center gap-3 px-6"
         >
           <div className="w-12 h-12 rounded-full bg-white flex items-center justify-center shadow-[0_1px_3px_rgba(0,0,0,0.06)]">
             <AlertTriangle
@@ -117,9 +117,9 @@ export function PhotoCropModal({
   }
 
   return (
-    <ModalCard className="max-w-[440px] rounded-[16px] sm:px-[40px] sm:py-[40px] shadow-[0px_4px_16px_0px_rgba(0,0,0,0.06)]">
+    <ModalCard className="max-w-110 rounded-2xl sm:px-10 sm:py-10 shadow-[0px_4px_16px_0px_rgba(0,0,0,0.06)]">
       <div className="text-center mb-5">
-        <h1 className="text-[20px] font-bold text-[#353241]">
+        <h1 className="text-xl font-bold text-[#353241]">
           Crop your photo
         </h1>
         <p className="mt-1.5 text-[13px] text-[#5f5f69] leading-relaxed">
@@ -128,7 +128,7 @@ export function PhotoCropModal({
       </div>
 
       {/* Circular Crop Viewport */}
-      <div className="relative mx-auto w-full aspect-square max-w-[348px] rounded-[14px] overflow-hidden bg-[#18181B] select-none">
+      <div className="relative mx-auto w-full aspect-square max-w-87 rounded-[14px] overflow-hidden bg-[#18181B] select-none">
         <img
           src={imageUrl}
           alt="Uploaded profile preview"

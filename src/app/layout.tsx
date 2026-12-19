@@ -83,7 +83,7 @@ export default function RootLayout({
       <body className="font-[family-name:var(--font-geist)] antialiased bg-white text-[#16151a] selection:bg-[#5b26f8]/15 selection:text-[#16151a]">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-[8px] focus:bg-[#16151A] focus:px-4 focus:py-2 focus:text-[13px] focus:font-medium focus:text-white focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-[#5B26F8]"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-lg focus:bg-[#16151A] focus:px-4 focus:py-2 focus:text-[13px] focus:font-medium focus:text-white focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-[#5B26F8]"
         >
           Skip to main content
         </a>

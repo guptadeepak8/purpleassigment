@@ -20,7 +20,7 @@ export function PreviewEventsSidebar({ accent }: PreviewEventsSidebarProps) {
     <aside className="space-y-3.5" aria-label="Upcoming events and subscriptions">
       <div>
         <div
-          className="rounded-[12px] p-3 text-white relative overflow-hidden"
+          className="rounded-xl p-3 text-white relative overflow-hidden"
           style={{ background: accent.eventGradient }}
         >
           <span
@@ -88,7 +88,7 @@ export function PreviewEventsSidebar({ accent }: PreviewEventsSidebarProps) {
               <p className="text-[9.5px] font-semibold text-[#16151A]">
                 {tier.name}
               </p>
-              <p className="mt-0.5 text-[12px] font-bold text-[#16151A]">
+              <p className="mt-0.5 text-xs font-bold text-[#16151A]">
                 {tier.price}
                 <span className="text-[8.5px] font-normal text-[#71717A]">
                   {" "}
@@ -104,7 +104,7 @@ export function PreviewEventsSidebar({ accent }: PreviewEventsSidebarProps) {
                 onClick={() =>
                   setSubscribedTierId(isSubscribed ? null : tier.id)
                 }
-                className="mt-2 w-full rounded-[6px] py-1.5 text-[9.5px] font-medium text-white transition-opacity hover:opacity-90 cursor-pointer"
+                className="mt-2 w-full rounded-md py-1.5 text-[9.5px] font-medium text-white transition-opacity hover:opacity-90 cursor-pointer"
                 style={{ backgroundColor: accent.hex }}
               >
                 {isSubscribed ? "Subscribed ✓" : "Subscribe"}

@@ -28,10 +28,10 @@ export function UnsavedChangesModal({
       ariaLabelledBy={titleId}
       onClose={onStay}
     >
-      <div className="w-full max-w-[410px] rounded-[20px] bg-white p-6 shadow-[0_24px_64px_rgba(0,0,0,0.2)] my-auto">
+      <div className="w-full max-w-102.5 rounded-[20px] bg-white p-6 shadow-[0_24px_64px_rgba(0,0,0,0.2)] my-auto">
         <h2
           id={titleId}
-          className="text-[18px] font-bold tracking-[-0.015em] text-[#16151A]"
+          className="text-lg font-bold tracking-[-0.015em] text-[#16151A]"
         >
           Save changes to availability?
         </h2>
@@ -45,14 +45,14 @@ export function UnsavedChangesModal({
           <button
             type="button"
             onClick={onDiscard}
-            className="h-[42px] rounded-[10px] border border-[#E4E4E7] bg-white text-[13.5px] font-medium text-[#16151A] hover:bg-[#F8F8FA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5B26F8] cursor-pointer"
+            className="h-10.5 rounded-[10px] border border-[#E4E4E7] bg-white text-[13.5px] font-medium text-[#16151A] hover:bg-[#F8F8FA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5B26F8] cursor-pointer"
           >
             Discard
           </button>
           <button
             type="button"
             onClick={onSaveAndContinue}
-            className="h-[42px] rounded-[10px] bg-[#16151A] text-[13.5px] font-medium text-white hover:bg-[#27262E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5B26F8] cursor-pointer"
+            className="h-10.5 rounded-[10px] bg-[#16151A] text-[13.5px] font-medium text-white hover:bg-[#27262E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5B26F8] cursor-pointer"
           >
             {isSwitchTab ? "Save availability" : "Save and leave"}
           </button>

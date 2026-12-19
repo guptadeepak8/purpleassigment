@@ -69,8 +69,8 @@ export function PreviewFeedColumn({ previewTab }: PreviewFeedColumnProps) {
 
             {post.type === "gallery" ? (
               <>
-                <div className="grid grid-cols-[1.55fr_1fr] gap-1 rounded-[8px] overflow-hidden">
-                  <div className="bg-[#CBCBC8] min-h-[126px] flex items-center justify-center text-[#71717A]">
+                <div className="grid grid-cols-[1.55fr_1fr] gap-1 rounded-lg overflow-hidden">
+                  <div className="bg-[#CBCBC8] min-h-31.5 flex items-center justify-center text-[#71717A]">
                     <ImageIcon className="w-4 h-4" aria-hidden="true" />
                   </div>
                   <div className="grid grid-rows-2 gap-1">

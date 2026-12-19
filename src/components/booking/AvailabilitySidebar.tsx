@@ -22,8 +22,8 @@ export function AvailabilitySidebar({
   return (
     <div className="space-y-4">
       {/* Unavailable days */}
-      <section className="rounded-[14px] border border-[#e2e0e6] bg-white p-[20px]">
-        <h2 className="text-[16px] font-semibold text-[#18171d]">
+      <section className="rounded-[14px] border border-[#e2e0e6] bg-white p-5">
+        <h2 className="text-base font-semibold text-[#18171d]">
           Unavailable days
         </h2>
         <p className="mt-1 text-[12.5px] text-[#5f5f69] leading-relaxed">
@@ -35,9 +35,9 @@ export function AvailabilitySidebar({
           {unavailable.map((item) => (
             <div
               key={item.id}
-              className="flex items-center justify-between gap-[12px] rounded-[10px] bg-[#f5f6f9] px-[12px] py-[10px]"
+              className="flex items-center justify-between gap-3 rounded-[10px] bg-[#f5f6f9] px-3 py-2.5"
             >
-              <div className="flex items-center gap-[12px] min-w-0">
+              <div className="flex items-center gap-3 min-w-0">
                 <div className="text-center shrink-0">
                   <span className="block text-[10px] font-semibold uppercase text-[#6c6c77]">
                     {item.monthLabel}
@@ -71,15 +71,15 @@ export function AvailabilitySidebar({
         <button
           type="button"
           onClick={onOpenAddUnavailable}
-          className="mt-3.5 w-full py-[10px] rounded-[10px] border border-[#e2e0e6] bg-white text-[13px] font-semibold text-[#18171d] hover:bg-[#f5f6f9] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#592eff] cursor-pointer"
+          className="mt-3.5 w-full py-2.5 rounded-[10px] border border-[#e2e0e6] bg-white text-[13px] font-semibold text-[#18171d] hover:bg-[#f5f6f9] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#592eff] cursor-pointer"
         >
           Add unavailable days
         </button>
       </section>
 
       {/* Booking rules */}
-      <section className="rounded-[14px] border border-[#e2e0e6] bg-white p-[20px]">
-        <h2 className="text-[16px] font-semibold text-[#18171d]">
+      <section className="rounded-[14px] border border-[#e2e0e6] bg-white p-5">
+        <h2 className="text-base font-semibold text-[#18171d]">
           Booking rules
         </h2>
         <p className="mt-1 text-[12.5px] text-[#5f5f69]">
@@ -100,7 +100,7 @@ export function AvailabilitySidebar({
                   breakBetweenCalls: e.target.value,
                 })
               }
-              className="rounded-[8px] bg-[#f5f6f9] px-[10px] py-[7px] text-[13px] font-medium text-[#18171d] cursor-pointer"
+              className="rounded-lg bg-[#f5f6f9] px-2.5 py-1.75 text-[13px] font-medium text-[#18171d] cursor-pointer"
             >
               <option value="10 min">10 min</option>
               <option value="15 min">15 min</option>
@@ -121,7 +121,7 @@ export function AvailabilitySidebar({
                   noticeBeforeBooking: e.target.value,
                 })
               }
-              className="rounded-[8px] bg-[#f5f6f9] px-[10px] py-[7px] text-[13px] font-medium text-[#18171d] cursor-pointer"
+              className="rounded-lg bg-[#f5f6f9] px-2.5 py-1.75 text-[13px] font-medium text-[#18171d] cursor-pointer"
             >
               <option value="6 hours">6 hours</option>
               <option value="12 hours">12 hours</option>
@@ -142,7 +142,7 @@ export function AvailabilitySidebar({
                   bookUpTo: e.target.value,
                 })
               }
-              className="rounded-[8px] bg-[#f5f6f9] px-[10px] py-[7px] text-[13px] font-medium text-[#18171d] cursor-pointer"
+              className="rounded-lg bg-[#f5f6f9] px-2.5 py-1.75 text-[13px] font-medium text-[#18171d] cursor-pointer"
             >
               <option value="14 days ahead">14 days ahead</option>
               <option value="30 days ahead">30 days ahead</option>
@@ -161,15 +161,15 @@ export function AvailabilitySidebar({
       </section>
 
       {/* Barter collaborations */}
-      <section className="rounded-[14px] border border-[#e2e0e6] bg-white p-[20px]">
-        <h2 className="text-[16px] font-semibold text-[#18171d]">
+      <section className="rounded-[14px] border border-[#e2e0e6] bg-white p-5">
+        <h2 className="text-base font-semibold text-[#18171d]">
           Barter collaborations
         </h2>
         <p className="mt-1 text-[12.5px] text-[#5f5f69] leading-relaxed">
           Whether brands can offer you a product-exchange deal instead of a paid
           one &mdash; based on your Instagram follower count.
         </p>
-        <p className="mt-3 flex items-center gap-1.5 text-[12px] font-semibold text-[#18171d]">
+        <p className="mt-3 flex items-center gap-1.5 text-xs font-semibold text-[#18171d]">
           <span className="w-1.5 h-1.5 rounded-full bg-[#18171d] shrink-0" />
           <span>Available to you &mdash; under 10,000 Instagram followers</span>
         </p>

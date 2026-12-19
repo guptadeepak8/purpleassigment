@@ -16,9 +16,9 @@ export function NextCallSidebarCard({
   return (
     <aside className="space-y-4" aria-label="Next call and AI agent summary">
       {nextCall && (
-        <div className="rounded-[14px] bg-[#18171d] p-[20px] flex flex-col gap-[14px] text-white">
-          <div className="flex items-center justify-between text-[12px]">
-            <span className="rounded-full bg-[#2e2d34] px-[10px] py-[4px] font-medium text-[#c8c7d0]">
+        <div className="rounded-[14px] bg-[#18171d] p-5 flex flex-col gap-3.5 text-white">
+          <div className="flex items-center justify-between text-xs">
+            <span className="rounded-full bg-[#2e2d34] px-2.5 py-1 font-medium text-[#c8c7d0]">
               {callWindowState === "live" ? "Live now" : "Next call"}
             </span>
             <span className="text-[#c8c7d0]">
@@ -33,7 +33,7 @@ export function NextCallSidebarCard({
           <div className="flex items-center gap-3">
             <span
               aria-hidden="true"
-              className="w-[40px] h-[40px] rounded-full bg-[#2e2d34] text-[#c8c7d0] text-[14px] font-semibold flex items-center justify-center shrink-0"
+              className="w-10 h-10 rounded-full bg-[#2e2d34] text-[#c8c7d0] text-sm font-semibold flex items-center justify-center shrink-0"
             >
               {nextCall.initials}
             </span>
@@ -53,7 +53,7 @@ export function NextCallSidebarCard({
               <button
                 type="button"
                 disabled
-                className="w-full py-[11px] rounded-[10px] bg-[#2e2d34] text-[13px] font-semibold text-[#c8c7d0] cursor-not-allowed"
+                className="w-full py-2.75 rounded-[10px] bg-[#2e2d34] text-[13px] font-semibold text-[#c8c7d0] cursor-not-allowed"
               >
                 Opens at 3:50 PM
               </button>
@@ -67,7 +67,7 @@ export function NextCallSidebarCard({
                     `Opened call lobby with ${nextCall.name} (demo mode).`
                   )
                 }
-                className="w-full py-[11px] rounded-[10px] bg-white text-[13px] font-semibold text-[#18171d] hover:bg-[#f1f0ec] transition-colors cursor-pointer"
+                className="w-full py-2.75 rounded-[10px] bg-white text-[13px] font-semibold text-[#18171d] hover:bg-[#f1f0ec] transition-colors cursor-pointer"
               >
                 Join call
               </button>
@@ -81,14 +81,14 @@ export function NextCallSidebarCard({
                     `Joined live call with ${nextCall.name} (demo mode).`
                   )
                 }
-                className="w-full py-[11px] rounded-[10px] bg-[#d94848] text-[13px] font-semibold text-white hover:bg-[#c53b3b] transition-colors cursor-pointer"
+                className="w-full py-2.75 rounded-[10px] bg-[#d94848] text-[13px] font-semibold text-white hover:bg-[#c53b3b] transition-colors cursor-pointer"
               >
                 Join now
               </button>
             )}
           </div>
 
-          <p className="text-[12px] text-[#9695a0]">
+          <p className="text-xs text-[#9695a0]">
             {callWindowState === "upcoming"
               ? "You can join 10 minutes before the call."
               : callWindowState === "join-open"
@@ -98,8 +98,8 @@ export function NextCallSidebarCard({
         </div>
       )}
 
-      <div className="rounded-[12px] border border-[#e2e0e6] bg-white px-[16px] py-[12px] flex items-center justify-between gap-[12px]">
-        <div className="flex items-start gap-[10px]">
+      <div className="rounded-xl border border-[#e2e0e6] bg-white px-4 py-3 flex items-center justify-between gap-3">
+        <div className="flex items-start gap-2.5">
           <Sparkles
             className="w-4 h-4 text-[#5f5f69] mt-0.5 shrink-0"
             aria-hidden="true"
@@ -108,7 +108,7 @@ export function NextCallSidebarCard({
             Your AI agent spoke with 2 brands &mdash; Zomato and Lenskart
           </p>
         </div>
-        <span className="inline-flex items-center gap-0.5 text-[12px] font-semibold text-[#18171d] shrink-0">
+        <span className="inline-flex items-center gap-0.5 text-xs font-semibold text-[#18171d] shrink-0">
           View all <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
         </span>
       </div>

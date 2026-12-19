@@ -43,11 +43,11 @@ export function ExistingPasswordStep({
       backLabel="Back to sign in"
       emailSummary={{ email, onEdit: onEditEmail }}
     >
-      <div className="mb-[24px]">
-        <h1 className="text-[18px] leading-[28px] font-medium text-[#353241]">
+      <div className="mb-6">
+        <h1 className="text-lg leading-7 font-medium text-[#353241]">
           Enter your password
         </h1>
-        <p className="mt-[4px] text-[16px] leading-[24px] text-[#5f5f69]">
+        <p className="mt-1 text-base leading-6 text-[#5f5f69]">
           Welcome back! Enter your password to continue.
         </p>
       </div>
@@ -67,11 +67,11 @@ export function ExistingPasswordStep({
           showPasswordToggle
         />
 
-        <div className="mt-[12px] mb-[24px] flex justify-end">
+        <div className="mt-3 mb-6 flex justify-end">
           <button
             type="button"
             onClick={onForgotPassword}
-            className="text-[16px] leading-[24px] font-semibold text-[#18171d] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#592eff] rounded cursor-pointer"
+            className="text-base leading-6 font-semibold text-[#18171d] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#592eff] rounded cursor-pointer"
           >
             Forgot password?
           </button>

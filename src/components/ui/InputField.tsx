@@ -48,13 +48,13 @@ export function InputField({
   return (
     <div className="w-full">
       {(label || labelAction) && (
-        <div className="flex items-center justify-between mb-[8px]">
+        <div className="flex items-center justify-between mb-2">
           {label ? (
             <label
               htmlFor={inputId}
               className={
                 labelClassName ??
-                "text-[16px] leading-[24px] font-semibold text-[#353241]"
+                "text-base leading-6 font-semibold text-[#353241]"
               }
             >
               {label}
@@ -72,7 +72,7 @@ export function InputField({
           type={resolvedType}
           aria-invalid={error ? "true" : undefined}
           aria-describedby={describedBy || undefined}
-          className={`w-full h-[56px] rounded-[8px] border bg-white px-[16px] text-[16px] leading-[24px] text-[#353241] placeholder:text-[#6c6c77] transition-colors focus:outline-none focus:ring-2 focus:ring-[#18171d]/12 ${
+          className={`w-full h-14 rounded-lg border bg-white px-4 text-base leading-6 text-[#353241] placeholder:text-[#6c6c77] transition-colors focus:outline-none focus:ring-2 focus:ring-[#18171d]/12 ${
             error
               ? "border-[#d94848] focus:border-[#d94848]"
               : "border-[#e2e0e6] focus:border-[#18171d]"
@@ -85,15 +85,15 @@ export function InputField({
             type="button"
             onClick={() => setShowPassword((prev) => !prev)}
             aria-label={showPassword ? "Hide password" : "Show password"}
-            className="absolute right-[14px] top-1/2 -translate-y-1/2 p-1 text-[#5f5f69] hover:text-[#18171d] rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#592eff] cursor-pointer"
+            className="absolute right-3.5 top-1/2 -translate-y-1/2 p-1 text-[#5f5f69] hover:text-[#18171d] rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#592eff] cursor-pointer"
           >
-            {showPassword ? <EyeOff className="w-[20px] h-[20px]" /> : <Eye className="w-[20px] h-[20px]" />}
+            {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
           </button>
         )}
       </div>
 
       {helperText && !error && (
-        <p id={helperId} className="mt-[8px] text-[12px] leading-[18px] text-[#6c6c77]">
+        <p id={helperId} className="mt-2 text-xs leading-[18px] text-[#6c6c77]">
           {helperText}
         </p>
       )}
@@ -102,7 +102,7 @@ export function InputField({
         <p
           id={errorId}
           role="alert"
-          className="mt-[8px] flex items-center gap-1.5 text-[12px] text-[#d94848]"
+          className="mt-2 flex items-center gap-1.5 text-xs text-[#d94848]"
         >
           <AlertTriangle
             className="w-3.5 h-3.5 shrink-0 text-[#5f5f69]"

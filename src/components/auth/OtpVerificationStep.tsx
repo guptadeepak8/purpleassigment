@@ -128,18 +128,18 @@ export function OtpVerificationStep({
 
   return (
     <ModalCard onBack={onBack} backLabel="Back to mobile number">
-      <div className="mb-[24px]">
-        <h1 className="text-[18px] leading-[28px] font-medium text-[#353241]">
+      <div className="mb-6">
+        <h1 className="text-lg leading-7 font-medium text-[#353241]">
           Enter verification code
         </h1>
-        <p className="mt-[4px] text-[16px] leading-[24px] text-[#5f5f69]">
+        <p className="mt-1 text-base leading-6 text-[#5f5f69]">
           We sent a 6-digit code to {phone}.
         </p>
       </div>
 
       <form onSubmit={handleSubmit} noValidate>
         <div
-          className="grid grid-cols-6 gap-[10px] sm:gap-[16px] sm:justify-between"
+          className="grid grid-cols-6 gap-2.5 sm:gap-4 sm:justify-between"
           role="group"
           aria-label="6-digit verification code"
         >
@@ -160,7 +160,7 @@ export function OtpVerificationStep({
               onChange={(e) => handleDigitChange(index, e.target.value)}
               onKeyDown={(e) => handleKeyDown(index, e)}
               onPaste={handlePaste}
-              className={`h-[52px] sm:h-[56px] w-full rounded-[8px] border text-center text-[20px] font-medium bg-white transition-colors focus:outline-none focus:ring-2 focus:ring-[#18171d]/12 ${
+              className={`h-13 sm:h-14 w-full rounded-lg border text-center text-xl font-medium bg-white transition-colors focus:outline-none focus:ring-2 focus:ring-[#18171d]/12 ${
                 error
                   ? "border-[#d94848] text-[#d94848] focus:border-[#d94848]"
                   : "border-[#e2e0e6] text-[#17171c] focus:border-[#18171d]"
@@ -173,7 +173,7 @@ export function OtpVerificationStep({
           <p
             id={errorId}
             role="alert"
-            className="mt-3 flex items-center gap-1.5 text-[12px] text-[#d94848]"
+            className="mt-3 flex items-center gap-1.5 text-xs text-[#d94848]"
           >
             <AlertTriangle
               className="w-3.5 h-3.5 shrink-0 text-[#5f5f69]"
@@ -184,7 +184,7 @@ export function OtpVerificationStep({
           </p>
         )}
 
-        <div className="my-[24px] text-center text-[14px] text-[#6c6c77]">
+        <div className="my-6 text-center text-sm text-[#6c6c77]">
           Didn&apos;t get a code?{" "}
           {secondsLeft > 0 ? (
             <span className="text-[#353241] font-medium">

@@ -90,7 +90,7 @@ export function AddUnavailableDaysModal({
 
   return (
     <DialogOverlay open={open} ariaLabelledBy={titleId} onClose={onCancel}>
-      <div className="w-full max-w-[490px] rounded-[20px] bg-white p-6 shadow-[0_24px_64px_rgba(0,0,0,0.2)] my-auto">
+      <div className="w-full max-w-122.5 rounded-[20px] bg-white p-6 shadow-[0_24px_64px_rgba(0,0,0,0.2)] my-auto">
         <div className="flex items-start justify-between gap-3 mb-4">
           <div>
             <h2
@@ -163,18 +163,18 @@ export function AddUnavailableDaysModal({
                 const isInBetween = day > startDay && day < endDay;
 
                 const dayClass = isSingleDay
-                  ? "bg-[#18171d] text-white rounded-[8px]"
+                  ? "bg-[#18171d] text-white rounded-lg"
                   : isRangeStart
-                    ? "bg-[#18171d] text-white rounded-l-[8px]"
+                    ? "bg-[#18171d] text-white rounded-l-lg"
                     : isRangeEnd
-                      ? "bg-[#18171d] text-white rounded-r-[8px]"
+                      ? "bg-[#18171d] text-white rounded-r-lg"
                       : isInBetween
                         ? "bg-[#e2e0e6] text-[#18171d]"
                         : isPast
-                          ? "text-[#bebdc4] rounded-[8px] cursor-not-allowed"
+                          ? "text-[#bebdc4] rounded-lg cursor-not-allowed"
                           : isExisting
-                            ? "text-[#8a8a96] rounded-[8px] cursor-not-allowed"
-                            : "text-[#18171d] rounded-[8px] hover:bg-[#f5f6f9] cursor-pointer";
+                            ? "text-[#8a8a96] rounded-lg cursor-not-allowed"
+                            : "text-[#18171d] rounded-lg hover:bg-[#f5f6f9] cursor-pointer";
 
                 return (
                   <button
@@ -184,7 +184,7 @@ export function AddUnavailableDaysModal({
                     aria-label={`October ${day}, 2026`}
                     aria-pressed={isSingleDay || isRangeStart || isRangeEnd || isInBetween}
                     onClick={() => handleDayClick(day)}
-                    className={`h-[36px] text-[13px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#592eff] ${dayClass}`}
+                    className={`h-9 text-[13px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#592eff] ${dayClass}`}
                   >
                     {day}
                   </button>
@@ -202,7 +202,7 @@ export function AddUnavailableDaysModal({
 
           <div
             aria-live="polite"
-            className="flex items-center gap-2 rounded-[10px] bg-[#f3f2f0] px-[12px] py-[10px] text-[13px] font-semibold text-[#18171d]"
+            className="flex items-center gap-2 rounded-[10px] bg-[#f3f2f0] px-3 py-2.5 text-[13px] font-semibold text-[#18171d]"
           >
             <CalendarDays
               className="w-3.5 h-3.5 text-[#5f5f69]"
@@ -225,14 +225,14 @@ export function AddUnavailableDaysModal({
               value={note}
               onChange={(e) => setNote(e.target.value)}
               placeholder="e.g. Goa shoot, Travelling"
-              className="w-full h-[42px] rounded-[10px] border border-[#D4D4D8] px-3.5 text-[13.5px] text-[#16151A] focus:outline-none focus:border-[#16151A] focus:ring-2 focus:ring-[#16151A]/15"
+              className="w-full h-10.5 rounded-[10px] border border-[#D4D4D8] px-3.5 text-[13.5px] text-[#16151A] focus:outline-none focus:border-[#16151A] focus:ring-2 focus:ring-[#16151A]/15"
             />
           </div>
 
           {conflicts.length > 0 && (
             <div
               role="status"
-              className="rounded-[12px] bg-[#fff4e5] px-[16px] py-[14px] text-[12px]"
+              className="rounded-xl bg-[#fff4e5] px-4 py-3.5 text-xs"
             >
               <p className="flex items-center gap-1.5 font-semibold text-[#b06810]">
                 <AlertTriangle
@@ -265,13 +265,13 @@ export function AddUnavailableDaysModal({
             <button
               type="button"
               onClick={onCancel}
-              className="h-[40px] px-4 rounded-[10px] border border-[#E4E4E7] bg-white text-[13px] font-medium text-[#16151A] hover:bg-[#F8F8FA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5B26F8] cursor-pointer"
+              className="h-10 px-4 rounded-[10px] border border-[#E4E4E7] bg-white text-[13px] font-medium text-[#16151A] hover:bg-[#F8F8FA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5B26F8] cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="h-[40px] px-5 rounded-[10px] bg-[#16151A] text-[13px] font-medium text-white hover:bg-[#27262E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5B26F8] cursor-pointer"
+              className="h-10 px-5 rounded-[10px] bg-[#16151A] text-[13px] font-medium text-white hover:bg-[#27262E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5B26F8] cursor-pointer"
             >
               Add unavailable days
             </button>

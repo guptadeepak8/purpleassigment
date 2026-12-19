@@ -15,7 +15,7 @@ interface PreviewCreatorSidebarProps {
 function SunsetCoverArt() {
   return (
     <div
-      className="relative w-full h-[148px] rounded-[10px] overflow-hidden"
+      className="relative w-full h-37 rounded-[10px] overflow-hidden"
       style={{
         background:
           "linear-gradient(180deg, #64748B 0%, #94A3B8 26%, #D6B4A1 54%, #F2C6B4 70%, #7C6A72 86%, #27222A 100%)",
@@ -26,7 +26,7 @@ function SunsetCoverArt() {
         className="absolute left-1/2 top-[56%] -translate-x-1/2 -translate-y-1/2 w-28 h-16 rounded-full blur-xl opacity-80"
         style={{ background: "#FFE0C2" }}
       />
-      <div className="absolute inset-x-0 bottom-[26%] h-[1px] bg-white/30" />
+      <div className="absolute inset-x-0 bottom-[26%] h-0.25 bg-white/30" />
       <YogaSilhouetteArt />
     </div>
   );
@@ -41,11 +41,11 @@ export function PreviewCreatorSidebar({
 
   return (
     <aside className="space-y-3" aria-label="Creator profile preview">
-      <div className="rounded-[12px] bg-[#FAF9F7] pb-3.5 overflow-hidden">
+      <div className="rounded-xl bg-[#FAF9F7] pb-3.5 overflow-hidden">
         <SunsetCoverArt />
         <div className="px-3 text-center">
           <div
-            className="relative -mt-7 mx-auto w-[50px] h-[50px] rounded-full overflow-hidden border-[2.5px] bg-white shadow-sm"
+            className="relative -mt-7 mx-auto w-12.5 h-12.5 rounded-full overflow-hidden border-[2.5px] bg-white shadow-sm"
             style={{ borderColor: accent.hex }}
           >
             <img
@@ -79,14 +79,14 @@ export function PreviewCreatorSidebar({
               type="button"
               onClick={() => setEnquirySent((prev) => !prev)}
               aria-pressed={enquirySent}
-              className="rounded-[6px] py-1.5 px-2 text-[9.5px] font-medium text-white transition-opacity hover:opacity-90 cursor-pointer"
+              className="rounded-md py-1.5 px-2 text-[9.5px] font-medium text-white transition-opacity hover:opacity-90 cursor-pointer"
               style={{ backgroundColor: accent.hex }}
             >
               {enquirySent ? "Enquiry Sent" : "Send Enquiry"}
             </button>
             <button
               type="button"
-              className="inline-flex items-center justify-center gap-0.5 rounded-[6px] border border-[#E4E4E7] bg-white py-1.5 px-2 text-[9.5px] font-medium text-[#16151A] hover:bg-[#F4F4F5] cursor-pointer"
+              className="inline-flex items-center justify-center gap-0.5 rounded-md border border-[#E4E4E7] bg-white py-1.5 px-2 text-[9.5px] font-medium text-[#16151A] hover:bg-[#F4F4F5] cursor-pointer"
             >
               Connect
               <ChevronDown className="w-2.5 h-2.5" aria-hidden="true" />

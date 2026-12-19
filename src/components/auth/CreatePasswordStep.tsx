@@ -41,16 +41,16 @@ export function CreatePasswordStep({
       backLabel="Back to sign in"
       emailSummary={{ email, onEdit: onEditEmail }}
     >
-      <div className="mb-[24px]">
-        <h1 className="text-[18px] leading-[28px] font-medium text-[#353241]">
+      <div className="mb-6">
+        <h1 className="text-lg leading-7 font-medium text-[#353241]">
           Create a password
         </h1>
-        <p className="mt-[4px] text-[16px] leading-[24px] text-[#5f5f69]">
+        <p className="mt-1 text-base leading-6 text-[#5f5f69]">
           You&apos;re creating a new Creators.app account.
         </p>
       </div>
 
-      <form onSubmit={handleSubmit} noValidate className="space-y-[24px]">
+      <form onSubmit={handleSubmit} noValidate className="space-y-6">
         <InputField
           type="password"
           autoComplete="new-password"
