@@ -8,12 +8,13 @@ import { OtpVerificationStep } from "@/components/auth/OtpVerificationStep";
 import { ProfileCompletionStep } from "@/components/onboarding/ProfileCompletionStep";
 import { PhotoCropModal } from "@/components/onboarding/PhotoCropModal";
 import { CreatorFlowApp } from "@/components/CreatorFlowApp";
-import { AppProvider } from "@/context/AppContext";
+import { AuthProvider } from "@/context/AuthContext";
+import { BookingProvider } from "@/context/BookingContext";
 import {
   clearDemoSession,
   DEMO_JWT_STORAGE_KEY,
 } from "@/lib/mockSession";
-import { validateAvatarFile } from "@/data/mockData";
+import { validateAvatarFile } from "@/lib/validation";
 
 describe("Form validation", () => {
   it("validates required and malformed email on sign-in entry", async () => {
@@ -260,9 +261,11 @@ describe("Form validation", () => {
     clearDemoSession();
     const user = userEvent.setup();
     render(
-      <AppProvider>
-        <CreatorFlowApp />
-      </AppProvider>
+      <AuthProvider>
+        <BookingProvider>
+          <CreatorFlowApp />
+        </BookingProvider>
+      </AuthProvider>
     );
 
     expect(

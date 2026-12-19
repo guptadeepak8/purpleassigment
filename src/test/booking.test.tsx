@@ -3,11 +3,20 @@ import { describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { BookingsWorkspace } from "@/components/booking/BookingsWorkspace";
+import { BookingProvider } from "@/context/BookingContext";
+
+function renderBookings() {
+  return render(
+    <BookingProvider>
+      <BookingsWorkspace initialView="calls" />
+    </BookingProvider>
+  );
+}
 
 describe("Bookings flow", () => {
   it("opens request details, declines with refund toast, and supports undo", async () => {
     const user = userEvent.setup();
-    render(<BookingsWorkspace initialView="calls" />);
+    renderBookings();
 
     const viewDetailsButtons = screen.getAllByRole("button", {
       name: /view details/i,
@@ -39,7 +48,7 @@ describe("Bookings flow", () => {
 
   it("navigates to Availability, marks unsaved changes, and prompts before leaving", async () => {
     const user = userEvent.setup();
-    render(<BookingsWorkspace initialView="calls" />);
+    renderBookings();
 
     await user.click(
       screen.getByRole("button", { name: /manage availability & pricing/i })
@@ -69,7 +78,7 @@ describe("Bookings flow", () => {
 
   it("closes request details drawer and copy hours popover with Escape key", async () => {
     const user = userEvent.setup();
-    render(<BookingsWorkspace initialView="calls" />);
+    renderBookings();
 
     const viewDetailsButtons = screen.getAllByRole("button", {
       name: /view details/i,

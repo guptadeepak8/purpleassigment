@@ -16,9 +16,9 @@ import {
   DEFAULT_EXISTING_PROFILE,
   EMPTY_CREATOR_PROFILE,
 } from "@/data/mockData";
-import { useOptionalAppContext } from "@/context/AppContext";
+import { useAuth } from "@/context/AuthContext";
 import { isExistingAccount } from "@/lib/validation";
-import { AuthMethod, CreatorProfile, FlowStep } from "@/types/creator";
+import { AuthMethod, FlowStep } from "@/types/creator";
 import { BookingsSubView } from "@/types/booking";
 
 export type { FlowStep };
@@ -32,41 +32,48 @@ interface CreatorFlowAppProps {
 export function CreatorFlowApp({
   initialStep = "landing",
 }: CreatorFlowAppProps = {}) {
-  const appCtx = useOptionalAppContext();
+  const {
+    hydrated,
+    isAuthenticated,
+    sessionEmail,
+    profile,
+    setProfile,
+    signInDemo,
+    signOutDemo,
+  } = useAuth();
 
   const [step, setStep] = useState<FlowStep>(initialStep);
   const [authMethod, setAuthMethod] = useState<AuthMethod>("email");
   const [email, setEmail] = useState(DEFAULT_PREFILLED_EMAIL);
   const [phone, setPhone] = useState("");
-  const [localProfile, setLocalProfile] = useState<CreatorProfile>(
-    EMPTY_CREATOR_PROFILE
-  );
   const [photoError, setPhotoError] = useState<string | null>(null);
   const [bookingsInitialView, setBookingsInitialView] =
     useState<BookingsSubView>("calls");
 
   const didAutoRestoreRef = useRef(false);
 
-  const profile = appCtx ? appCtx.profile : localProfile;
-  const setProfile = appCtx ? appCtx.setProfile : setLocalProfile;
-
-  // If a persisted mock JWT session exists in localStorage, skip login automatically
+  // If a persisted mock JWT session already exists on initial load, skip login
   useEffect(() => {
-    if (
-      !didAutoRestoreRef.current &&
-      appCtx?.hydrated &&
-      appCtx.isAuthenticated &&
-      initialStep === "landing"
-    ) {
-      didAutoRestoreRef.current = true;
+    if (!hydrated || didAutoRestoreRef.current) return;
+    didAutoRestoreRef.current = true;
+    if (isAuthenticated && initialStep === "landing" && step === "landing") {
       setBookingsInitialView("calls");
       setStep("bookings");
     }
-  }, [appCtx?.hydrated, appCtx?.isAuthenticated, initialStep]);
+  }, [hydrated, isAuthenticated, initialStep, step]);
 
   const goToAuthEntry = (method?: AuthMethod) => {
     if (method) setAuthMethod(method);
     setStep("auth-entry");
+  };
+
+  const resetSessionAndGoTo = (targetStep: "landing" | "auth-entry") => {
+    signOutDemo();
+    setEmail(DEFAULT_PREFILLED_EMAIL);
+    setPhone("");
+    setAuthMethod("email");
+    setPhotoError(null);
+    setStep(targetStep);
   };
 
   const handleContinueEmail = (submittedEmail: string) => {
@@ -92,8 +99,7 @@ export function CreatorFlowApp({
   };
 
   const handleExistingLoginSuccess = () => {
-    setProfile(DEFAULT_EXISTING_PROFILE);
-    appCtx?.signInDemo({
+    signInDemo({
       email: email || DEFAULT_PREFILLED_EMAIL,
       profile: DEFAULT_EXISTING_PROFILE,
     });
@@ -101,38 +107,18 @@ export function CreatorFlowApp({
   };
 
   const handleProfileCompleted = () => {
-    appCtx?.signInDemo({
+    signInDemo({
       email: email || `${profile.username || "creator"}@example.com`,
       profile,
     });
     setStep("website-preview");
   };
 
-  const handleStartOver = () => {
-    appCtx?.signOutDemo();
-    setEmail(DEFAULT_PREFILLED_EMAIL);
-    setPhone("");
-    setAuthMethod("email");
-    setProfile(EMPTY_CREATOR_PROFILE);
-    setPhotoError(null);
-    setStep("auth-entry");
-  };
-
-  const handleSignOut = () => {
-    appCtx?.signOutDemo();
-    setEmail(DEFAULT_PREFILLED_EMAIL);
-    setPhone("");
-    setAuthMethod("email");
-    setProfile(EMPTY_CREATOR_PROFILE);
-    setPhotoError(null);
-    setStep("landing");
-  };
-
   if (step === "website-preview") {
     return (
       <WebsitePreviewStep
         profile={profile}
-        onStartOver={handleStartOver}
+        onStartOver={() => resetSessionAndGoTo("auth-entry")}
         onContinueToBookings={(initialView) => {
           setBookingsInitialView(initialView);
           setStep("bookings");
@@ -151,8 +137,8 @@ export function CreatorFlowApp({
         initialView={bookingsInitialView}
         username={profile.username.trim() || "aanya"}
         creatorName={fullName}
-        creatorEmail={appCtx?.sessionEmail || email || undefined}
-        onSignOut={handleSignOut}
+        creatorEmail={sessionEmail || email || undefined}
+        onSignOut={() => resetSessionAndGoTo("landing")}
       />
     );
   }

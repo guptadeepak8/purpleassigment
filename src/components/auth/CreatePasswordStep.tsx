@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { ModalCard } from "@/components/ui/ModalCard";
 import { InputField } from "@/components/ui/InputField";
 import { Button } from "@/components/ui/Button";
-import { validateNewPassword } from "@/data/mockData";
+import { validateNewPassword } from "@/lib/validation";
 
 interface CreatePasswordStepProps {
   email: string;

@@ -1,9 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useEffect, useState } from "react";
-import {
-  EMPTY_CREATOR_PROFILE,
-} from "@/data/mockData";
+import React, { createContext, useContext, useState } from "react";
 import {
   INITIAL_CALL_REQUESTS,
   INITIAL_UNAVAILABLE_RANGES,
@@ -12,12 +9,6 @@ import {
   RECOMMENDED_BOOKING_RULES,
 } from "@/data/bookingData";
 import { createUpcomingCallFromRequest } from "@/lib/bookingFormatters";
-import {
-  clearDemoSession,
-  readDemoSession,
-  saveDemoSession,
-} from "@/lib/mockSession";
-import { CreatorProfile } from "@/types/creator";
 import {
   BookingRules,
   CallRequest,
@@ -32,18 +23,7 @@ interface DeclinedRecord {
   index: number;
 }
 
-export interface AppContextValue {
-  // Auth / Creator Session (backed by localStorage mock JWT)
-  hydrated: boolean;
-  isAuthenticated: boolean;
-  demoJwt: string | null;
-  sessionEmail: string;
-  profile: CreatorProfile;
-  setProfile: React.Dispatch<React.SetStateAction<CreatorProfile>>;
-  signInDemo: (params: { email: string; profile: CreatorProfile }) => void;
-  signOutDemo: () => void;
-
-  // Shared Bookings & Availability State
+export interface BookingContextValue {
   requests: CallRequest[];
   upcomingCalls: UpcomingCall[];
   callWindowState: CallWindowState;
@@ -64,14 +44,9 @@ export interface AppContextValue {
   }) => void;
 }
 
-const AppContext = createContext<AppContextValue | null>(null);
+const BookingContext = createContext<BookingContextValue | null>(null);
 
-export function AppProvider({ children }: { children: React.ReactNode }) {
-  const [hydrated, setHydrated] = useState(false);
-  const [demoJwt, setDemoJwt] = useState<string | null>(null);
-  const [sessionEmail, setSessionEmail] = useState("");
-  const [profile, setProfile] = useState<CreatorProfile>(EMPTY_CREATOR_PROFILE);
-
+export function BookingProvider({ children }: { children: React.ReactNode }) {
   const [requests, setRequests] = useState<CallRequest[]>(
     INITIAL_CALL_REQUESTS
   );
@@ -89,31 +64,6 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     INITIAL_UNAVAILABLE_RANGES
   );
   const [rules, setRules] = useState<BookingRules>(RECOMMENDED_BOOKING_RULES);
-
-  // Hydrate persisted mock JWT session on client mount
-  useEffect(() => {
-    const existing = readDemoSession();
-    if (existing) {
-      setDemoJwt(existing.token);
-      setSessionEmail(existing.email);
-      setProfile(existing.profile);
-    }
-    setHydrated(true);
-  }, []);
-
-  const signInDemo = (params: { email: string; profile: CreatorProfile }) => {
-    const saved = saveDemoSession(params);
-    setDemoJwt(saved.token);
-    setSessionEmail(saved.email);
-    setProfile(saved.profile);
-  };
-
-  const signOutDemo = () => {
-    clearDemoSession();
-    setDemoJwt(null);
-    setSessionEmail("");
-    setProfile(EMPTY_CREATOR_PROFILE);
-  };
 
   const acceptRequest = (req: CallRequest) => {
     setRequests((prev) => prev.filter((r) => r.id !== req.id));
@@ -154,15 +104,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     setRules(payload.rules);
   };
 
-  const value: AppContextValue = {
-    hydrated,
-    isAuthenticated: Boolean(demoJwt),
-    demoJwt,
-    sessionEmail,
-    profile,
-    setProfile,
-    signInDemo,
-    signOutDemo,
+  const value: BookingContextValue = {
     requests,
     upcomingCalls,
     callWindowState,
@@ -179,17 +121,19 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     saveAvailability,
   };
 
-  return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
+  return (
+    <BookingContext.Provider value={value}>{children}</BookingContext.Provider>
+  );
 }
 
-export function useAppContext(): AppContextValue {
-  const ctx = useContext(AppContext);
+export function useBooking(): BookingContextValue {
+  const ctx = useContext(BookingContext);
   if (!ctx) {
-    throw new Error("useAppContext must be used inside <AppProvider>.");
+    throw new Error("useBooking must be used inside <BookingProvider>.");
   }
   return ctx;
 }
 
-export function useOptionalAppContext(): AppContextValue | null {
-  return useContext(AppContext);
+export function useOptionalBooking(): BookingContextValue | null {
+  return useContext(BookingContext);
 }

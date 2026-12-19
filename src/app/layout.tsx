@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Figtree, DM_Sans, Urbanist } from "next/font/google";
-import { AppProvider } from "@/context/AppContext";
+import { AuthProvider } from "@/context/AuthContext";
+import { BookingProvider } from "@/context/BookingContext";
 import "./globals.css";
 
 const geist = Geist({
@@ -86,7 +87,9 @@ export default function RootLayout({
         >
           Skip to main content
         </a>
-        <AppProvider>{children}</AppProvider>
+        <AuthProvider>
+          <BookingProvider>{children}</BookingProvider>
+        </AuthProvider>
       </body>
     </html>
   );

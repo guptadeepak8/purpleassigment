@@ -6,11 +6,10 @@ import { ModalCard } from "@/components/ui/ModalCard";
 import { InputField } from "@/components/ui/InputField";
 import { Button } from "@/components/ui/Button";
 import {
-  CreatorProfile,
   getUsernameSuggestions,
-  ProfileValidationErrors,
   validateProfile,
-} from "@/data/mockData";
+} from "@/lib/validation";
+import { CreatorProfile, ProfileValidationErrors } from "@/types/creator";
 
 interface ProfileCompletionStepProps {
   profile: CreatorProfile;

@@ -7,9 +7,6 @@ import {
   UpcomingEvent,
 } from "@/types/creator";
 
-export * from "@/types/creator";
-export * from "@/lib/validation";
-
 export const EMPTY_CREATOR_PROFILE: CreatorProfile = {
   firstName: "",
   lastName: "",

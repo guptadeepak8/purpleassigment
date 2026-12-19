@@ -8,9 +8,6 @@ import {
   UpcomingCall,
 } from "@/types/booking";
 
-export * from "@/types/booking";
-export * from "@/lib/bookingFormatters";
-
 export const BOOKING_STATS: BookingStat[] = [
   { id: "live", label: "Total live streams", value: "1,000", delta: "+12" },
   { id: "video", label: "Total video calls", value: "1,000", delta: "+12" },
