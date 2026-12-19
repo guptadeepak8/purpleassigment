@@ -49,6 +49,7 @@ export function CreatorFlowApp({
   const [photoError, setPhotoError] = useState<string | null>(null);
   const [bookingsInitialView, setBookingsInitialView] =
     useState<BookingsSubView>("calls");
+  const [isFirstTimeCreator, setIsFirstTimeCreator] = useState(false);
 
   const didAutoRestoreRef = useRef(false);
 
@@ -94,11 +95,13 @@ export function CreatorFlowApp({
         ? "creator.google@example.com"
         : "creator.apple@example.com"
     );
+    setIsFirstTimeCreator(true);
     setProfile(EMPTY_CREATOR_PROFILE);
     setStep("profile-completion");
   };
 
   const handleExistingLoginSuccess = () => {
+    setIsFirstTimeCreator(false);
     signInDemo({
       email: email || DEFAULT_PREFILLED_EMAIL,
       profile: DEFAULT_EXISTING_PROFILE,
@@ -107,6 +110,7 @@ export function CreatorFlowApp({
   };
 
   const handleProfileCompleted = () => {
+    setIsFirstTimeCreator(true);
     signInDemo({
       email: email || `${profile.username || "creator"}@example.com`,
       profile,
@@ -120,7 +124,9 @@ export function CreatorFlowApp({
         profile={profile}
         onStartOver={() => resetSessionAndGoTo("auth-entry")}
         onContinueToBookings={(initialView) => {
-          setBookingsInitialView(initialView);
+          setBookingsInitialView(
+            isFirstTimeCreator && initialView === "intro" ? "intro" : "calls"
+          );
           setStep("bookings");
         }}
       />

@@ -21,7 +21,7 @@ export function ExistingPasswordStep({
   onForgotPassword,
   onLoginSuccess,
 }: ExistingPasswordStepProps) {
-  const [password, setPassword] = useState("");
+  const [password, setPassword] = useState("demo1234");
   const [error, setError] = useState<string | null>(null);
 
   const isFilled = password.trim().length > 0;

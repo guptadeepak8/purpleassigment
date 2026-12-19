@@ -303,7 +303,7 @@ describe("Form validation", () => {
     await user.click(
       screen.getByRole("button", { name: /continue with email/i })
     );
-    await user.type(screen.getByLabelText(/^password$/i), "demo1234");
+    expect(screen.getByLabelText(/^password$/i)).toHaveValue("demo1234");
     await user.click(screen.getByRole("button", { name: /^log in$/i }));
 
     expect(window.localStorage.getItem(DEMO_JWT_STORAGE_KEY)).toMatch(
